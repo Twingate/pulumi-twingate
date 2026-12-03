@@ -2315,6 +2315,103 @@ func (o TwingateKubernetesResourceAccessPolicyArrayOutput) Index(i pulumi.IntInp
 	}).(TwingateKubernetesResourceAccessPolicyOutput)
 }
 
+type TwingateKubernetesResourceAccessService struct {
+	// The ID of the service account that should have access to this Resource.
+	ServiceAccountId *string `pulumi:"serviceAccountId"`
+}
+
+// TwingateKubernetesResourceAccessServiceInput is an input type that accepts TwingateKubernetesResourceAccessServiceArgs and TwingateKubernetesResourceAccessServiceOutput values.
+// You can construct a concrete instance of `TwingateKubernetesResourceAccessServiceInput` via:
+//
+//	TwingateKubernetesResourceAccessServiceArgs{...}
+type TwingateKubernetesResourceAccessServiceInput interface {
+	pulumi.Input
+
+	ToTwingateKubernetesResourceAccessServiceOutput() TwingateKubernetesResourceAccessServiceOutput
+	ToTwingateKubernetesResourceAccessServiceOutputWithContext(context.Context) TwingateKubernetesResourceAccessServiceOutput
+}
+
+type TwingateKubernetesResourceAccessServiceArgs struct {
+	// The ID of the service account that should have access to this Resource.
+	ServiceAccountId pulumi.StringPtrInput `pulumi:"serviceAccountId"`
+}
+
+func (TwingateKubernetesResourceAccessServiceArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*TwingateKubernetesResourceAccessService)(nil)).Elem()
+}
+
+func (i TwingateKubernetesResourceAccessServiceArgs) ToTwingateKubernetesResourceAccessServiceOutput() TwingateKubernetesResourceAccessServiceOutput {
+	return i.ToTwingateKubernetesResourceAccessServiceOutputWithContext(context.Background())
+}
+
+func (i TwingateKubernetesResourceAccessServiceArgs) ToTwingateKubernetesResourceAccessServiceOutputWithContext(ctx context.Context) TwingateKubernetesResourceAccessServiceOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TwingateKubernetesResourceAccessServiceOutput)
+}
+
+// TwingateKubernetesResourceAccessServiceArrayInput is an input type that accepts TwingateKubernetesResourceAccessServiceArray and TwingateKubernetesResourceAccessServiceArrayOutput values.
+// You can construct a concrete instance of `TwingateKubernetesResourceAccessServiceArrayInput` via:
+//
+//	TwingateKubernetesResourceAccessServiceArray{ TwingateKubernetesResourceAccessServiceArgs{...} }
+type TwingateKubernetesResourceAccessServiceArrayInput interface {
+	pulumi.Input
+
+	ToTwingateKubernetesResourceAccessServiceArrayOutput() TwingateKubernetesResourceAccessServiceArrayOutput
+	ToTwingateKubernetesResourceAccessServiceArrayOutputWithContext(context.Context) TwingateKubernetesResourceAccessServiceArrayOutput
+}
+
+type TwingateKubernetesResourceAccessServiceArray []TwingateKubernetesResourceAccessServiceInput
+
+func (TwingateKubernetesResourceAccessServiceArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]TwingateKubernetesResourceAccessService)(nil)).Elem()
+}
+
+func (i TwingateKubernetesResourceAccessServiceArray) ToTwingateKubernetesResourceAccessServiceArrayOutput() TwingateKubernetesResourceAccessServiceArrayOutput {
+	return i.ToTwingateKubernetesResourceAccessServiceArrayOutputWithContext(context.Background())
+}
+
+func (i TwingateKubernetesResourceAccessServiceArray) ToTwingateKubernetesResourceAccessServiceArrayOutputWithContext(ctx context.Context) TwingateKubernetesResourceAccessServiceArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TwingateKubernetesResourceAccessServiceArrayOutput)
+}
+
+type TwingateKubernetesResourceAccessServiceOutput struct{ *pulumi.OutputState }
+
+func (TwingateKubernetesResourceAccessServiceOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TwingateKubernetesResourceAccessService)(nil)).Elem()
+}
+
+func (o TwingateKubernetesResourceAccessServiceOutput) ToTwingateKubernetesResourceAccessServiceOutput() TwingateKubernetesResourceAccessServiceOutput {
+	return o
+}
+
+func (o TwingateKubernetesResourceAccessServiceOutput) ToTwingateKubernetesResourceAccessServiceOutputWithContext(ctx context.Context) TwingateKubernetesResourceAccessServiceOutput {
+	return o
+}
+
+// The ID of the service account that should have access to this Resource.
+func (o TwingateKubernetesResourceAccessServiceOutput) ServiceAccountId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TwingateKubernetesResourceAccessService) *string { return v.ServiceAccountId }).(pulumi.StringPtrOutput)
+}
+
+type TwingateKubernetesResourceAccessServiceArrayOutput struct{ *pulumi.OutputState }
+
+func (TwingateKubernetesResourceAccessServiceArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]TwingateKubernetesResourceAccessService)(nil)).Elem()
+}
+
+func (o TwingateKubernetesResourceAccessServiceArrayOutput) ToTwingateKubernetesResourceAccessServiceArrayOutput() TwingateKubernetesResourceAccessServiceArrayOutput {
+	return o
+}
+
+func (o TwingateKubernetesResourceAccessServiceArrayOutput) ToTwingateKubernetesResourceAccessServiceArrayOutputWithContext(ctx context.Context) TwingateKubernetesResourceAccessServiceArrayOutput {
+	return o
+}
+
+func (o TwingateKubernetesResourceAccessServiceArrayOutput) Index(i pulumi.IntInput) TwingateKubernetesResourceAccessServiceOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) TwingateKubernetesResourceAccessService {
+		return vs[0].([]TwingateKubernetesResourceAccessService)[vs[1].(int)]
+	}).(TwingateKubernetesResourceAccessServiceOutput)
+}
+
 type TwingateResourceAccessGroup struct {
 	// Restrict access according to JIT access policy
 	AccessPolicies []TwingateResourceAccessGroupAccessPolicy `pulumi:"accessPolicies"`
@@ -3583,6 +3680,103 @@ func (o TwingateSSHResourceAccessPolicyArrayOutput) Index(i pulumi.IntInput) Twi
 	}).(TwingateSSHResourceAccessPolicyOutput)
 }
 
+type TwingateSSHResourceAccessService struct {
+	// The ID of the service account that should have access to this Resource.
+	ServiceAccountId *string `pulumi:"serviceAccountId"`
+}
+
+// TwingateSSHResourceAccessServiceInput is an input type that accepts TwingateSSHResourceAccessServiceArgs and TwingateSSHResourceAccessServiceOutput values.
+// You can construct a concrete instance of `TwingateSSHResourceAccessServiceInput` via:
+//
+//	TwingateSSHResourceAccessServiceArgs{...}
+type TwingateSSHResourceAccessServiceInput interface {
+	pulumi.Input
+
+	ToTwingateSSHResourceAccessServiceOutput() TwingateSSHResourceAccessServiceOutput
+	ToTwingateSSHResourceAccessServiceOutputWithContext(context.Context) TwingateSSHResourceAccessServiceOutput
+}
+
+type TwingateSSHResourceAccessServiceArgs struct {
+	// The ID of the service account that should have access to this Resource.
+	ServiceAccountId pulumi.StringPtrInput `pulumi:"serviceAccountId"`
+}
+
+func (TwingateSSHResourceAccessServiceArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*TwingateSSHResourceAccessService)(nil)).Elem()
+}
+
+func (i TwingateSSHResourceAccessServiceArgs) ToTwingateSSHResourceAccessServiceOutput() TwingateSSHResourceAccessServiceOutput {
+	return i.ToTwingateSSHResourceAccessServiceOutputWithContext(context.Background())
+}
+
+func (i TwingateSSHResourceAccessServiceArgs) ToTwingateSSHResourceAccessServiceOutputWithContext(ctx context.Context) TwingateSSHResourceAccessServiceOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TwingateSSHResourceAccessServiceOutput)
+}
+
+// TwingateSSHResourceAccessServiceArrayInput is an input type that accepts TwingateSSHResourceAccessServiceArray and TwingateSSHResourceAccessServiceArrayOutput values.
+// You can construct a concrete instance of `TwingateSSHResourceAccessServiceArrayInput` via:
+//
+//	TwingateSSHResourceAccessServiceArray{ TwingateSSHResourceAccessServiceArgs{...} }
+type TwingateSSHResourceAccessServiceArrayInput interface {
+	pulumi.Input
+
+	ToTwingateSSHResourceAccessServiceArrayOutput() TwingateSSHResourceAccessServiceArrayOutput
+	ToTwingateSSHResourceAccessServiceArrayOutputWithContext(context.Context) TwingateSSHResourceAccessServiceArrayOutput
+}
+
+type TwingateSSHResourceAccessServiceArray []TwingateSSHResourceAccessServiceInput
+
+func (TwingateSSHResourceAccessServiceArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]TwingateSSHResourceAccessService)(nil)).Elem()
+}
+
+func (i TwingateSSHResourceAccessServiceArray) ToTwingateSSHResourceAccessServiceArrayOutput() TwingateSSHResourceAccessServiceArrayOutput {
+	return i.ToTwingateSSHResourceAccessServiceArrayOutputWithContext(context.Background())
+}
+
+func (i TwingateSSHResourceAccessServiceArray) ToTwingateSSHResourceAccessServiceArrayOutputWithContext(ctx context.Context) TwingateSSHResourceAccessServiceArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TwingateSSHResourceAccessServiceArrayOutput)
+}
+
+type TwingateSSHResourceAccessServiceOutput struct{ *pulumi.OutputState }
+
+func (TwingateSSHResourceAccessServiceOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TwingateSSHResourceAccessService)(nil)).Elem()
+}
+
+func (o TwingateSSHResourceAccessServiceOutput) ToTwingateSSHResourceAccessServiceOutput() TwingateSSHResourceAccessServiceOutput {
+	return o
+}
+
+func (o TwingateSSHResourceAccessServiceOutput) ToTwingateSSHResourceAccessServiceOutputWithContext(ctx context.Context) TwingateSSHResourceAccessServiceOutput {
+	return o
+}
+
+// The ID of the service account that should have access to this Resource.
+func (o TwingateSSHResourceAccessServiceOutput) ServiceAccountId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TwingateSSHResourceAccessService) *string { return v.ServiceAccountId }).(pulumi.StringPtrOutput)
+}
+
+type TwingateSSHResourceAccessServiceArrayOutput struct{ *pulumi.OutputState }
+
+func (TwingateSSHResourceAccessServiceArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]TwingateSSHResourceAccessService)(nil)).Elem()
+}
+
+func (o TwingateSSHResourceAccessServiceArrayOutput) ToTwingateSSHResourceAccessServiceArrayOutput() TwingateSSHResourceAccessServiceArrayOutput {
+	return o
+}
+
+func (o TwingateSSHResourceAccessServiceArrayOutput) ToTwingateSSHResourceAccessServiceArrayOutputWithContext(ctx context.Context) TwingateSSHResourceAccessServiceArrayOutput {
+	return o
+}
+
+func (o TwingateSSHResourceAccessServiceArrayOutput) Index(i pulumi.IntInput) TwingateSSHResourceAccessServiceOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) TwingateSSHResourceAccessService {
+		return vs[0].([]TwingateSSHResourceAccessService)[vs[1].(int)]
+	}).(TwingateSSHResourceAccessServiceOutput)
+}
+
 type TwingateSSHResourceDownstream struct {
 	// The port number. Must be between 1 and 65535 inclusive. Defaults to `22`.
 	Port *int `pulumi:"port"`
@@ -4202,6 +4396,103 @@ func (o TwingateWebAppResourceAccessPolicyArrayOutput) Index(i pulumi.IntInput) 
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) TwingateWebAppResourceAccessPolicy {
 		return vs[0].([]TwingateWebAppResourceAccessPolicy)[vs[1].(int)]
 	}).(TwingateWebAppResourceAccessPolicyOutput)
+}
+
+type TwingateWebAppResourceAccessService struct {
+	// The ID of the service account that should have access to this Resource.
+	ServiceAccountId *string `pulumi:"serviceAccountId"`
+}
+
+// TwingateWebAppResourceAccessServiceInput is an input type that accepts TwingateWebAppResourceAccessServiceArgs and TwingateWebAppResourceAccessServiceOutput values.
+// You can construct a concrete instance of `TwingateWebAppResourceAccessServiceInput` via:
+//
+//	TwingateWebAppResourceAccessServiceArgs{...}
+type TwingateWebAppResourceAccessServiceInput interface {
+	pulumi.Input
+
+	ToTwingateWebAppResourceAccessServiceOutput() TwingateWebAppResourceAccessServiceOutput
+	ToTwingateWebAppResourceAccessServiceOutputWithContext(context.Context) TwingateWebAppResourceAccessServiceOutput
+}
+
+type TwingateWebAppResourceAccessServiceArgs struct {
+	// The ID of the service account that should have access to this Resource.
+	ServiceAccountId pulumi.StringPtrInput `pulumi:"serviceAccountId"`
+}
+
+func (TwingateWebAppResourceAccessServiceArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*TwingateWebAppResourceAccessService)(nil)).Elem()
+}
+
+func (i TwingateWebAppResourceAccessServiceArgs) ToTwingateWebAppResourceAccessServiceOutput() TwingateWebAppResourceAccessServiceOutput {
+	return i.ToTwingateWebAppResourceAccessServiceOutputWithContext(context.Background())
+}
+
+func (i TwingateWebAppResourceAccessServiceArgs) ToTwingateWebAppResourceAccessServiceOutputWithContext(ctx context.Context) TwingateWebAppResourceAccessServiceOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TwingateWebAppResourceAccessServiceOutput)
+}
+
+// TwingateWebAppResourceAccessServiceArrayInput is an input type that accepts TwingateWebAppResourceAccessServiceArray and TwingateWebAppResourceAccessServiceArrayOutput values.
+// You can construct a concrete instance of `TwingateWebAppResourceAccessServiceArrayInput` via:
+//
+//	TwingateWebAppResourceAccessServiceArray{ TwingateWebAppResourceAccessServiceArgs{...} }
+type TwingateWebAppResourceAccessServiceArrayInput interface {
+	pulumi.Input
+
+	ToTwingateWebAppResourceAccessServiceArrayOutput() TwingateWebAppResourceAccessServiceArrayOutput
+	ToTwingateWebAppResourceAccessServiceArrayOutputWithContext(context.Context) TwingateWebAppResourceAccessServiceArrayOutput
+}
+
+type TwingateWebAppResourceAccessServiceArray []TwingateWebAppResourceAccessServiceInput
+
+func (TwingateWebAppResourceAccessServiceArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]TwingateWebAppResourceAccessService)(nil)).Elem()
+}
+
+func (i TwingateWebAppResourceAccessServiceArray) ToTwingateWebAppResourceAccessServiceArrayOutput() TwingateWebAppResourceAccessServiceArrayOutput {
+	return i.ToTwingateWebAppResourceAccessServiceArrayOutputWithContext(context.Background())
+}
+
+func (i TwingateWebAppResourceAccessServiceArray) ToTwingateWebAppResourceAccessServiceArrayOutputWithContext(ctx context.Context) TwingateWebAppResourceAccessServiceArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TwingateWebAppResourceAccessServiceArrayOutput)
+}
+
+type TwingateWebAppResourceAccessServiceOutput struct{ *pulumi.OutputState }
+
+func (TwingateWebAppResourceAccessServiceOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TwingateWebAppResourceAccessService)(nil)).Elem()
+}
+
+func (o TwingateWebAppResourceAccessServiceOutput) ToTwingateWebAppResourceAccessServiceOutput() TwingateWebAppResourceAccessServiceOutput {
+	return o
+}
+
+func (o TwingateWebAppResourceAccessServiceOutput) ToTwingateWebAppResourceAccessServiceOutputWithContext(ctx context.Context) TwingateWebAppResourceAccessServiceOutput {
+	return o
+}
+
+// The ID of the service account that should have access to this Resource.
+func (o TwingateWebAppResourceAccessServiceOutput) ServiceAccountId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TwingateWebAppResourceAccessService) *string { return v.ServiceAccountId }).(pulumi.StringPtrOutput)
+}
+
+type TwingateWebAppResourceAccessServiceArrayOutput struct{ *pulumi.OutputState }
+
+func (TwingateWebAppResourceAccessServiceArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]TwingateWebAppResourceAccessService)(nil)).Elem()
+}
+
+func (o TwingateWebAppResourceAccessServiceArrayOutput) ToTwingateWebAppResourceAccessServiceArrayOutput() TwingateWebAppResourceAccessServiceArrayOutput {
+	return o
+}
+
+func (o TwingateWebAppResourceAccessServiceArrayOutput) ToTwingateWebAppResourceAccessServiceArrayOutputWithContext(ctx context.Context) TwingateWebAppResourceAccessServiceArrayOutput {
+	return o
+}
+
+func (o TwingateWebAppResourceAccessServiceArrayOutput) Index(i pulumi.IntInput) TwingateWebAppResourceAccessServiceOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) TwingateWebAppResourceAccessService {
+		return vs[0].([]TwingateWebAppResourceAccessService)[vs[1].(int)]
+	}).(TwingateWebAppResourceAccessServiceOutput)
 }
 
 type TwingateWebAppResourceDownstream struct {
@@ -7175,6 +7466,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*TwingateKubernetesResourceAccessGroupAccessPolicyArrayInput)(nil)).Elem(), TwingateKubernetesResourceAccessGroupAccessPolicyArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TwingateKubernetesResourceAccessPolicyInput)(nil)).Elem(), TwingateKubernetesResourceAccessPolicyArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TwingateKubernetesResourceAccessPolicyArrayInput)(nil)).Elem(), TwingateKubernetesResourceAccessPolicyArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TwingateKubernetesResourceAccessServiceInput)(nil)).Elem(), TwingateKubernetesResourceAccessServiceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TwingateKubernetesResourceAccessServiceArrayInput)(nil)).Elem(), TwingateKubernetesResourceAccessServiceArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TwingateResourceAccessGroupInput)(nil)).Elem(), TwingateResourceAccessGroupArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TwingateResourceAccessGroupArrayInput)(nil)).Elem(), TwingateResourceAccessGroupArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TwingateResourceAccessGroupAccessPolicyInput)(nil)).Elem(), TwingateResourceAccessGroupAccessPolicyArgs{})
@@ -7195,6 +7488,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*TwingateSSHResourceAccessGroupAccessPolicyArrayInput)(nil)).Elem(), TwingateSSHResourceAccessGroupAccessPolicyArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TwingateSSHResourceAccessPolicyInput)(nil)).Elem(), TwingateSSHResourceAccessPolicyArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TwingateSSHResourceAccessPolicyArrayInput)(nil)).Elem(), TwingateSSHResourceAccessPolicyArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TwingateSSHResourceAccessServiceInput)(nil)).Elem(), TwingateSSHResourceAccessServiceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TwingateSSHResourceAccessServiceArrayInput)(nil)).Elem(), TwingateSSHResourceAccessServiceArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TwingateSSHResourceDownstreamInput)(nil)).Elem(), TwingateSSHResourceDownstreamArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TwingateSSHResourceDownstreamPtrInput)(nil)).Elem(), TwingateSSHResourceDownstreamArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TwingateSSHResourceUpstreamInput)(nil)).Elem(), TwingateSSHResourceUpstreamArgs{})
@@ -7205,6 +7500,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*TwingateWebAppResourceAccessGroupAccessPolicyArrayInput)(nil)).Elem(), TwingateWebAppResourceAccessGroupAccessPolicyArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TwingateWebAppResourceAccessPolicyInput)(nil)).Elem(), TwingateWebAppResourceAccessPolicyArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TwingateWebAppResourceAccessPolicyArrayInput)(nil)).Elem(), TwingateWebAppResourceAccessPolicyArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TwingateWebAppResourceAccessServiceInput)(nil)).Elem(), TwingateWebAppResourceAccessServiceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TwingateWebAppResourceAccessServiceArrayInput)(nil)).Elem(), TwingateWebAppResourceAccessServiceArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TwingateWebAppResourceDownstreamInput)(nil)).Elem(), TwingateWebAppResourceDownstreamArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TwingateWebAppResourceDownstreamPtrInput)(nil)).Elem(), TwingateWebAppResourceDownstreamArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TwingateWebAppResourceUpstreamInput)(nil)).Elem(), TwingateWebAppResourceUpstreamArgs{})
@@ -7266,6 +7563,8 @@ func init() {
 	pulumi.RegisterOutputType(TwingateKubernetesResourceAccessGroupAccessPolicyArrayOutput{})
 	pulumi.RegisterOutputType(TwingateKubernetesResourceAccessPolicyOutput{})
 	pulumi.RegisterOutputType(TwingateKubernetesResourceAccessPolicyArrayOutput{})
+	pulumi.RegisterOutputType(TwingateKubernetesResourceAccessServiceOutput{})
+	pulumi.RegisterOutputType(TwingateKubernetesResourceAccessServiceArrayOutput{})
 	pulumi.RegisterOutputType(TwingateResourceAccessGroupOutput{})
 	pulumi.RegisterOutputType(TwingateResourceAccessGroupArrayOutput{})
 	pulumi.RegisterOutputType(TwingateResourceAccessGroupAccessPolicyOutput{})
@@ -7286,6 +7585,8 @@ func init() {
 	pulumi.RegisterOutputType(TwingateSSHResourceAccessGroupAccessPolicyArrayOutput{})
 	pulumi.RegisterOutputType(TwingateSSHResourceAccessPolicyOutput{})
 	pulumi.RegisterOutputType(TwingateSSHResourceAccessPolicyArrayOutput{})
+	pulumi.RegisterOutputType(TwingateSSHResourceAccessServiceOutput{})
+	pulumi.RegisterOutputType(TwingateSSHResourceAccessServiceArrayOutput{})
 	pulumi.RegisterOutputType(TwingateSSHResourceDownstreamOutput{})
 	pulumi.RegisterOutputType(TwingateSSHResourceDownstreamPtrOutput{})
 	pulumi.RegisterOutputType(TwingateSSHResourceUpstreamOutput{})
@@ -7296,6 +7597,8 @@ func init() {
 	pulumi.RegisterOutputType(TwingateWebAppResourceAccessGroupAccessPolicyArrayOutput{})
 	pulumi.RegisterOutputType(TwingateWebAppResourceAccessPolicyOutput{})
 	pulumi.RegisterOutputType(TwingateWebAppResourceAccessPolicyArrayOutput{})
+	pulumi.RegisterOutputType(TwingateWebAppResourceAccessServiceOutput{})
+	pulumi.RegisterOutputType(TwingateWebAppResourceAccessServiceArrayOutput{})
 	pulumi.RegisterOutputType(TwingateWebAppResourceDownstreamOutput{})
 	pulumi.RegisterOutputType(TwingateWebAppResourceDownstreamPtrOutput{})
 	pulumi.RegisterOutputType(TwingateWebAppResourceUpstreamOutput{})

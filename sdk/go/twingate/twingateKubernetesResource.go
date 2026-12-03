@@ -56,11 +56,62 @@ import (
 //			if err != nil {
 //				return err
 //			}
+//			devops, err := twingate.NewTwingateGroup(ctx, "devops", &twingate.TwingateGroupArgs{
+//				Name: pulumi.String("DevOps"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			ci, err := twingate.NewTwingateServiceAccount(ctx, "ci", &twingate.TwingateServiceAccountArgs{
+//				Name: pulumi.String("CI"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			testPolicy, err := twingate.GetTwingateSecurityPolicy(ctx, &twingate.GetTwingateSecurityPolicyArgs{
+//				Name: pulumi.StringRef("Default Policy"),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
 //			// Kubernetes resource accessed via in-cluster DNS
 //			_, err = twingate.NewTwingateKubernetesResource(ctx, "prod_cluster", &twingate.TwingateKubernetesResourceArgs{
-//				Name:            pulumi.String("Production K8s"),
-//				GatewayId:       main.ID(),
-//				RemoteNetworkId: prod.ID(),
+//				AccessGroups: twingate.TwingateKubernetesResourceAccessGroupArray{
+//					&twingate.TwingateKubernetesResourceAccessGroupArgs{
+//						AccessPolicies: twingate.TwingateKubernetesResourceAccessGroupAccessPolicyArray{
+//							&twingate.TwingateKubernetesResourceAccessGroupAccessPolicyArgs{
+//								Mode:         pulumi.String("AUTO_LOCK"),
+//								ApprovalMode: pulumi.String("AUTOMATIC"),
+//								Duration:     pulumi.String("30d"),
+//							},
+//						},
+//						GroupId:          devops.ID(),
+//						SecurityPolicyId: pulumi.String(testPolicy.Id),
+//					},
+//				},
+//				AccessPolicies: twingate.TwingateKubernetesResourceAccessPolicyArray{
+//					&twingate.TwingateKubernetesResourceAccessPolicyArgs{
+//						Mode:         pulumi.String("AUTO_LOCK"),
+//						ApprovalMode: pulumi.String("MANUAL"),
+//						Duration:     pulumi.String("12d"),
+//					},
+//				},
+//				AccessServices: twingate.TwingateKubernetesResourceAccessServiceArray{
+//					&twingate.TwingateKubernetesResourceAccessServiceArgs{
+//						ServiceAccountId: ci.ID(),
+//					},
+//				},
+//				Name:             pulumi.String("Production K8s"),
+//				GatewayId:        main.ID(),
+//				RemoteNetworkId:  prod.ID(),
+//				IsVisible:        pulumi.Bool(true),
+//				IsAuthoritative:  pulumi.Bool(true),
+//				SecurityPolicyId: pulumi.String(testPolicy.Id),
+//				Tags: pulumi.StringMap{
+//					"environment": pulumi.String("dev"),
+//					"owner":       pulumi.String("devops"),
+//					"project":     pulumi.String("api"),
+//				},
 //			})
 //			if err != nil {
 //				return err
@@ -87,6 +138,8 @@ type TwingateKubernetesResource struct {
 	AccessGroups TwingateKubernetesResourceAccessGroupArrayOutput `pulumi:"accessGroups"`
 	// Restrict access according to JIT access policy
 	AccessPolicies TwingateKubernetesResourceAccessPolicyArrayOutput `pulumi:"accessPolicies"`
+	// Restrict access to certain service account
+	AccessServices TwingateKubernetesResourceAccessServiceArrayOutput `pulumi:"accessServices"`
 	// The address of the Kubernetes Resource (IP or FQDN).
 	Address pulumi.StringOutput `pulumi:"address"`
 	// Set a DNS alias address for the Resource. Must be a DNS-valid name string.
@@ -99,6 +152,8 @@ type TwingateKubernetesResource struct {
 	GatewayId pulumi.StringOutput `pulumi:"gatewayId"`
 	// Whether the Gateway is running inside the same Kubernetes cluster that is represented by the Kubernetes Resource. Default is `true`.
 	InCluster pulumi.BoolOutput `pulumi:"inCluster"`
+	// Determines whether assignments in the access block will override any existing assignments. Default is `true`. If set to `false`, assignments made outside of Terraform will be ignored.
+	IsAuthoritative pulumi.BoolOutput `pulumi:"isAuthoritative"`
 	// Controls whether this Resource will be visible in the main Resource list in the Twingate Client. Default is `true`.
 	IsVisible pulumi.BoolOutput `pulumi:"isVisible"`
 	// The name of the Kubernetes Resource.
@@ -153,6 +208,8 @@ type twingateKubernetesResourceState struct {
 	AccessGroups []TwingateKubernetesResourceAccessGroup `pulumi:"accessGroups"`
 	// Restrict access according to JIT access policy
 	AccessPolicies []TwingateKubernetesResourceAccessPolicy `pulumi:"accessPolicies"`
+	// Restrict access to certain service account
+	AccessServices []TwingateKubernetesResourceAccessService `pulumi:"accessServices"`
 	// The address of the Kubernetes Resource (IP or FQDN).
 	Address *string `pulumi:"address"`
 	// Set a DNS alias address for the Resource. Must be a DNS-valid name string.
@@ -165,6 +222,8 @@ type twingateKubernetesResourceState struct {
 	GatewayId *string `pulumi:"gatewayId"`
 	// Whether the Gateway is running inside the same Kubernetes cluster that is represented by the Kubernetes Resource. Default is `true`.
 	InCluster *bool `pulumi:"inCluster"`
+	// Determines whether assignments in the access block will override any existing assignments. Default is `true`. If set to `false`, assignments made outside of Terraform will be ignored.
+	IsAuthoritative *bool `pulumi:"isAuthoritative"`
 	// Controls whether this Resource will be visible in the main Resource list in the Twingate Client. Default is `true`.
 	IsVisible *bool `pulumi:"isVisible"`
 	// The name of the Kubernetes Resource.
@@ -184,6 +243,8 @@ type TwingateKubernetesResourceState struct {
 	AccessGroups TwingateKubernetesResourceAccessGroupArrayInput
 	// Restrict access according to JIT access policy
 	AccessPolicies TwingateKubernetesResourceAccessPolicyArrayInput
+	// Restrict access to certain service account
+	AccessServices TwingateKubernetesResourceAccessServiceArrayInput
 	// The address of the Kubernetes Resource (IP or FQDN).
 	Address pulumi.StringPtrInput
 	// Set a DNS alias address for the Resource. Must be a DNS-valid name string.
@@ -196,6 +257,8 @@ type TwingateKubernetesResourceState struct {
 	GatewayId pulumi.StringPtrInput
 	// Whether the Gateway is running inside the same Kubernetes cluster that is represented by the Kubernetes Resource. Default is `true`.
 	InCluster pulumi.BoolPtrInput
+	// Determines whether assignments in the access block will override any existing assignments. Default is `true`. If set to `false`, assignments made outside of Terraform will be ignored.
+	IsAuthoritative pulumi.BoolPtrInput
 	// Controls whether this Resource will be visible in the main Resource list in the Twingate Client. Default is `true`.
 	IsVisible pulumi.BoolPtrInput
 	// The name of the Kubernetes Resource.
@@ -219,6 +282,8 @@ type twingateKubernetesResourceArgs struct {
 	AccessGroups []TwingateKubernetesResourceAccessGroup `pulumi:"accessGroups"`
 	// Restrict access according to JIT access policy
 	AccessPolicies []TwingateKubernetesResourceAccessPolicy `pulumi:"accessPolicies"`
+	// Restrict access to certain service account
+	AccessServices []TwingateKubernetesResourceAccessService `pulumi:"accessServices"`
 	// The address of the Kubernetes Resource (IP or FQDN).
 	Address *string `pulumi:"address"`
 	// Set a DNS alias address for the Resource. Must be a DNS-valid name string.
@@ -231,6 +296,8 @@ type twingateKubernetesResourceArgs struct {
 	GatewayId string `pulumi:"gatewayId"`
 	// Whether the Gateway is running inside the same Kubernetes cluster that is represented by the Kubernetes Resource. Default is `true`.
 	InCluster *bool `pulumi:"inCluster"`
+	// Determines whether assignments in the access block will override any existing assignments. Default is `true`. If set to `false`, assignments made outside of Terraform will be ignored.
+	IsAuthoritative *bool `pulumi:"isAuthoritative"`
 	// Controls whether this Resource will be visible in the main Resource list in the Twingate Client. Default is `true`.
 	IsVisible *bool `pulumi:"isVisible"`
 	// The name of the Kubernetes Resource.
@@ -249,6 +316,8 @@ type TwingateKubernetesResourceArgs struct {
 	AccessGroups TwingateKubernetesResourceAccessGroupArrayInput
 	// Restrict access according to JIT access policy
 	AccessPolicies TwingateKubernetesResourceAccessPolicyArrayInput
+	// Restrict access to certain service account
+	AccessServices TwingateKubernetesResourceAccessServiceArrayInput
 	// The address of the Kubernetes Resource (IP or FQDN).
 	Address pulumi.StringPtrInput
 	// Set a DNS alias address for the Resource. Must be a DNS-valid name string.
@@ -261,6 +330,8 @@ type TwingateKubernetesResourceArgs struct {
 	GatewayId pulumi.StringInput
 	// Whether the Gateway is running inside the same Kubernetes cluster that is represented by the Kubernetes Resource. Default is `true`.
 	InCluster pulumi.BoolPtrInput
+	// Determines whether assignments in the access block will override any existing assignments. Default is `true`. If set to `false`, assignments made outside of Terraform will be ignored.
+	IsAuthoritative pulumi.BoolPtrInput
 	// Controls whether this Resource will be visible in the main Resource list in the Twingate Client. Default is `true`.
 	IsVisible pulumi.BoolPtrInput
 	// The name of the Kubernetes Resource.
@@ -374,6 +445,13 @@ func (o TwingateKubernetesResourceOutput) AccessPolicies() TwingateKubernetesRes
 	}).(TwingateKubernetesResourceAccessPolicyArrayOutput)
 }
 
+// Restrict access to certain service account
+func (o TwingateKubernetesResourceOutput) AccessServices() TwingateKubernetesResourceAccessServiceArrayOutput {
+	return o.ApplyT(func(v *TwingateKubernetesResource) TwingateKubernetesResourceAccessServiceArrayOutput {
+		return v.AccessServices
+	}).(TwingateKubernetesResourceAccessServiceArrayOutput)
+}
+
 // The address of the Kubernetes Resource (IP or FQDN).
 func (o TwingateKubernetesResourceOutput) Address() pulumi.StringOutput {
 	return o.ApplyT(func(v *TwingateKubernetesResource) pulumi.StringOutput { return v.Address }).(pulumi.StringOutput)
@@ -402,6 +480,11 @@ func (o TwingateKubernetesResourceOutput) GatewayId() pulumi.StringOutput {
 // Whether the Gateway is running inside the same Kubernetes cluster that is represented by the Kubernetes Resource. Default is `true`.
 func (o TwingateKubernetesResourceOutput) InCluster() pulumi.BoolOutput {
 	return o.ApplyT(func(v *TwingateKubernetesResource) pulumi.BoolOutput { return v.InCluster }).(pulumi.BoolOutput)
+}
+
+// Determines whether assignments in the access block will override any existing assignments. Default is `true`. If set to `false`, assignments made outside of Terraform will be ignored.
+func (o TwingateKubernetesResourceOutput) IsAuthoritative() pulumi.BoolOutput {
+	return o.ApplyT(func(v *TwingateKubernetesResource) pulumi.BoolOutput { return v.IsAuthoritative }).(pulumi.BoolOutput)
 }
 
 // Controls whether this Resource will be visible in the main Resource list in the Twingate Client. Default is `true`.

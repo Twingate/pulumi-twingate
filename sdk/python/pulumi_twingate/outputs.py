@@ -24,6 +24,7 @@ __all__ = [
     'TwingateKubernetesResourceAccessGroup',
     'TwingateKubernetesResourceAccessGroupAccessPolicy',
     'TwingateKubernetesResourceAccessPolicy',
+    'TwingateKubernetesResourceAccessService',
     'TwingateResourceAccessGroup',
     'TwingateResourceAccessGroupAccessPolicy',
     'TwingateResourceAccessPolicy',
@@ -34,11 +35,13 @@ __all__ = [
     'TwingateSSHResourceAccessGroup',
     'TwingateSSHResourceAccessGroupAccessPolicy',
     'TwingateSSHResourceAccessPolicy',
+    'TwingateSSHResourceAccessService',
     'TwingateSSHResourceDownstream',
     'TwingateSSHResourceUpstream',
     'TwingateWebAppResourceAccessGroup',
     'TwingateWebAppResourceAccessGroupAccessPolicy',
     'TwingateWebAppResourceAccessPolicy',
+    'TwingateWebAppResourceAccessService',
     'TwingateWebAppResourceDownstream',
     'TwingateWebAppResourceUpstream',
     'GetTwingateConnectorsConnectorResult',
@@ -702,6 +705,42 @@ class TwingateKubernetesResourceAccessPolicy(dict):
 
 
 @pulumi.output_type
+class TwingateKubernetesResourceAccessService(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "serviceAccountId":
+            suggest = "service_account_id"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in TwingateKubernetesResourceAccessService. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        TwingateKubernetesResourceAccessService.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        TwingateKubernetesResourceAccessService.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 service_account_id: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str service_account_id: The ID of the service account that should have access to this Resource.
+        """
+        if service_account_id is not None:
+            pulumi.set(__self__, "service_account_id", service_account_id)
+
+    @_builtins.property
+    @pulumi.getter(name="serviceAccountId")
+    def service_account_id(self) -> Optional[_builtins.str]:
+        """
+        The ID of the service account that should have access to this Resource.
+        """
+        return pulumi.get(self, "service_account_id")
+
+
+@pulumi.output_type
 class TwingateResourceAccessGroup(dict):
     @staticmethod
     def __key_warning(key: str):
@@ -1220,6 +1259,42 @@ class TwingateSSHResourceAccessPolicy(dict):
 
 
 @pulumi.output_type
+class TwingateSSHResourceAccessService(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "serviceAccountId":
+            suggest = "service_account_id"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in TwingateSSHResourceAccessService. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        TwingateSSHResourceAccessService.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        TwingateSSHResourceAccessService.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 service_account_id: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str service_account_id: The ID of the service account that should have access to this Resource.
+        """
+        if service_account_id is not None:
+            pulumi.set(__self__, "service_account_id", service_account_id)
+
+    @_builtins.property
+    @pulumi.getter(name="serviceAccountId")
+    def service_account_id(self) -> Optional[_builtins.str]:
+        """
+        The ID of the service account that should have access to this Resource.
+        """
+        return pulumi.get(self, "service_account_id")
+
+
+@pulumi.output_type
 class TwingateSSHResourceDownstream(dict):
     def __init__(__self__, *,
                  port: Optional[_builtins.int] = None):
@@ -1439,6 +1514,42 @@ class TwingateWebAppResourceAccessPolicy(dict):
         This will set the access_policy mode for the policy. The valid values are `MANUAL`, `AUTO_LOCK` and `ACCESS_REQUEST`.
         """
         return pulumi.get(self, "mode")
+
+
+@pulumi.output_type
+class TwingateWebAppResourceAccessService(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "serviceAccountId":
+            suggest = "service_account_id"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in TwingateWebAppResourceAccessService. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        TwingateWebAppResourceAccessService.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        TwingateWebAppResourceAccessService.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 service_account_id: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str service_account_id: The ID of the service account that should have access to this Resource.
+        """
+        if service_account_id is not None:
+            pulumi.set(__self__, "service_account_id", service_account_id)
+
+    @_builtins.property
+    @pulumi.getter(name="serviceAccountId")
+    def service_account_id(self) -> Optional[_builtins.str]:
+        """
+        The ID of the service account that should have access to this Resource.
+        """
+        return pulumi.get(self, "service_account_id")
 
 
 @pulumi.output_type

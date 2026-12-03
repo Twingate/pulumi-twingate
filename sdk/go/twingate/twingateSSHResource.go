@@ -64,7 +64,50 @@ import (
 //			if err != nil {
 //				return err
 //			}
+//			devops, err := twingate.NewTwingateGroup(ctx, "devops", &twingate.TwingateGroupArgs{
+//				Name: pulumi.String("DevOps"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			ci, err := twingate.NewTwingateServiceAccount(ctx, "ci", &twingate.TwingateServiceAccountArgs{
+//				Name: pulumi.String("CI"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			testPolicy, err := twingate.GetTwingateSecurityPolicy(ctx, &twingate.GetTwingateSecurityPolicyArgs{
+//				Name: pulumi.StringRef("Default Policy"),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
 //			_, err = twingate.NewTwingateSSHResource(ctx, "ssh_server", &twingate.TwingateSSHResourceArgs{
+//				AccessGroups: twingate.TwingateSSHResourceAccessGroupArray{
+//					&twingate.TwingateSSHResourceAccessGroupArgs{
+//						AccessPolicies: twingate.TwingateSSHResourceAccessGroupAccessPolicyArray{
+//							&twingate.TwingateSSHResourceAccessGroupAccessPolicyArgs{
+//								Mode:         pulumi.String("AUTO_LOCK"),
+//								ApprovalMode: pulumi.String("AUTOMATIC"),
+//								Duration:     pulumi.String("30d"),
+//							},
+//						},
+//						GroupId:          devops.ID(),
+//						SecurityPolicyId: pulumi.String(testPolicy.Id),
+//					},
+//				},
+//				AccessPolicies: twingate.TwingateSSHResourceAccessPolicyArray{
+//					&twingate.TwingateSSHResourceAccessPolicyArgs{
+//						Mode:         pulumi.String("AUTO_LOCK"),
+//						ApprovalMode: pulumi.String("MANUAL"),
+//						Duration:     pulumi.String("12d"),
+//					},
+//				},
+//				AccessServices: twingate.TwingateSSHResourceAccessServiceArray{
+//					&twingate.TwingateSSHResourceAccessServiceArgs{
+//						ServiceAccountId: ci.ID(),
+//					},
+//				},
 //				Name:            pulumi.String("SSH Server"),
 //				GatewayId:       main.ID(),
 //				Alias:           pulumi.String("test.int"),
@@ -75,6 +118,14 @@ import (
 //				},
 //				Upstream: &twingate.TwingateSSHResourceUpstreamArgs{
 //					Port: pulumi.Int(22),
+//				},
+//				IsVisible:        pulumi.Bool(true),
+//				IsAuthoritative:  pulumi.Bool(true),
+//				SecurityPolicyId: pulumi.String(testPolicy.Id),
+//				Tags: pulumi.StringMap{
+//					"environment": pulumi.String("dev"),
+//					"owner":       pulumi.String("devops"),
+//					"project":     pulumi.String("api"),
 //				},
 //			})
 //			if err != nil {
@@ -92,6 +143,8 @@ type TwingateSSHResource struct {
 	AccessGroups TwingateSSHResourceAccessGroupArrayOutput `pulumi:"accessGroups"`
 	// Restrict access according to JIT access policy
 	AccessPolicies TwingateSSHResourceAccessPolicyArrayOutput `pulumi:"accessPolicies"`
+	// Restrict access to certain service account
+	AccessServices TwingateSSHResourceAccessServiceArrayOutput `pulumi:"accessServices"`
 	// The address of the SSH Resource (IP or FQDN).
 	Address pulumi.StringOutput `pulumi:"address"`
 	// Set a DNS alias address for the Resource. Must be a DNS-valid name string.
@@ -100,6 +153,8 @@ type TwingateSSHResource struct {
 	Downstream TwingateSSHResourceDownstreamOutput `pulumi:"downstream"`
 	// The ID of the Gateway used to access this SSH Resource.
 	GatewayId pulumi.StringOutput `pulumi:"gatewayId"`
+	// Determines whether assignments in the access block will override any existing assignments. Default is `true`. If set to `false`, assignments made outside of Terraform will be ignored.
+	IsAuthoritative pulumi.BoolOutput `pulumi:"isAuthoritative"`
 	// Controls whether this Resource will be visible in the main Resource list in the Twingate Client. Default is `true`.
 	IsVisible pulumi.BoolOutput `pulumi:"isVisible"`
 	// The name of the SSH Resource.
@@ -159,6 +214,8 @@ type twingateSSHResourceState struct {
 	AccessGroups []TwingateSSHResourceAccessGroup `pulumi:"accessGroups"`
 	// Restrict access according to JIT access policy
 	AccessPolicies []TwingateSSHResourceAccessPolicy `pulumi:"accessPolicies"`
+	// Restrict access to certain service account
+	AccessServices []TwingateSSHResourceAccessService `pulumi:"accessServices"`
 	// The address of the SSH Resource (IP or FQDN).
 	Address *string `pulumi:"address"`
 	// Set a DNS alias address for the Resource. Must be a DNS-valid name string.
@@ -167,6 +224,8 @@ type twingateSSHResourceState struct {
 	Downstream *TwingateSSHResourceDownstream `pulumi:"downstream"`
 	// The ID of the Gateway used to access this SSH Resource.
 	GatewayId *string `pulumi:"gatewayId"`
+	// Determines whether assignments in the access block will override any existing assignments. Default is `true`. If set to `false`, assignments made outside of Terraform will be ignored.
+	IsAuthoritative *bool `pulumi:"isAuthoritative"`
 	// Controls whether this Resource will be visible in the main Resource list in the Twingate Client. Default is `true`.
 	IsVisible *bool `pulumi:"isVisible"`
 	// The name of the SSH Resource.
@@ -188,6 +247,8 @@ type TwingateSSHResourceState struct {
 	AccessGroups TwingateSSHResourceAccessGroupArrayInput
 	// Restrict access according to JIT access policy
 	AccessPolicies TwingateSSHResourceAccessPolicyArrayInput
+	// Restrict access to certain service account
+	AccessServices TwingateSSHResourceAccessServiceArrayInput
 	// The address of the SSH Resource (IP or FQDN).
 	Address pulumi.StringPtrInput
 	// Set a DNS alias address for the Resource. Must be a DNS-valid name string.
@@ -196,6 +257,8 @@ type TwingateSSHResourceState struct {
 	Downstream TwingateSSHResourceDownstreamPtrInput
 	// The ID of the Gateway used to access this SSH Resource.
 	GatewayId pulumi.StringPtrInput
+	// Determines whether assignments in the access block will override any existing assignments. Default is `true`. If set to `false`, assignments made outside of Terraform will be ignored.
+	IsAuthoritative pulumi.BoolPtrInput
 	// Controls whether this Resource will be visible in the main Resource list in the Twingate Client. Default is `true`.
 	IsVisible pulumi.BoolPtrInput
 	// The name of the SSH Resource.
@@ -221,6 +284,8 @@ type twingateSSHResourceArgs struct {
 	AccessGroups []TwingateSSHResourceAccessGroup `pulumi:"accessGroups"`
 	// Restrict access according to JIT access policy
 	AccessPolicies []TwingateSSHResourceAccessPolicy `pulumi:"accessPolicies"`
+	// Restrict access to certain service account
+	AccessServices []TwingateSSHResourceAccessService `pulumi:"accessServices"`
 	// The address of the SSH Resource (IP or FQDN).
 	Address string `pulumi:"address"`
 	// Set a DNS alias address for the Resource. Must be a DNS-valid name string.
@@ -229,6 +294,8 @@ type twingateSSHResourceArgs struct {
 	Downstream *TwingateSSHResourceDownstream `pulumi:"downstream"`
 	// The ID of the Gateway used to access this SSH Resource.
 	GatewayId string `pulumi:"gatewayId"`
+	// Determines whether assignments in the access block will override any existing assignments. Default is `true`. If set to `false`, assignments made outside of Terraform will be ignored.
+	IsAuthoritative *bool `pulumi:"isAuthoritative"`
 	// Controls whether this Resource will be visible in the main Resource list in the Twingate Client. Default is `true`.
 	IsVisible *bool `pulumi:"isVisible"`
 	// The name of the SSH Resource.
@@ -249,6 +316,8 @@ type TwingateSSHResourceArgs struct {
 	AccessGroups TwingateSSHResourceAccessGroupArrayInput
 	// Restrict access according to JIT access policy
 	AccessPolicies TwingateSSHResourceAccessPolicyArrayInput
+	// Restrict access to certain service account
+	AccessServices TwingateSSHResourceAccessServiceArrayInput
 	// The address of the SSH Resource (IP or FQDN).
 	Address pulumi.StringInput
 	// Set a DNS alias address for the Resource. Must be a DNS-valid name string.
@@ -257,6 +326,8 @@ type TwingateSSHResourceArgs struct {
 	Downstream TwingateSSHResourceDownstreamPtrInput
 	// The ID of the Gateway used to access this SSH Resource.
 	GatewayId pulumi.StringInput
+	// Determines whether assignments in the access block will override any existing assignments. Default is `true`. If set to `false`, assignments made outside of Terraform will be ignored.
+	IsAuthoritative pulumi.BoolPtrInput
 	// Controls whether this Resource will be visible in the main Resource list in the Twingate Client. Default is `true`.
 	IsVisible pulumi.BoolPtrInput
 	// The name of the SSH Resource.
@@ -368,6 +439,11 @@ func (o TwingateSSHResourceOutput) AccessPolicies() TwingateSSHResourceAccessPol
 	return o.ApplyT(func(v *TwingateSSHResource) TwingateSSHResourceAccessPolicyArrayOutput { return v.AccessPolicies }).(TwingateSSHResourceAccessPolicyArrayOutput)
 }
 
+// Restrict access to certain service account
+func (o TwingateSSHResourceOutput) AccessServices() TwingateSSHResourceAccessServiceArrayOutput {
+	return o.ApplyT(func(v *TwingateSSHResource) TwingateSSHResourceAccessServiceArrayOutput { return v.AccessServices }).(TwingateSSHResourceAccessServiceArrayOutput)
+}
+
 // The address of the SSH Resource (IP or FQDN).
 func (o TwingateSSHResourceOutput) Address() pulumi.StringOutput {
 	return o.ApplyT(func(v *TwingateSSHResource) pulumi.StringOutput { return v.Address }).(pulumi.StringOutput)
@@ -386,6 +462,11 @@ func (o TwingateSSHResourceOutput) Downstream() TwingateSSHResourceDownstreamOut
 // The ID of the Gateway used to access this SSH Resource.
 func (o TwingateSSHResourceOutput) GatewayId() pulumi.StringOutput {
 	return o.ApplyT(func(v *TwingateSSHResource) pulumi.StringOutput { return v.GatewayId }).(pulumi.StringOutput)
+}
+
+// Determines whether assignments in the access block will override any existing assignments. Default is `true`. If set to `false`, assignments made outside of Terraform will be ignored.
+func (o TwingateSSHResourceOutput) IsAuthoritative() pulumi.BoolOutput {
+	return o.ApplyT(func(v *TwingateSSHResource) pulumi.BoolOutput { return v.IsAuthoritative }).(pulumi.BoolOutput)
 }
 
 // Controls whether this Resource will be visible in the main Resource list in the Twingate Client. Default is `true`.

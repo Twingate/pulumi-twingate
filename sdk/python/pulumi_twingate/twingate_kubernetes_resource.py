@@ -25,11 +25,13 @@ class TwingateKubernetesResourceArgs:
                  remote_network_id: pulumi.Input[_builtins.str],
                  access_groups: pulumi.Input[Optional[Sequence[pulumi.Input['TwingateKubernetesResourceAccessGroupArgs']]]] = None,
                  access_policies: pulumi.Input[Optional[Sequence[pulumi.Input['TwingateKubernetesResourceAccessPolicyArgs']]]] = None,
+                 access_services: pulumi.Input[Optional[Sequence[pulumi.Input['TwingateKubernetesResourceAccessServiceArgs']]]] = None,
                  address: pulumi.Input[Optional[_builtins.str]] = None,
                  alias: pulumi.Input[Optional[_builtins.str]] = None,
                  bearer_token_file: pulumi.Input[Optional[_builtins.str]] = None,
                  ca_file: pulumi.Input[Optional[_builtins.str]] = None,
                  in_cluster: pulumi.Input[Optional[_builtins.bool]] = None,
+                 is_authoritative: pulumi.Input[Optional[_builtins.bool]] = None,
                  is_visible: pulumi.Input[Optional[_builtins.bool]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  security_policy_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -41,11 +43,13 @@ class TwingateKubernetesResourceArgs:
         :param pulumi.Input[_builtins.str] remote_network_id: The ID of the Remote Network the Kubernetes Resource belongs to.
         :param pulumi.Input[Sequence[pulumi.Input['TwingateKubernetesResourceAccessGroupArgs']]] access_groups: Restrict access to certain group
         :param pulumi.Input[Sequence[pulumi.Input['TwingateKubernetesResourceAccessPolicyArgs']]] access_policies: Restrict access according to JIT access policy
+        :param pulumi.Input[Sequence[pulumi.Input['TwingateKubernetesResourceAccessServiceArgs']]] access_services: Restrict access to certain service account
         :param pulumi.Input[_builtins.str] address: The address of the Kubernetes Resource (IP or FQDN).
         :param pulumi.Input[_builtins.str] alias: Set a DNS alias address for the Resource. Must be a DNS-valid name string.
         :param pulumi.Input[_builtins.str] bearer_token_file: Path to bearer token file. It's required when `in_cluster` is set to `false`.
         :param pulumi.Input[_builtins.str] ca_file: Path to CA certificate file. It's required when `in_cluster` is set to `false`.
         :param pulumi.Input[_builtins.bool] in_cluster: Whether the Gateway is running inside the same Kubernetes cluster that is represented by the Kubernetes Resource. Default is `true`.
+        :param pulumi.Input[_builtins.bool] is_authoritative: Determines whether assignments in the access block will override any existing assignments. Default is `true`. If set to `false`, assignments made outside of Terraform will be ignored.
         :param pulumi.Input[_builtins.bool] is_visible: Controls whether this Resource will be visible in the main Resource list in the Twingate Client. Default is `true`.
         :param pulumi.Input[_builtins.str] name: The name of the Kubernetes Resource.
         :param pulumi.Input[_builtins.str] security_policy_id: The ID of a `get_twingate_security_policy` to set as this Resource's Security Policy. Default is 'Null' which points to `Default Policy` on Admin console.
@@ -57,6 +61,8 @@ class TwingateKubernetesResourceArgs:
             pulumi.set(__self__, "access_groups", access_groups)
         if access_policies is not None:
             pulumi.set(__self__, "access_policies", access_policies)
+        if access_services is not None:
+            pulumi.set(__self__, "access_services", access_services)
         if address is not None:
             pulumi.set(__self__, "address", address)
         if alias is not None:
@@ -67,6 +73,8 @@ class TwingateKubernetesResourceArgs:
             pulumi.set(__self__, "ca_file", ca_file)
         if in_cluster is not None:
             pulumi.set(__self__, "in_cluster", in_cluster)
+        if is_authoritative is not None:
+            pulumi.set(__self__, "is_authoritative", is_authoritative)
         if is_visible is not None:
             pulumi.set(__self__, "is_visible", is_visible)
         if name is not None:
@@ -123,6 +131,18 @@ class TwingateKubernetesResourceArgs:
     @access_policies.setter
     def access_policies(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['TwingateKubernetesResourceAccessPolicyArgs']]]]):
         pulumi.set(self, "access_policies", value)
+
+    @_builtins.property
+    @pulumi.getter(name="accessServices")
+    def access_services(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['TwingateKubernetesResourceAccessServiceArgs']]]]:
+        """
+        Restrict access to certain service account
+        """
+        return pulumi.get(self, "access_services")
+
+    @access_services.setter
+    def access_services(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['TwingateKubernetesResourceAccessServiceArgs']]]]):
+        pulumi.set(self, "access_services", value)
 
     @_builtins.property
     @pulumi.getter
@@ -185,6 +205,18 @@ class TwingateKubernetesResourceArgs:
         pulumi.set(self, "in_cluster", value)
 
     @_builtins.property
+    @pulumi.getter(name="isAuthoritative")
+    def is_authoritative(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Determines whether assignments in the access block will override any existing assignments. Default is `true`. If set to `false`, assignments made outside of Terraform will be ignored.
+        """
+        return pulumi.get(self, "is_authoritative")
+
+    @is_authoritative.setter
+    def is_authoritative(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "is_authoritative", value)
+
+    @_builtins.property
     @pulumi.getter(name="isVisible")
     def is_visible(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
@@ -238,12 +270,14 @@ class _TwingateKubernetesResourceState:
     def __init__(__self__, *,
                  access_groups: pulumi.Input[Optional[Sequence[pulumi.Input['TwingateKubernetesResourceAccessGroupArgs']]]] = None,
                  access_policies: pulumi.Input[Optional[Sequence[pulumi.Input['TwingateKubernetesResourceAccessPolicyArgs']]]] = None,
+                 access_services: pulumi.Input[Optional[Sequence[pulumi.Input['TwingateKubernetesResourceAccessServiceArgs']]]] = None,
                  address: pulumi.Input[Optional[_builtins.str]] = None,
                  alias: pulumi.Input[Optional[_builtins.str]] = None,
                  bearer_token_file: pulumi.Input[Optional[_builtins.str]] = None,
                  ca_file: pulumi.Input[Optional[_builtins.str]] = None,
                  gateway_id: pulumi.Input[Optional[_builtins.str]] = None,
                  in_cluster: pulumi.Input[Optional[_builtins.bool]] = None,
+                 is_authoritative: pulumi.Input[Optional[_builtins.bool]] = None,
                  is_visible: pulumi.Input[Optional[_builtins.bool]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  remote_network_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -255,12 +289,14 @@ class _TwingateKubernetesResourceState:
 
         :param pulumi.Input[Sequence[pulumi.Input['TwingateKubernetesResourceAccessGroupArgs']]] access_groups: Restrict access to certain group
         :param pulumi.Input[Sequence[pulumi.Input['TwingateKubernetesResourceAccessPolicyArgs']]] access_policies: Restrict access according to JIT access policy
+        :param pulumi.Input[Sequence[pulumi.Input['TwingateKubernetesResourceAccessServiceArgs']]] access_services: Restrict access to certain service account
         :param pulumi.Input[_builtins.str] address: The address of the Kubernetes Resource (IP or FQDN).
         :param pulumi.Input[_builtins.str] alias: Set a DNS alias address for the Resource. Must be a DNS-valid name string.
         :param pulumi.Input[_builtins.str] bearer_token_file: Path to bearer token file. It's required when `in_cluster` is set to `false`.
         :param pulumi.Input[_builtins.str] ca_file: Path to CA certificate file. It's required when `in_cluster` is set to `false`.
         :param pulumi.Input[_builtins.str] gateway_id: The ID of the Gateway used to access this Kubernetes Resource.
         :param pulumi.Input[_builtins.bool] in_cluster: Whether the Gateway is running inside the same Kubernetes cluster that is represented by the Kubernetes Resource. Default is `true`.
+        :param pulumi.Input[_builtins.bool] is_authoritative: Determines whether assignments in the access block will override any existing assignments. Default is `true`. If set to `false`, assignments made outside of Terraform will be ignored.
         :param pulumi.Input[_builtins.bool] is_visible: Controls whether this Resource will be visible in the main Resource list in the Twingate Client. Default is `true`.
         :param pulumi.Input[_builtins.str] name: The name of the Kubernetes Resource.
         :param pulumi.Input[_builtins.str] remote_network_id: The ID of the Remote Network the Kubernetes Resource belongs to.
@@ -272,6 +308,8 @@ class _TwingateKubernetesResourceState:
             pulumi.set(__self__, "access_groups", access_groups)
         if access_policies is not None:
             pulumi.set(__self__, "access_policies", access_policies)
+        if access_services is not None:
+            pulumi.set(__self__, "access_services", access_services)
         if address is not None:
             pulumi.set(__self__, "address", address)
         if alias is not None:
@@ -284,6 +322,8 @@ class _TwingateKubernetesResourceState:
             pulumi.set(__self__, "gateway_id", gateway_id)
         if in_cluster is not None:
             pulumi.set(__self__, "in_cluster", in_cluster)
+        if is_authoritative is not None:
+            pulumi.set(__self__, "is_authoritative", is_authoritative)
         if is_visible is not None:
             pulumi.set(__self__, "is_visible", is_visible)
         if name is not None:
@@ -320,6 +360,18 @@ class _TwingateKubernetesResourceState:
     @access_policies.setter
     def access_policies(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['TwingateKubernetesResourceAccessPolicyArgs']]]]):
         pulumi.set(self, "access_policies", value)
+
+    @_builtins.property
+    @pulumi.getter(name="accessServices")
+    def access_services(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['TwingateKubernetesResourceAccessServiceArgs']]]]:
+        """
+        Restrict access to certain service account
+        """
+        return pulumi.get(self, "access_services")
+
+    @access_services.setter
+    def access_services(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['TwingateKubernetesResourceAccessServiceArgs']]]]):
+        pulumi.set(self, "access_services", value)
 
     @_builtins.property
     @pulumi.getter
@@ -392,6 +444,18 @@ class _TwingateKubernetesResourceState:
     @in_cluster.setter
     def in_cluster(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "in_cluster", value)
+
+    @_builtins.property
+    @pulumi.getter(name="isAuthoritative")
+    def is_authoritative(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Determines whether assignments in the access block will override any existing assignments. Default is `true`. If set to `false`, assignments made outside of Terraform will be ignored.
+        """
+        return pulumi.get(self, "is_authoritative")
+
+    @is_authoritative.setter
+    def is_authoritative(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "is_authoritative", value)
 
     @_builtins.property
     @pulumi.getter(name="isVisible")
@@ -474,12 +538,14 @@ class TwingateKubernetesResource(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  access_groups: pulumi.Input[Optional[Sequence[pulumi.Input[Union['TwingateKubernetesResourceAccessGroupArgs', 'TwingateKubernetesResourceAccessGroupArgsDict', 'outputs.TwingateKubernetesResourceAccessGroup']]]]] = None,
                  access_policies: pulumi.Input[Optional[Sequence[pulumi.Input[Union['TwingateKubernetesResourceAccessPolicyArgs', 'TwingateKubernetesResourceAccessPolicyArgsDict', 'outputs.TwingateKubernetesResourceAccessPolicy']]]]] = None,
+                 access_services: pulumi.Input[Optional[Sequence[pulumi.Input[Union['TwingateKubernetesResourceAccessServiceArgs', 'TwingateKubernetesResourceAccessServiceArgsDict', 'outputs.TwingateKubernetesResourceAccessService']]]]] = None,
                  address: pulumi.Input[Optional[_builtins.str]] = None,
                  alias: pulumi.Input[Optional[_builtins.str]] = None,
                  bearer_token_file: pulumi.Input[Optional[_builtins.str]] = None,
                  ca_file: pulumi.Input[Optional[_builtins.str]] = None,
                  gateway_id: pulumi.Input[Optional[_builtins.str]] = None,
                  in_cluster: pulumi.Input[Optional[_builtins.bool]] = None,
+                 is_authoritative: pulumi.Input[Optional[_builtins.bool]] = None,
                  is_visible: pulumi.Input[Optional[_builtins.bool]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  remote_network_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -504,11 +570,39 @@ class TwingateKubernetesResource(pulumi.CustomResource):
             remote_network_id=prod.id,
             address="10.0.0.1:8443",
             x509_ca_id=tls.id)
+        devops = twingate.TwingateGroup("devops", name="DevOps")
+        ci = twingate.TwingateServiceAccount("ci", name="CI")
+        test_policy = twingate.get_twingate_security_policy(name="Default Policy")
         # Kubernetes resource accessed via in-cluster DNS
         prod_cluster = twingate.TwingateKubernetesResource("prod_cluster",
+            access_groups=[{
+                "access_policies": [{
+                    "mode": "AUTO_LOCK",
+                    "approval_mode": "AUTOMATIC",
+                    "duration": "30d",
+                }],
+                "group_id": devops.id,
+                "security_policy_id": test_policy.id,
+            }],
+            access_policies=[{
+                "mode": "AUTO_LOCK",
+                "approval_mode": "MANUAL",
+                "duration": "12d",
+            }],
+            access_services=[{
+                "service_account_id": ci.id,
+            }],
             name="Production K8s",
             gateway_id=main.id,
-            remote_network_id=prod.id)
+            remote_network_id=prod.id,
+            is_visible=True,
+            is_authoritative=True,
+            security_policy_id=test_policy.id,
+            tags={
+                "environment": "dev",
+                "owner": "devops",
+                "project": "api",
+            })
         # Kubernetes resource accessed via external address
         external_cluster = twingate.TwingateKubernetesResource("external_cluster",
             name="External K8s",
@@ -522,12 +616,14 @@ class TwingateKubernetesResource(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Sequence[pulumi.Input[Union['TwingateKubernetesResourceAccessGroupArgs', 'TwingateKubernetesResourceAccessGroupArgsDict', 'outputs.TwingateKubernetesResourceAccessGroup']]]] access_groups: Restrict access to certain group
         :param pulumi.Input[Sequence[pulumi.Input[Union['TwingateKubernetesResourceAccessPolicyArgs', 'TwingateKubernetesResourceAccessPolicyArgsDict', 'outputs.TwingateKubernetesResourceAccessPolicy']]]] access_policies: Restrict access according to JIT access policy
+        :param pulumi.Input[Sequence[pulumi.Input[Union['TwingateKubernetesResourceAccessServiceArgs', 'TwingateKubernetesResourceAccessServiceArgsDict', 'outputs.TwingateKubernetesResourceAccessService']]]] access_services: Restrict access to certain service account
         :param pulumi.Input[_builtins.str] address: The address of the Kubernetes Resource (IP or FQDN).
         :param pulumi.Input[_builtins.str] alias: Set a DNS alias address for the Resource. Must be a DNS-valid name string.
         :param pulumi.Input[_builtins.str] bearer_token_file: Path to bearer token file. It's required when `in_cluster` is set to `false`.
         :param pulumi.Input[_builtins.str] ca_file: Path to CA certificate file. It's required when `in_cluster` is set to `false`.
         :param pulumi.Input[_builtins.str] gateway_id: The ID of the Gateway used to access this Kubernetes Resource.
         :param pulumi.Input[_builtins.bool] in_cluster: Whether the Gateway is running inside the same Kubernetes cluster that is represented by the Kubernetes Resource. Default is `true`.
+        :param pulumi.Input[_builtins.bool] is_authoritative: Determines whether assignments in the access block will override any existing assignments. Default is `true`. If set to `false`, assignments made outside of Terraform will be ignored.
         :param pulumi.Input[_builtins.bool] is_visible: Controls whether this Resource will be visible in the main Resource list in the Twingate Client. Default is `true`.
         :param pulumi.Input[_builtins.str] name: The name of the Kubernetes Resource.
         :param pulumi.Input[_builtins.str] remote_network_id: The ID of the Remote Network the Kubernetes Resource belongs to.
@@ -558,11 +654,39 @@ class TwingateKubernetesResource(pulumi.CustomResource):
             remote_network_id=prod.id,
             address="10.0.0.1:8443",
             x509_ca_id=tls.id)
+        devops = twingate.TwingateGroup("devops", name="DevOps")
+        ci = twingate.TwingateServiceAccount("ci", name="CI")
+        test_policy = twingate.get_twingate_security_policy(name="Default Policy")
         # Kubernetes resource accessed via in-cluster DNS
         prod_cluster = twingate.TwingateKubernetesResource("prod_cluster",
+            access_groups=[{
+                "access_policies": [{
+                    "mode": "AUTO_LOCK",
+                    "approval_mode": "AUTOMATIC",
+                    "duration": "30d",
+                }],
+                "group_id": devops.id,
+                "security_policy_id": test_policy.id,
+            }],
+            access_policies=[{
+                "mode": "AUTO_LOCK",
+                "approval_mode": "MANUAL",
+                "duration": "12d",
+            }],
+            access_services=[{
+                "service_account_id": ci.id,
+            }],
             name="Production K8s",
             gateway_id=main.id,
-            remote_network_id=prod.id)
+            remote_network_id=prod.id,
+            is_visible=True,
+            is_authoritative=True,
+            security_policy_id=test_policy.id,
+            tags={
+                "environment": "dev",
+                "owner": "devops",
+                "project": "api",
+            })
         # Kubernetes resource accessed via external address
         external_cluster = twingate.TwingateKubernetesResource("external_cluster",
             name="External K8s",
@@ -589,12 +713,14 @@ class TwingateKubernetesResource(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  access_groups: pulumi.Input[Optional[Sequence[pulumi.Input[Union['TwingateKubernetesResourceAccessGroupArgs', 'TwingateKubernetesResourceAccessGroupArgsDict', 'outputs.TwingateKubernetesResourceAccessGroup']]]]] = None,
                  access_policies: pulumi.Input[Optional[Sequence[pulumi.Input[Union['TwingateKubernetesResourceAccessPolicyArgs', 'TwingateKubernetesResourceAccessPolicyArgsDict', 'outputs.TwingateKubernetesResourceAccessPolicy']]]]] = None,
+                 access_services: pulumi.Input[Optional[Sequence[pulumi.Input[Union['TwingateKubernetesResourceAccessServiceArgs', 'TwingateKubernetesResourceAccessServiceArgsDict', 'outputs.TwingateKubernetesResourceAccessService']]]]] = None,
                  address: pulumi.Input[Optional[_builtins.str]] = None,
                  alias: pulumi.Input[Optional[_builtins.str]] = None,
                  bearer_token_file: pulumi.Input[Optional[_builtins.str]] = None,
                  ca_file: pulumi.Input[Optional[_builtins.str]] = None,
                  gateway_id: pulumi.Input[Optional[_builtins.str]] = None,
                  in_cluster: pulumi.Input[Optional[_builtins.bool]] = None,
+                 is_authoritative: pulumi.Input[Optional[_builtins.bool]] = None,
                  is_visible: pulumi.Input[Optional[_builtins.bool]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  remote_network_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -611,6 +737,7 @@ class TwingateKubernetesResource(pulumi.CustomResource):
 
             __props__.__dict__["access_groups"] = access_groups
             __props__.__dict__["access_policies"] = access_policies
+            __props__.__dict__["access_services"] = access_services
             __props__.__dict__["address"] = address
             __props__.__dict__["alias"] = alias
             __props__.__dict__["bearer_token_file"] = bearer_token_file
@@ -619,6 +746,7 @@ class TwingateKubernetesResource(pulumi.CustomResource):
                 raise TypeError("Missing required property 'gateway_id'")
             __props__.__dict__["gateway_id"] = gateway_id
             __props__.__dict__["in_cluster"] = in_cluster
+            __props__.__dict__["is_authoritative"] = is_authoritative
             __props__.__dict__["is_visible"] = is_visible
             __props__.__dict__["name"] = name
             if remote_network_id is None and not opts.urn:
@@ -639,12 +767,14 @@ class TwingateKubernetesResource(pulumi.CustomResource):
             opts: Optional[pulumi.ResourceOptions] = None,
             access_groups: pulumi.Input[Optional[Sequence[pulumi.Input[Union['TwingateKubernetesResourceAccessGroupArgs', 'TwingateKubernetesResourceAccessGroupArgsDict', 'outputs.TwingateKubernetesResourceAccessGroup']]]]] = None,
             access_policies: pulumi.Input[Optional[Sequence[pulumi.Input[Union['TwingateKubernetesResourceAccessPolicyArgs', 'TwingateKubernetesResourceAccessPolicyArgsDict', 'outputs.TwingateKubernetesResourceAccessPolicy']]]]] = None,
+            access_services: pulumi.Input[Optional[Sequence[pulumi.Input[Union['TwingateKubernetesResourceAccessServiceArgs', 'TwingateKubernetesResourceAccessServiceArgsDict', 'outputs.TwingateKubernetesResourceAccessService']]]]] = None,
             address: pulumi.Input[Optional[_builtins.str]] = None,
             alias: pulumi.Input[Optional[_builtins.str]] = None,
             bearer_token_file: pulumi.Input[Optional[_builtins.str]] = None,
             ca_file: pulumi.Input[Optional[_builtins.str]] = None,
             gateway_id: pulumi.Input[Optional[_builtins.str]] = None,
             in_cluster: pulumi.Input[Optional[_builtins.bool]] = None,
+            is_authoritative: pulumi.Input[Optional[_builtins.bool]] = None,
             is_visible: pulumi.Input[Optional[_builtins.bool]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             remote_network_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -660,12 +790,14 @@ class TwingateKubernetesResource(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Sequence[pulumi.Input[Union['TwingateKubernetesResourceAccessGroupArgs', 'TwingateKubernetesResourceAccessGroupArgsDict', 'outputs.TwingateKubernetesResourceAccessGroup']]]] access_groups: Restrict access to certain group
         :param pulumi.Input[Sequence[pulumi.Input[Union['TwingateKubernetesResourceAccessPolicyArgs', 'TwingateKubernetesResourceAccessPolicyArgsDict', 'outputs.TwingateKubernetesResourceAccessPolicy']]]] access_policies: Restrict access according to JIT access policy
+        :param pulumi.Input[Sequence[pulumi.Input[Union['TwingateKubernetesResourceAccessServiceArgs', 'TwingateKubernetesResourceAccessServiceArgsDict', 'outputs.TwingateKubernetesResourceAccessService']]]] access_services: Restrict access to certain service account
         :param pulumi.Input[_builtins.str] address: The address of the Kubernetes Resource (IP or FQDN).
         :param pulumi.Input[_builtins.str] alias: Set a DNS alias address for the Resource. Must be a DNS-valid name string.
         :param pulumi.Input[_builtins.str] bearer_token_file: Path to bearer token file. It's required when `in_cluster` is set to `false`.
         :param pulumi.Input[_builtins.str] ca_file: Path to CA certificate file. It's required when `in_cluster` is set to `false`.
         :param pulumi.Input[_builtins.str] gateway_id: The ID of the Gateway used to access this Kubernetes Resource.
         :param pulumi.Input[_builtins.bool] in_cluster: Whether the Gateway is running inside the same Kubernetes cluster that is represented by the Kubernetes Resource. Default is `true`.
+        :param pulumi.Input[_builtins.bool] is_authoritative: Determines whether assignments in the access block will override any existing assignments. Default is `true`. If set to `false`, assignments made outside of Terraform will be ignored.
         :param pulumi.Input[_builtins.bool] is_visible: Controls whether this Resource will be visible in the main Resource list in the Twingate Client. Default is `true`.
         :param pulumi.Input[_builtins.str] name: The name of the Kubernetes Resource.
         :param pulumi.Input[_builtins.str] remote_network_id: The ID of the Remote Network the Kubernetes Resource belongs to.
@@ -679,12 +811,14 @@ class TwingateKubernetesResource(pulumi.CustomResource):
 
         __props__.__dict__["access_groups"] = access_groups
         __props__.__dict__["access_policies"] = access_policies
+        __props__.__dict__["access_services"] = access_services
         __props__.__dict__["address"] = address
         __props__.__dict__["alias"] = alias
         __props__.__dict__["bearer_token_file"] = bearer_token_file
         __props__.__dict__["ca_file"] = ca_file
         __props__.__dict__["gateway_id"] = gateway_id
         __props__.__dict__["in_cluster"] = in_cluster
+        __props__.__dict__["is_authoritative"] = is_authoritative
         __props__.__dict__["is_visible"] = is_visible
         __props__.__dict__["name"] = name
         __props__.__dict__["remote_network_id"] = remote_network_id
@@ -708,6 +842,14 @@ class TwingateKubernetesResource(pulumi.CustomResource):
         Restrict access according to JIT access policy
         """
         return pulumi.get(self, "access_policies")
+
+    @_builtins.property
+    @pulumi.getter(name="accessServices")
+    def access_services(self) -> pulumi.Output[Optional[Sequence['outputs.TwingateKubernetesResourceAccessService']]]:
+        """
+        Restrict access to certain service account
+        """
+        return pulumi.get(self, "access_services")
 
     @_builtins.property
     @pulumi.getter
@@ -756,6 +898,14 @@ class TwingateKubernetesResource(pulumi.CustomResource):
         Whether the Gateway is running inside the same Kubernetes cluster that is represented by the Kubernetes Resource. Default is `true`.
         """
         return pulumi.get(self, "in_cluster")
+
+    @_builtins.property
+    @pulumi.getter(name="isAuthoritative")
+    def is_authoritative(self) -> pulumi.Output[_builtins.bool]:
+        """
+        Determines whether assignments in the access block will override any existing assignments. Default is `true`. If set to `false`, assignments made outside of Terraform will be ignored.
+        """
+        return pulumi.get(self, "is_authoritative")
 
     @_builtins.property
     @pulumi.getter(name="isVisible")

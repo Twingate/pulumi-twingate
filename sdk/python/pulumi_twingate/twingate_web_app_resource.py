@@ -28,7 +28,9 @@ class TwingateWebAppResourceArgs:
                  upstream: pulumi.Input['TwingateWebAppResourceUpstreamArgs'],
                  access_groups: pulumi.Input[Optional[Sequence[pulumi.Input['TwingateWebAppResourceAccessGroupArgs']]]] = None,
                  access_policies: pulumi.Input[Optional[Sequence[pulumi.Input['TwingateWebAppResourceAccessPolicyArgs']]]] = None,
+                 access_services: pulumi.Input[Optional[Sequence[pulumi.Input['TwingateWebAppResourceAccessServiceArgs']]]] = None,
                  alias: pulumi.Input[Optional[_builtins.str]] = None,
+                 is_authoritative: pulumi.Input[Optional[_builtins.bool]] = None,
                  is_visible: pulumi.Input[Optional[_builtins.bool]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  request_header_rewrites: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
@@ -44,7 +46,9 @@ class TwingateWebAppResourceArgs:
         :param pulumi.Input['TwingateWebAppResourceUpstreamArgs'] upstream: The upstream configuration. The connection between the Gateway and the upstream resource.
         :param pulumi.Input[Sequence[pulumi.Input['TwingateWebAppResourceAccessGroupArgs']]] access_groups: Restrict access to certain group
         :param pulumi.Input[Sequence[pulumi.Input['TwingateWebAppResourceAccessPolicyArgs']]] access_policies: Restrict access according to JIT access policy
+        :param pulumi.Input[Sequence[pulumi.Input['TwingateWebAppResourceAccessServiceArgs']]] access_services: Restrict access to certain service account
         :param pulumi.Input[_builtins.str] alias: Set a DNS alias address for the Resource. Must be a DNS-valid name string.
+        :param pulumi.Input[_builtins.bool] is_authoritative: Determines whether assignments in the access block will override any existing assignments. Default is `true`. If set to `false`, assignments made outside of Terraform will be ignored.
         :param pulumi.Input[_builtins.bool] is_visible: Controls whether this Resource will be visible in the main Resource list in the Twingate Client. Default is `true`.
         :param pulumi.Input[_builtins.str] name: The name of the Web App Resource.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] request_header_rewrites: A map of HTTP headers to rewrite on requests forwarded to the upstream resource. Header names are compared case-insensitively.
@@ -60,8 +64,12 @@ class TwingateWebAppResourceArgs:
             pulumi.set(__self__, "access_groups", access_groups)
         if access_policies is not None:
             pulumi.set(__self__, "access_policies", access_policies)
+        if access_services is not None:
+            pulumi.set(__self__, "access_services", access_services)
         if alias is not None:
             pulumi.set(__self__, "alias", alias)
+        if is_authoritative is not None:
+            pulumi.set(__self__, "is_authoritative", is_authoritative)
         if is_visible is not None:
             pulumi.set(__self__, "is_visible", is_visible)
         if name is not None:
@@ -158,6 +166,18 @@ class TwingateWebAppResourceArgs:
         pulumi.set(self, "access_policies", value)
 
     @_builtins.property
+    @pulumi.getter(name="accessServices")
+    def access_services(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['TwingateWebAppResourceAccessServiceArgs']]]]:
+        """
+        Restrict access to certain service account
+        """
+        return pulumi.get(self, "access_services")
+
+    @access_services.setter
+    def access_services(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['TwingateWebAppResourceAccessServiceArgs']]]]):
+        pulumi.set(self, "access_services", value)
+
+    @_builtins.property
     @pulumi.getter
     def alias(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -168,6 +188,18 @@ class TwingateWebAppResourceArgs:
     @alias.setter
     def alias(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "alias", value)
+
+    @_builtins.property
+    @pulumi.getter(name="isAuthoritative")
+    def is_authoritative(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Determines whether assignments in the access block will override any existing assignments. Default is `true`. If set to `false`, assignments made outside of Terraform will be ignored.
+        """
+        return pulumi.get(self, "is_authoritative")
+
+    @is_authoritative.setter
+    def is_authoritative(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "is_authoritative", value)
 
     @_builtins.property
     @pulumi.getter(name="isVisible")
@@ -235,10 +267,12 @@ class _TwingateWebAppResourceState:
     def __init__(__self__, *,
                  access_groups: pulumi.Input[Optional[Sequence[pulumi.Input['TwingateWebAppResourceAccessGroupArgs']]]] = None,
                  access_policies: pulumi.Input[Optional[Sequence[pulumi.Input['TwingateWebAppResourceAccessPolicyArgs']]]] = None,
+                 access_services: pulumi.Input[Optional[Sequence[pulumi.Input['TwingateWebAppResourceAccessServiceArgs']]]] = None,
                  address: pulumi.Input[Optional[_builtins.str]] = None,
                  alias: pulumi.Input[Optional[_builtins.str]] = None,
                  downstream: pulumi.Input[Optional['TwingateWebAppResourceDownstreamArgs']] = None,
                  gateway_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 is_authoritative: pulumi.Input[Optional[_builtins.bool]] = None,
                  is_visible: pulumi.Input[Optional[_builtins.bool]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  remote_network_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -252,10 +286,12 @@ class _TwingateWebAppResourceState:
 
         :param pulumi.Input[Sequence[pulumi.Input['TwingateWebAppResourceAccessGroupArgs']]] access_groups: Restrict access to certain group
         :param pulumi.Input[Sequence[pulumi.Input['TwingateWebAppResourceAccessPolicyArgs']]] access_policies: Restrict access according to JIT access policy
+        :param pulumi.Input[Sequence[pulumi.Input['TwingateWebAppResourceAccessServiceArgs']]] access_services: Restrict access to certain service account
         :param pulumi.Input[_builtins.str] address: The address of the Web App Resource (IP or FQDN).
         :param pulumi.Input[_builtins.str] alias: Set a DNS alias address for the Resource. Must be a DNS-valid name string.
         :param pulumi.Input['TwingateWebAppResourceDownstreamArgs'] downstream: The downstream configuration. The connection between the protocol client and the Gateway.
         :param pulumi.Input[_builtins.str] gateway_id: The ID of the Gateway used to access this Web App Resource.
+        :param pulumi.Input[_builtins.bool] is_authoritative: Determines whether assignments in the access block will override any existing assignments. Default is `true`. If set to `false`, assignments made outside of Terraform will be ignored.
         :param pulumi.Input[_builtins.bool] is_visible: Controls whether this Resource will be visible in the main Resource list in the Twingate Client. Default is `true`.
         :param pulumi.Input[_builtins.str] name: The name of the Web App Resource.
         :param pulumi.Input[_builtins.str] remote_network_id: The ID of the Remote Network the Web App Resource belongs to.
@@ -269,6 +305,8 @@ class _TwingateWebAppResourceState:
             pulumi.set(__self__, "access_groups", access_groups)
         if access_policies is not None:
             pulumi.set(__self__, "access_policies", access_policies)
+        if access_services is not None:
+            pulumi.set(__self__, "access_services", access_services)
         if address is not None:
             pulumi.set(__self__, "address", address)
         if alias is not None:
@@ -277,6 +315,8 @@ class _TwingateWebAppResourceState:
             pulumi.set(__self__, "downstream", downstream)
         if gateway_id is not None:
             pulumi.set(__self__, "gateway_id", gateway_id)
+        if is_authoritative is not None:
+            pulumi.set(__self__, "is_authoritative", is_authoritative)
         if is_visible is not None:
             pulumi.set(__self__, "is_visible", is_visible)
         if name is not None:
@@ -317,6 +357,18 @@ class _TwingateWebAppResourceState:
     @access_policies.setter
     def access_policies(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['TwingateWebAppResourceAccessPolicyArgs']]]]):
         pulumi.set(self, "access_policies", value)
+
+    @_builtins.property
+    @pulumi.getter(name="accessServices")
+    def access_services(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['TwingateWebAppResourceAccessServiceArgs']]]]:
+        """
+        Restrict access to certain service account
+        """
+        return pulumi.get(self, "access_services")
+
+    @access_services.setter
+    def access_services(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['TwingateWebAppResourceAccessServiceArgs']]]]):
+        pulumi.set(self, "access_services", value)
 
     @_builtins.property
     @pulumi.getter
@@ -365,6 +417,18 @@ class _TwingateWebAppResourceState:
     @gateway_id.setter
     def gateway_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "gateway_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="isAuthoritative")
+    def is_authoritative(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Determines whether assignments in the access block will override any existing assignments. Default is `true`. If set to `false`, assignments made outside of Terraform will be ignored.
+        """
+        return pulumi.get(self, "is_authoritative")
+
+    @is_authoritative.setter
+    def is_authoritative(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "is_authoritative", value)
 
     @_builtins.property
     @pulumi.getter(name="isVisible")
@@ -471,10 +535,12 @@ class TwingateWebAppResource(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  access_groups: pulumi.Input[Optional[Sequence[pulumi.Input[Union['TwingateWebAppResourceAccessGroupArgs', 'TwingateWebAppResourceAccessGroupArgsDict', 'outputs.TwingateWebAppResourceAccessGroup']]]]] = None,
                  access_policies: pulumi.Input[Optional[Sequence[pulumi.Input[Union['TwingateWebAppResourceAccessPolicyArgs', 'TwingateWebAppResourceAccessPolicyArgsDict', 'outputs.TwingateWebAppResourceAccessPolicy']]]]] = None,
+                 access_services: pulumi.Input[Optional[Sequence[pulumi.Input[Union['TwingateWebAppResourceAccessServiceArgs', 'TwingateWebAppResourceAccessServiceArgsDict', 'outputs.TwingateWebAppResourceAccessService']]]]] = None,
                  address: pulumi.Input[Optional[_builtins.str]] = None,
                  alias: pulumi.Input[Optional[_builtins.str]] = None,
                  downstream: pulumi.Input[Optional[Union['TwingateWebAppResourceDownstreamArgs', 'TwingateWebAppResourceDownstreamArgsDict', 'outputs.TwingateWebAppResourceDownstream']]] = None,
                  gateway_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 is_authoritative: pulumi.Input[Optional[_builtins.bool]] = None,
                  is_visible: pulumi.Input[Optional[_builtins.bool]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  remote_network_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -501,7 +567,27 @@ class TwingateWebAppResource(pulumi.CustomResource):
             remote_network_id=prod.id,
             address="10.0.0.1:8443",
             x509_ca_id=tls.id)
+        devops = twingate.TwingateGroup("devops", name="DevOps")
+        ci = twingate.TwingateServiceAccount("ci", name="CI")
+        test_policy = twingate.get_twingate_security_policy(name="Default Policy")
         internal_app = twingate.TwingateWebAppResource("internal_app",
+            access_groups=[{
+                "access_policies": [{
+                    "mode": "AUTO_LOCK",
+                    "approval_mode": "AUTOMATIC",
+                    "duration": "30d",
+                }],
+                "group_id": devops.id,
+                "security_policy_id": test_policy.id,
+            }],
+            access_policies=[{
+                "mode": "AUTO_LOCK",
+                "approval_mode": "MANUAL",
+                "duration": "12d",
+            }],
+            access_services=[{
+                "service_account_id": ci.id,
+            }],
             name="Internal App",
             gateway_id=main.id,
             remote_network_id=prod.id,
@@ -517,6 +603,14 @@ class TwingateWebAppResource(pulumi.CustomResource):
             },
             request_header_rewrites={
                 "X-Twingate-User": "{{username}}",
+            },
+            is_visible=True,
+            is_authoritative=True,
+            security_policy_id=test_policy.id,
+            tags={
+                "environment": "dev",
+                "owner": "devops",
+                "project": "api",
             })
         ```
 
@@ -525,10 +619,12 @@ class TwingateWebAppResource(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Sequence[pulumi.Input[Union['TwingateWebAppResourceAccessGroupArgs', 'TwingateWebAppResourceAccessGroupArgsDict', 'outputs.TwingateWebAppResourceAccessGroup']]]] access_groups: Restrict access to certain group
         :param pulumi.Input[Sequence[pulumi.Input[Union['TwingateWebAppResourceAccessPolicyArgs', 'TwingateWebAppResourceAccessPolicyArgsDict', 'outputs.TwingateWebAppResourceAccessPolicy']]]] access_policies: Restrict access according to JIT access policy
+        :param pulumi.Input[Sequence[pulumi.Input[Union['TwingateWebAppResourceAccessServiceArgs', 'TwingateWebAppResourceAccessServiceArgsDict', 'outputs.TwingateWebAppResourceAccessService']]]] access_services: Restrict access to certain service account
         :param pulumi.Input[_builtins.str] address: The address of the Web App Resource (IP or FQDN).
         :param pulumi.Input[_builtins.str] alias: Set a DNS alias address for the Resource. Must be a DNS-valid name string.
         :param pulumi.Input[Union['TwingateWebAppResourceDownstreamArgs', 'TwingateWebAppResourceDownstreamArgsDict', 'outputs.TwingateWebAppResourceDownstream']] downstream: The downstream configuration. The connection between the protocol client and the Gateway.
         :param pulumi.Input[_builtins.str] gateway_id: The ID of the Gateway used to access this Web App Resource.
+        :param pulumi.Input[_builtins.bool] is_authoritative: Determines whether assignments in the access block will override any existing assignments. Default is `true`. If set to `false`, assignments made outside of Terraform will be ignored.
         :param pulumi.Input[_builtins.bool] is_visible: Controls whether this Resource will be visible in the main Resource list in the Twingate Client. Default is `true`.
         :param pulumi.Input[_builtins.str] name: The name of the Web App Resource.
         :param pulumi.Input[_builtins.str] remote_network_id: The ID of the Remote Network the Web App Resource belongs to.
@@ -561,7 +657,27 @@ class TwingateWebAppResource(pulumi.CustomResource):
             remote_network_id=prod.id,
             address="10.0.0.1:8443",
             x509_ca_id=tls.id)
+        devops = twingate.TwingateGroup("devops", name="DevOps")
+        ci = twingate.TwingateServiceAccount("ci", name="CI")
+        test_policy = twingate.get_twingate_security_policy(name="Default Policy")
         internal_app = twingate.TwingateWebAppResource("internal_app",
+            access_groups=[{
+                "access_policies": [{
+                    "mode": "AUTO_LOCK",
+                    "approval_mode": "AUTOMATIC",
+                    "duration": "30d",
+                }],
+                "group_id": devops.id,
+                "security_policy_id": test_policy.id,
+            }],
+            access_policies=[{
+                "mode": "AUTO_LOCK",
+                "approval_mode": "MANUAL",
+                "duration": "12d",
+            }],
+            access_services=[{
+                "service_account_id": ci.id,
+            }],
             name="Internal App",
             gateway_id=main.id,
             remote_network_id=prod.id,
@@ -577,6 +693,14 @@ class TwingateWebAppResource(pulumi.CustomResource):
             },
             request_header_rewrites={
                 "X-Twingate-User": "{{username}}",
+            },
+            is_visible=True,
+            is_authoritative=True,
+            security_policy_id=test_policy.id,
+            tags={
+                "environment": "dev",
+                "owner": "devops",
+                "project": "api",
             })
         ```
 
@@ -598,10 +722,12 @@ class TwingateWebAppResource(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  access_groups: pulumi.Input[Optional[Sequence[pulumi.Input[Union['TwingateWebAppResourceAccessGroupArgs', 'TwingateWebAppResourceAccessGroupArgsDict', 'outputs.TwingateWebAppResourceAccessGroup']]]]] = None,
                  access_policies: pulumi.Input[Optional[Sequence[pulumi.Input[Union['TwingateWebAppResourceAccessPolicyArgs', 'TwingateWebAppResourceAccessPolicyArgsDict', 'outputs.TwingateWebAppResourceAccessPolicy']]]]] = None,
+                 access_services: pulumi.Input[Optional[Sequence[pulumi.Input[Union['TwingateWebAppResourceAccessServiceArgs', 'TwingateWebAppResourceAccessServiceArgsDict', 'outputs.TwingateWebAppResourceAccessService']]]]] = None,
                  address: pulumi.Input[Optional[_builtins.str]] = None,
                  alias: pulumi.Input[Optional[_builtins.str]] = None,
                  downstream: pulumi.Input[Optional[Union['TwingateWebAppResourceDownstreamArgs', 'TwingateWebAppResourceDownstreamArgsDict', 'outputs.TwingateWebAppResourceDownstream']]] = None,
                  gateway_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 is_authoritative: pulumi.Input[Optional[_builtins.bool]] = None,
                  is_visible: pulumi.Input[Optional[_builtins.bool]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  remote_network_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -620,6 +746,7 @@ class TwingateWebAppResource(pulumi.CustomResource):
 
             __props__.__dict__["access_groups"] = access_groups
             __props__.__dict__["access_policies"] = access_policies
+            __props__.__dict__["access_services"] = access_services
             if address is None and not opts.urn:
                 raise TypeError("Missing required property 'address'")
             __props__.__dict__["address"] = address
@@ -630,6 +757,7 @@ class TwingateWebAppResource(pulumi.CustomResource):
             if gateway_id is None and not opts.urn:
                 raise TypeError("Missing required property 'gateway_id'")
             __props__.__dict__["gateway_id"] = gateway_id
+            __props__.__dict__["is_authoritative"] = is_authoritative
             __props__.__dict__["is_visible"] = is_visible
             __props__.__dict__["name"] = name
             if remote_network_id is None and not opts.urn:
@@ -654,10 +782,12 @@ class TwingateWebAppResource(pulumi.CustomResource):
             opts: Optional[pulumi.ResourceOptions] = None,
             access_groups: pulumi.Input[Optional[Sequence[pulumi.Input[Union['TwingateWebAppResourceAccessGroupArgs', 'TwingateWebAppResourceAccessGroupArgsDict', 'outputs.TwingateWebAppResourceAccessGroup']]]]] = None,
             access_policies: pulumi.Input[Optional[Sequence[pulumi.Input[Union['TwingateWebAppResourceAccessPolicyArgs', 'TwingateWebAppResourceAccessPolicyArgsDict', 'outputs.TwingateWebAppResourceAccessPolicy']]]]] = None,
+            access_services: pulumi.Input[Optional[Sequence[pulumi.Input[Union['TwingateWebAppResourceAccessServiceArgs', 'TwingateWebAppResourceAccessServiceArgsDict', 'outputs.TwingateWebAppResourceAccessService']]]]] = None,
             address: pulumi.Input[Optional[_builtins.str]] = None,
             alias: pulumi.Input[Optional[_builtins.str]] = None,
             downstream: pulumi.Input[Optional[Union['TwingateWebAppResourceDownstreamArgs', 'TwingateWebAppResourceDownstreamArgsDict', 'outputs.TwingateWebAppResourceDownstream']]] = None,
             gateway_id: pulumi.Input[Optional[_builtins.str]] = None,
+            is_authoritative: pulumi.Input[Optional[_builtins.bool]] = None,
             is_visible: pulumi.Input[Optional[_builtins.bool]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             remote_network_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -675,10 +805,12 @@ class TwingateWebAppResource(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Sequence[pulumi.Input[Union['TwingateWebAppResourceAccessGroupArgs', 'TwingateWebAppResourceAccessGroupArgsDict', 'outputs.TwingateWebAppResourceAccessGroup']]]] access_groups: Restrict access to certain group
         :param pulumi.Input[Sequence[pulumi.Input[Union['TwingateWebAppResourceAccessPolicyArgs', 'TwingateWebAppResourceAccessPolicyArgsDict', 'outputs.TwingateWebAppResourceAccessPolicy']]]] access_policies: Restrict access according to JIT access policy
+        :param pulumi.Input[Sequence[pulumi.Input[Union['TwingateWebAppResourceAccessServiceArgs', 'TwingateWebAppResourceAccessServiceArgsDict', 'outputs.TwingateWebAppResourceAccessService']]]] access_services: Restrict access to certain service account
         :param pulumi.Input[_builtins.str] address: The address of the Web App Resource (IP or FQDN).
         :param pulumi.Input[_builtins.str] alias: Set a DNS alias address for the Resource. Must be a DNS-valid name string.
         :param pulumi.Input[Union['TwingateWebAppResourceDownstreamArgs', 'TwingateWebAppResourceDownstreamArgsDict', 'outputs.TwingateWebAppResourceDownstream']] downstream: The downstream configuration. The connection between the protocol client and the Gateway.
         :param pulumi.Input[_builtins.str] gateway_id: The ID of the Gateway used to access this Web App Resource.
+        :param pulumi.Input[_builtins.bool] is_authoritative: Determines whether assignments in the access block will override any existing assignments. Default is `true`. If set to `false`, assignments made outside of Terraform will be ignored.
         :param pulumi.Input[_builtins.bool] is_visible: Controls whether this Resource will be visible in the main Resource list in the Twingate Client. Default is `true`.
         :param pulumi.Input[_builtins.str] name: The name of the Web App Resource.
         :param pulumi.Input[_builtins.str] remote_network_id: The ID of the Remote Network the Web App Resource belongs to.
@@ -694,10 +826,12 @@ class TwingateWebAppResource(pulumi.CustomResource):
 
         __props__.__dict__["access_groups"] = access_groups
         __props__.__dict__["access_policies"] = access_policies
+        __props__.__dict__["access_services"] = access_services
         __props__.__dict__["address"] = address
         __props__.__dict__["alias"] = alias
         __props__.__dict__["downstream"] = downstream
         __props__.__dict__["gateway_id"] = gateway_id
+        __props__.__dict__["is_authoritative"] = is_authoritative
         __props__.__dict__["is_visible"] = is_visible
         __props__.__dict__["name"] = name
         __props__.__dict__["remote_network_id"] = remote_network_id
@@ -723,6 +857,14 @@ class TwingateWebAppResource(pulumi.CustomResource):
         Restrict access according to JIT access policy
         """
         return pulumi.get(self, "access_policies")
+
+    @_builtins.property
+    @pulumi.getter(name="accessServices")
+    def access_services(self) -> pulumi.Output[Optional[Sequence['outputs.TwingateWebAppResourceAccessService']]]:
+        """
+        Restrict access to certain service account
+        """
+        return pulumi.get(self, "access_services")
 
     @_builtins.property
     @pulumi.getter
@@ -755,6 +897,14 @@ class TwingateWebAppResource(pulumi.CustomResource):
         The ID of the Gateway used to access this Web App Resource.
         """
         return pulumi.get(self, "gateway_id")
+
+    @_builtins.property
+    @pulumi.getter(name="isAuthoritative")
+    def is_authoritative(self) -> pulumi.Output[_builtins.bool]:
+        """
+        Determines whether assignments in the access block will override any existing assignments. Default is `true`. If set to `false`, assignments made outside of Terraform will be ignored.
+        """
+        return pulumi.get(self, "is_authoritative")
 
     @_builtins.property
     @pulumi.getter(name="isVisible")
