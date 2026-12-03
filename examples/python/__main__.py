@@ -213,6 +213,13 @@ tg.TwingateSSHResource(
             "group_id": tg_group.id,
         },
     ],
+    # Service accounts can be granted access to PAM resources as of provider
+    # v5.3.0, alongside groups rather than instead of them.
+    access_services=[
+        {
+            "service_account_id": service_account.id,
+        },
+    ],
     # Downstream/upstream ports (provider v5.1.0). Both default to 22 when
     # omitted; removing a block resets that side back to 22.
     downstream={"port": 2222},
@@ -237,10 +244,46 @@ web_app_resource = tg.TwingateWebAppResource(
             "group_id": tg_group.id,
         },
     ],
+    access_services=[
+        {
+            "service_account_id": service_account.id,
+        },
+        {
+            "service_account_id": service_account2.id,
+        },
+    ],
+    # is_authoritative (provider v5.3.0) decides what happens to access granted
+    # outside Pulumi. Left at its default of True, anything granted in the Admin
+    # console is revoked on the next update. Set it to False to manage only the
+    # access listed here and leave the rest alone.
+    is_authoritative=True,
+)
+
+# Kubernetes Resource reachable through the Gateway, granting access to a
+# service account only - no groups at all.
+#
+# in_cluster=True means the Gateway uses its own in-cluster credentials, which
+# requires the in-cluster API address. Set it to False instead and the
+# bearer_token_file and ca_file arguments become required.
+k8s_resource = tg.TwingateKubernetesResource(
+    "k8s_resource_py",
+    name="Cluster API PY",
+    address="kubernetes.default.svc.cluster.local",
+    remote_network_id=remote_network.id,
+    gateway_id=gateway.id,
+    in_cluster=True,
+    access_services=[
+        {
+            "service_account_id": service_account.id,
+        },
+    ],
+    # Access granted elsewhere is left in place.
+    is_authoritative=False,
 )
 
 pulumi.export("gateway_id", gateway.id)
 pulumi.export("web_app_resource_id", web_app_resource.id)
+pulumi.export("k8s_resource_id", k8s_resource.id)
 
 # ---------------------------------------------------------------------------
 # Twingate User
