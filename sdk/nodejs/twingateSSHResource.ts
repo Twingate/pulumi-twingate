@@ -33,7 +33,29 @@ import * as utilities from "./utilities";
  *     x509CaId: tls.id,
  *     sshCaId: ssh.id,
  * });
+ * const devops = new twingate.TwingateGroup("devops", {name: "DevOps"});
+ * const ci = new twingate.TwingateServiceAccount("ci", {name: "CI"});
+ * const testPolicy = twingate.getTwingateSecurityPolicy({
+ *     name: "Default Policy",
+ * });
  * const sshServer = new twingate.TwingateSSHResource("ssh_server", {
+ *     accessGroups: [{
+ *         accessPolicies: [{
+ *             mode: "AUTO_LOCK",
+ *             approvalMode: "AUTOMATIC",
+ *             duration: "30d",
+ *         }],
+ *         groupId: devops.id,
+ *         securityPolicyId: testPolicy.then(testPolicy => testPolicy.id),
+ *     }],
+ *     accessPolicies: [{
+ *         mode: "AUTO_LOCK",
+ *         approvalMode: "MANUAL",
+ *         duration: "12d",
+ *     }],
+ *     accessServices: [{
+ *         serviceAccountId: ci.id,
+ *     }],
  *     name: "SSH Server",
  *     gatewayId: main.id,
  *     alias: "test.int",
@@ -44,6 +66,14 @@ import * as utilities from "./utilities";
  *     },
  *     upstream: {
  *         port: 22,
+ *     },
+ *     isVisible: true,
+ *     isAuthoritative: true,
+ *     securityPolicyId: testPolicy.then(testPolicy => testPolicy.id),
+ *     tags: {
+ *         environment: "dev",
+ *         owner: "devops",
+ *         project: "api",
  *     },
  * });
  * ```
@@ -85,6 +115,10 @@ export class TwingateSSHResource extends pulumi.CustomResource {
      */
     declare public readonly accessPolicies: pulumi.Output<outputs.TwingateSSHResourceAccessPolicy[] | undefined>;
     /**
+     * Restrict access to certain service account
+     */
+    declare public readonly accessServices: pulumi.Output<outputs.TwingateSSHResourceAccessService[] | undefined>;
+    /**
      * The address of the SSH Resource (IP or FQDN).
      */
     declare public readonly address: pulumi.Output<string>;
@@ -100,6 +134,10 @@ export class TwingateSSHResource extends pulumi.CustomResource {
      * The ID of the Gateway used to access this SSH Resource.
      */
     declare public readonly gatewayId: pulumi.Output<string>;
+    /**
+     * Determines whether assignments in the access block will override any existing assignments. Default is `true`. If set to `false`, assignments made outside of Terraform will be ignored.
+     */
+    declare public readonly isAuthoritative: pulumi.Output<boolean>;
     /**
      * Controls whether this Resource will be visible in the main Resource list in the Twingate Client. Default is `true`.
      */
@@ -144,10 +182,12 @@ export class TwingateSSHResource extends pulumi.CustomResource {
             const state = argsOrState as TwingateSSHResourceState | undefined;
             resourceInputs["accessGroups"] = state?.accessGroups;
             resourceInputs["accessPolicies"] = state?.accessPolicies;
+            resourceInputs["accessServices"] = state?.accessServices;
             resourceInputs["address"] = state?.address;
             resourceInputs["alias"] = state?.alias;
             resourceInputs["downstream"] = state?.downstream;
             resourceInputs["gatewayId"] = state?.gatewayId;
+            resourceInputs["isAuthoritative"] = state?.isAuthoritative;
             resourceInputs["isVisible"] = state?.isVisible;
             resourceInputs["name"] = state?.name;
             resourceInputs["remoteNetworkId"] = state?.remoteNetworkId;
@@ -168,10 +208,12 @@ export class TwingateSSHResource extends pulumi.CustomResource {
             }
             resourceInputs["accessGroups"] = args?.accessGroups;
             resourceInputs["accessPolicies"] = args?.accessPolicies;
+            resourceInputs["accessServices"] = args?.accessServices;
             resourceInputs["address"] = args?.address;
             resourceInputs["alias"] = args?.alias;
             resourceInputs["downstream"] = args?.downstream;
             resourceInputs["gatewayId"] = args?.gatewayId;
+            resourceInputs["isAuthoritative"] = args?.isAuthoritative;
             resourceInputs["isVisible"] = args?.isVisible;
             resourceInputs["name"] = args?.name;
             resourceInputs["remoteNetworkId"] = args?.remoteNetworkId;
@@ -198,6 +240,10 @@ export interface TwingateSSHResourceState {
      */
     accessPolicies?: pulumi.Input<pulumi.Input<inputs.TwingateSSHResourceAccessPolicy>[] | undefined>;
     /**
+     * Restrict access to certain service account
+     */
+    accessServices?: pulumi.Input<pulumi.Input<inputs.TwingateSSHResourceAccessService>[] | undefined>;
+    /**
      * The address of the SSH Resource (IP or FQDN).
      */
     address?: pulumi.Input<string | undefined>;
@@ -213,6 +259,10 @@ export interface TwingateSSHResourceState {
      * The ID of the Gateway used to access this SSH Resource.
      */
     gatewayId?: pulumi.Input<string | undefined>;
+    /**
+     * Determines whether assignments in the access block will override any existing assignments. Default is `true`. If set to `false`, assignments made outside of Terraform will be ignored.
+     */
+    isAuthoritative?: pulumi.Input<boolean | undefined>;
     /**
      * Controls whether this Resource will be visible in the main Resource list in the Twingate Client. Default is `true`.
      */
@@ -256,6 +306,10 @@ export interface TwingateSSHResourceArgs {
      */
     accessPolicies?: pulumi.Input<pulumi.Input<inputs.TwingateSSHResourceAccessPolicy>[] | undefined>;
     /**
+     * Restrict access to certain service account
+     */
+    accessServices?: pulumi.Input<pulumi.Input<inputs.TwingateSSHResourceAccessService>[] | undefined>;
+    /**
      * The address of the SSH Resource (IP or FQDN).
      */
     address: pulumi.Input<string>;
@@ -271,6 +325,10 @@ export interface TwingateSSHResourceArgs {
      * The ID of the Gateway used to access this SSH Resource.
      */
     gatewayId: pulumi.Input<string>;
+    /**
+     * Determines whether assignments in the access block will override any existing assignments. Default is `true`. If set to `false`, assignments made outside of Terraform will be ignored.
+     */
+    isAuthoritative?: pulumi.Input<boolean | undefined>;
     /**
      * Controls whether this Resource will be visible in the main Resource list in the Twingate Client. Default is `true`.
      */

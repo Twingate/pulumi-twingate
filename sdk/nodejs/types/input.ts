@@ -541,6 +541,13 @@ export interface TwingateKubernetesResourceAccessPolicy {
     mode?: pulumi.Input<string | undefined>;
 }
 
+export interface TwingateKubernetesResourceAccessService {
+    /**
+     * The ID of the service account that should have access to this Resource.
+     */
+    serviceAccountId?: pulumi.Input<string | undefined>;
+}
+
 export interface TwingateResourceAccessGroup {
     /**
      * Restrict access according to JIT access policy
@@ -669,6 +676,13 @@ export interface TwingateSSHResourceAccessPolicy {
     mode?: pulumi.Input<string | undefined>;
 }
 
+export interface TwingateSSHResourceAccessService {
+    /**
+     * The ID of the service account that should have access to this Resource.
+     */
+    serviceAccountId?: pulumi.Input<string | undefined>;
+}
+
 export interface TwingateSSHResourceDownstream {
     /**
      * The port number. Must be between 1 and 65535 inclusive. Defaults to `22`.
@@ -726,6 +740,13 @@ export interface TwingateWebAppResourceAccessPolicy {
      * This will set the accessPolicy mode for the policy. The valid values are `MANUAL`, `AUTO_LOCK` and `ACCESS_REQUEST`.
      */
     mode?: pulumi.Input<string | undefined>;
+}
+
+export interface TwingateWebAppResourceAccessService {
+    /**
+     * The ID of the service account that should have access to this Resource.
+     */
+    serviceAccountId?: pulumi.Input<string | undefined>;
 }
 
 export interface TwingateWebAppResourceDownstream {

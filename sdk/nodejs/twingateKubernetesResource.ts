@@ -28,11 +28,41 @@ import * as utilities from "./utilities";
  *     address: "10.0.0.1:8443",
  *     x509CaId: tls.id,
  * });
+ * const devops = new twingate.TwingateGroup("devops", {name: "DevOps"});
+ * const ci = new twingate.TwingateServiceAccount("ci", {name: "CI"});
+ * const testPolicy = twingate.getTwingateSecurityPolicy({
+ *     name: "Default Policy",
+ * });
  * // Kubernetes resource accessed via in-cluster DNS
  * const prodCluster = new twingate.TwingateKubernetesResource("prod_cluster", {
+ *     accessGroups: [{
+ *         accessPolicies: [{
+ *             mode: "AUTO_LOCK",
+ *             approvalMode: "AUTOMATIC",
+ *             duration: "30d",
+ *         }],
+ *         groupId: devops.id,
+ *         securityPolicyId: testPolicy.then(testPolicy => testPolicy.id),
+ *     }],
+ *     accessPolicies: [{
+ *         mode: "AUTO_LOCK",
+ *         approvalMode: "MANUAL",
+ *         duration: "12d",
+ *     }],
+ *     accessServices: [{
+ *         serviceAccountId: ci.id,
+ *     }],
  *     name: "Production K8s",
  *     gatewayId: main.id,
  *     remoteNetworkId: prod.id,
+ *     isVisible: true,
+ *     isAuthoritative: true,
+ *     securityPolicyId: testPolicy.then(testPolicy => testPolicy.id),
+ *     tags: {
+ *         environment: "dev",
+ *         owner: "devops",
+ *         project: "api",
+ *     },
  * });
  * // Kubernetes resource accessed via external address
  * const externalCluster = new twingate.TwingateKubernetesResource("external_cluster", {
@@ -80,6 +110,10 @@ export class TwingateKubernetesResource extends pulumi.CustomResource {
      */
     declare public readonly accessPolicies: pulumi.Output<outputs.TwingateKubernetesResourceAccessPolicy[] | undefined>;
     /**
+     * Restrict access to certain service account
+     */
+    declare public readonly accessServices: pulumi.Output<outputs.TwingateKubernetesResourceAccessService[] | undefined>;
+    /**
      * The address of the Kubernetes Resource (IP or FQDN).
      */
     declare public readonly address: pulumi.Output<string>;
@@ -103,6 +137,10 @@ export class TwingateKubernetesResource extends pulumi.CustomResource {
      * Whether the Gateway is running inside the same Kubernetes cluster that is represented by the Kubernetes Resource. Default is `true`.
      */
     declare public readonly inCluster: pulumi.Output<boolean>;
+    /**
+     * Determines whether assignments in the access block will override any existing assignments. Default is `true`. If set to `false`, assignments made outside of Terraform will be ignored.
+     */
+    declare public readonly isAuthoritative: pulumi.Output<boolean>;
     /**
      * Controls whether this Resource will be visible in the main Resource list in the Twingate Client. Default is `true`.
      */
@@ -143,12 +181,14 @@ export class TwingateKubernetesResource extends pulumi.CustomResource {
             const state = argsOrState as TwingateKubernetesResourceState | undefined;
             resourceInputs["accessGroups"] = state?.accessGroups;
             resourceInputs["accessPolicies"] = state?.accessPolicies;
+            resourceInputs["accessServices"] = state?.accessServices;
             resourceInputs["address"] = state?.address;
             resourceInputs["alias"] = state?.alias;
             resourceInputs["bearerTokenFile"] = state?.bearerTokenFile;
             resourceInputs["caFile"] = state?.caFile;
             resourceInputs["gatewayId"] = state?.gatewayId;
             resourceInputs["inCluster"] = state?.inCluster;
+            resourceInputs["isAuthoritative"] = state?.isAuthoritative;
             resourceInputs["isVisible"] = state?.isVisible;
             resourceInputs["name"] = state?.name;
             resourceInputs["remoteNetworkId"] = state?.remoteNetworkId;
@@ -165,12 +205,14 @@ export class TwingateKubernetesResource extends pulumi.CustomResource {
             }
             resourceInputs["accessGroups"] = args?.accessGroups;
             resourceInputs["accessPolicies"] = args?.accessPolicies;
+            resourceInputs["accessServices"] = args?.accessServices;
             resourceInputs["address"] = args?.address;
             resourceInputs["alias"] = args?.alias;
             resourceInputs["bearerTokenFile"] = args?.bearerTokenFile;
             resourceInputs["caFile"] = args?.caFile;
             resourceInputs["gatewayId"] = args?.gatewayId;
             resourceInputs["inCluster"] = args?.inCluster;
+            resourceInputs["isAuthoritative"] = args?.isAuthoritative;
             resourceInputs["isVisible"] = args?.isVisible;
             resourceInputs["name"] = args?.name;
             resourceInputs["remoteNetworkId"] = args?.remoteNetworkId;
@@ -196,6 +238,10 @@ export interface TwingateKubernetesResourceState {
      */
     accessPolicies?: pulumi.Input<pulumi.Input<inputs.TwingateKubernetesResourceAccessPolicy>[] | undefined>;
     /**
+     * Restrict access to certain service account
+     */
+    accessServices?: pulumi.Input<pulumi.Input<inputs.TwingateKubernetesResourceAccessService>[] | undefined>;
+    /**
      * The address of the Kubernetes Resource (IP or FQDN).
      */
     address?: pulumi.Input<string | undefined>;
@@ -219,6 +265,10 @@ export interface TwingateKubernetesResourceState {
      * Whether the Gateway is running inside the same Kubernetes cluster that is represented by the Kubernetes Resource. Default is `true`.
      */
     inCluster?: pulumi.Input<boolean | undefined>;
+    /**
+     * Determines whether assignments in the access block will override any existing assignments. Default is `true`. If set to `false`, assignments made outside of Terraform will be ignored.
+     */
+    isAuthoritative?: pulumi.Input<boolean | undefined>;
     /**
      * Controls whether this Resource will be visible in the main Resource list in the Twingate Client. Default is `true`.
      */
@@ -258,6 +308,10 @@ export interface TwingateKubernetesResourceArgs {
      */
     accessPolicies?: pulumi.Input<pulumi.Input<inputs.TwingateKubernetesResourceAccessPolicy>[] | undefined>;
     /**
+     * Restrict access to certain service account
+     */
+    accessServices?: pulumi.Input<pulumi.Input<inputs.TwingateKubernetesResourceAccessService>[] | undefined>;
+    /**
      * The address of the Kubernetes Resource (IP or FQDN).
      */
     address?: pulumi.Input<string | undefined>;
@@ -281,6 +335,10 @@ export interface TwingateKubernetesResourceArgs {
      * Whether the Gateway is running inside the same Kubernetes cluster that is represented by the Kubernetes Resource. Default is `true`.
      */
     inCluster?: pulumi.Input<boolean | undefined>;
+    /**
+     * Determines whether assignments in the access block will override any existing assignments. Default is `true`. If set to `false`, assignments made outside of Terraform will be ignored.
+     */
+    isAuthoritative?: pulumi.Input<boolean | undefined>;
     /**
      * Controls whether this Resource will be visible in the main Resource list in the Twingate Client. Default is `true`.
      */

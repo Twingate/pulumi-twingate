@@ -56,7 +56,50 @@ import (
 //			if err != nil {
 //				return err
 //			}
+//			devops, err := twingate.NewTwingateGroup(ctx, "devops", &twingate.TwingateGroupArgs{
+//				Name: pulumi.String("DevOps"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			ci, err := twingate.NewTwingateServiceAccount(ctx, "ci", &twingate.TwingateServiceAccountArgs{
+//				Name: pulumi.String("CI"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			testPolicy, err := twingate.GetTwingateSecurityPolicy(ctx, &twingate.GetTwingateSecurityPolicyArgs{
+//				Name: pulumi.StringRef("Default Policy"),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
 //			_, err = twingate.NewTwingateWebAppResource(ctx, "internal_app", &twingate.TwingateWebAppResourceArgs{
+//				AccessGroups: twingate.TwingateWebAppResourceAccessGroupArray{
+//					&twingate.TwingateWebAppResourceAccessGroupArgs{
+//						AccessPolicies: twingate.TwingateWebAppResourceAccessGroupAccessPolicyArray{
+//							&twingate.TwingateWebAppResourceAccessGroupAccessPolicyArgs{
+//								Mode:         pulumi.String("AUTO_LOCK"),
+//								ApprovalMode: pulumi.String("AUTOMATIC"),
+//								Duration:     pulumi.String("30d"),
+//							},
+//						},
+//						GroupId:          devops.ID(),
+//						SecurityPolicyId: pulumi.String(testPolicy.Id),
+//					},
+//				},
+//				AccessPolicies: twingate.TwingateWebAppResourceAccessPolicyArray{
+//					&twingate.TwingateWebAppResourceAccessPolicyArgs{
+//						Mode:         pulumi.String("AUTO_LOCK"),
+//						ApprovalMode: pulumi.String("MANUAL"),
+//						Duration:     pulumi.String("12d"),
+//					},
+//				},
+//				AccessServices: twingate.TwingateWebAppResourceAccessServiceArray{
+//					&twingate.TwingateWebAppResourceAccessServiceArgs{
+//						ServiceAccountId: ci.ID(),
+//					},
+//				},
 //				Name:            pulumi.String("Internal App"),
 //				GatewayId:       main.ID(),
 //				RemoteNetworkId: prod.ID(),
@@ -72,6 +115,14 @@ import (
 //				},
 //				RequestHeaderRewrites: pulumi.StringMap{
 //					"X-Twingate-User": pulumi.String("{{username}}"),
+//				},
+//				IsVisible:        pulumi.Bool(true),
+//				IsAuthoritative:  pulumi.Bool(true),
+//				SecurityPolicyId: pulumi.String(testPolicy.Id),
+//				Tags: pulumi.StringMap{
+//					"environment": pulumi.String("dev"),
+//					"owner":       pulumi.String("devops"),
+//					"project":     pulumi.String("api"),
 //				},
 //			})
 //			if err != nil {
@@ -89,6 +140,8 @@ type TwingateWebAppResource struct {
 	AccessGroups TwingateWebAppResourceAccessGroupArrayOutput `pulumi:"accessGroups"`
 	// Restrict access according to JIT access policy
 	AccessPolicies TwingateWebAppResourceAccessPolicyArrayOutput `pulumi:"accessPolicies"`
+	// Restrict access to certain service account
+	AccessServices TwingateWebAppResourceAccessServiceArrayOutput `pulumi:"accessServices"`
 	// The address of the Web App Resource (IP or FQDN).
 	Address pulumi.StringOutput `pulumi:"address"`
 	// Set a DNS alias address for the Resource. Must be a DNS-valid name string.
@@ -97,6 +150,8 @@ type TwingateWebAppResource struct {
 	Downstream TwingateWebAppResourceDownstreamOutput `pulumi:"downstream"`
 	// The ID of the Gateway used to access this Web App Resource.
 	GatewayId pulumi.StringOutput `pulumi:"gatewayId"`
+	// Determines whether assignments in the access block will override any existing assignments. Default is `true`. If set to `false`, assignments made outside of Terraform will be ignored.
+	IsAuthoritative pulumi.BoolOutput `pulumi:"isAuthoritative"`
 	// Controls whether this Resource will be visible in the main Resource list in the Twingate Client. Default is `true`.
 	IsVisible pulumi.BoolOutput `pulumi:"isVisible"`
 	// The name of the Web App Resource.
@@ -164,6 +219,8 @@ type twingateWebAppResourceState struct {
 	AccessGroups []TwingateWebAppResourceAccessGroup `pulumi:"accessGroups"`
 	// Restrict access according to JIT access policy
 	AccessPolicies []TwingateWebAppResourceAccessPolicy `pulumi:"accessPolicies"`
+	// Restrict access to certain service account
+	AccessServices []TwingateWebAppResourceAccessService `pulumi:"accessServices"`
 	// The address of the Web App Resource (IP or FQDN).
 	Address *string `pulumi:"address"`
 	// Set a DNS alias address for the Resource. Must be a DNS-valid name string.
@@ -172,6 +229,8 @@ type twingateWebAppResourceState struct {
 	Downstream *TwingateWebAppResourceDownstream `pulumi:"downstream"`
 	// The ID of the Gateway used to access this Web App Resource.
 	GatewayId *string `pulumi:"gatewayId"`
+	// Determines whether assignments in the access block will override any existing assignments. Default is `true`. If set to `false`, assignments made outside of Terraform will be ignored.
+	IsAuthoritative *bool `pulumi:"isAuthoritative"`
 	// Controls whether this Resource will be visible in the main Resource list in the Twingate Client. Default is `true`.
 	IsVisible *bool `pulumi:"isVisible"`
 	// The name of the Web App Resource.
@@ -195,6 +254,8 @@ type TwingateWebAppResourceState struct {
 	AccessGroups TwingateWebAppResourceAccessGroupArrayInput
 	// Restrict access according to JIT access policy
 	AccessPolicies TwingateWebAppResourceAccessPolicyArrayInput
+	// Restrict access to certain service account
+	AccessServices TwingateWebAppResourceAccessServiceArrayInput
 	// The address of the Web App Resource (IP or FQDN).
 	Address pulumi.StringPtrInput
 	// Set a DNS alias address for the Resource. Must be a DNS-valid name string.
@@ -203,6 +264,8 @@ type TwingateWebAppResourceState struct {
 	Downstream TwingateWebAppResourceDownstreamPtrInput
 	// The ID of the Gateway used to access this Web App Resource.
 	GatewayId pulumi.StringPtrInput
+	// Determines whether assignments in the access block will override any existing assignments. Default is `true`. If set to `false`, assignments made outside of Terraform will be ignored.
+	IsAuthoritative pulumi.BoolPtrInput
 	// Controls whether this Resource will be visible in the main Resource list in the Twingate Client. Default is `true`.
 	IsVisible pulumi.BoolPtrInput
 	// The name of the Web App Resource.
@@ -230,6 +293,8 @@ type twingateWebAppResourceArgs struct {
 	AccessGroups []TwingateWebAppResourceAccessGroup `pulumi:"accessGroups"`
 	// Restrict access according to JIT access policy
 	AccessPolicies []TwingateWebAppResourceAccessPolicy `pulumi:"accessPolicies"`
+	// Restrict access to certain service account
+	AccessServices []TwingateWebAppResourceAccessService `pulumi:"accessServices"`
 	// The address of the Web App Resource (IP or FQDN).
 	Address string `pulumi:"address"`
 	// Set a DNS alias address for the Resource. Must be a DNS-valid name string.
@@ -238,6 +303,8 @@ type twingateWebAppResourceArgs struct {
 	Downstream TwingateWebAppResourceDownstream `pulumi:"downstream"`
 	// The ID of the Gateway used to access this Web App Resource.
 	GatewayId string `pulumi:"gatewayId"`
+	// Determines whether assignments in the access block will override any existing assignments. Default is `true`. If set to `false`, assignments made outside of Terraform will be ignored.
+	IsAuthoritative *bool `pulumi:"isAuthoritative"`
 	// Controls whether this Resource will be visible in the main Resource list in the Twingate Client. Default is `true`.
 	IsVisible *bool `pulumi:"isVisible"`
 	// The name of the Web App Resource.
@@ -260,6 +327,8 @@ type TwingateWebAppResourceArgs struct {
 	AccessGroups TwingateWebAppResourceAccessGroupArrayInput
 	// Restrict access according to JIT access policy
 	AccessPolicies TwingateWebAppResourceAccessPolicyArrayInput
+	// Restrict access to certain service account
+	AccessServices TwingateWebAppResourceAccessServiceArrayInput
 	// The address of the Web App Resource (IP or FQDN).
 	Address pulumi.StringInput
 	// Set a DNS alias address for the Resource. Must be a DNS-valid name string.
@@ -268,6 +337,8 @@ type TwingateWebAppResourceArgs struct {
 	Downstream TwingateWebAppResourceDownstreamInput
 	// The ID of the Gateway used to access this Web App Resource.
 	GatewayId pulumi.StringInput
+	// Determines whether assignments in the access block will override any existing assignments. Default is `true`. If set to `false`, assignments made outside of Terraform will be ignored.
+	IsAuthoritative pulumi.BoolPtrInput
 	// Controls whether this Resource will be visible in the main Resource list in the Twingate Client. Default is `true`.
 	IsVisible pulumi.BoolPtrInput
 	// The name of the Web App Resource.
@@ -381,6 +452,13 @@ func (o TwingateWebAppResourceOutput) AccessPolicies() TwingateWebAppResourceAcc
 	return o.ApplyT(func(v *TwingateWebAppResource) TwingateWebAppResourceAccessPolicyArrayOutput { return v.AccessPolicies }).(TwingateWebAppResourceAccessPolicyArrayOutput)
 }
 
+// Restrict access to certain service account
+func (o TwingateWebAppResourceOutput) AccessServices() TwingateWebAppResourceAccessServiceArrayOutput {
+	return o.ApplyT(func(v *TwingateWebAppResource) TwingateWebAppResourceAccessServiceArrayOutput {
+		return v.AccessServices
+	}).(TwingateWebAppResourceAccessServiceArrayOutput)
+}
+
 // The address of the Web App Resource (IP or FQDN).
 func (o TwingateWebAppResourceOutput) Address() pulumi.StringOutput {
 	return o.ApplyT(func(v *TwingateWebAppResource) pulumi.StringOutput { return v.Address }).(pulumi.StringOutput)
@@ -399,6 +477,11 @@ func (o TwingateWebAppResourceOutput) Downstream() TwingateWebAppResourceDownstr
 // The ID of the Gateway used to access this Web App Resource.
 func (o TwingateWebAppResourceOutput) GatewayId() pulumi.StringOutput {
 	return o.ApplyT(func(v *TwingateWebAppResource) pulumi.StringOutput { return v.GatewayId }).(pulumi.StringOutput)
+}
+
+// Determines whether assignments in the access block will override any existing assignments. Default is `true`. If set to `false`, assignments made outside of Terraform will be ignored.
+func (o TwingateWebAppResourceOutput) IsAuthoritative() pulumi.BoolOutput {
+	return o.ApplyT(func(v *TwingateWebAppResource) pulumi.BoolOutput { return v.IsAuthoritative }).(pulumi.BoolOutput)
 }
 
 // Controls whether this Resource will be visible in the main Resource list in the Twingate Client. Default is `true`.

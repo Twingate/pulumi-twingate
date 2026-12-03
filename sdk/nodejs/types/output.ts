@@ -499,6 +499,13 @@ export interface TwingateKubernetesResourceAccessPolicy {
     mode: string;
 }
 
+export interface TwingateKubernetesResourceAccessService {
+    /**
+     * The ID of the service account that should have access to this Resource.
+     */
+    serviceAccountId: string;
+}
+
 export interface TwingateResourceAccessGroup {
     /**
      * Restrict access according to JIT access policy
@@ -627,6 +634,13 @@ export interface TwingateSSHResourceAccessPolicy {
     mode: string;
 }
 
+export interface TwingateSSHResourceAccessService {
+    /**
+     * The ID of the service account that should have access to this Resource.
+     */
+    serviceAccountId: string;
+}
+
 export interface TwingateSSHResourceDownstream {
     /**
      * The port number. Must be between 1 and 65535 inclusive. Defaults to `22`.
@@ -684,6 +698,13 @@ export interface TwingateWebAppResourceAccessPolicy {
      * This will set the accessPolicy mode for the policy. The valid values are `MANUAL`, `AUTO_LOCK` and `ACCESS_REQUEST`.
      */
     mode: string;
+}
+
+export interface TwingateWebAppResourceAccessService {
+    /**
+     * The ID of the service account that should have access to this Resource.
+     */
+    serviceAccountId: string;
 }
 
 export interface TwingateWebAppResourceDownstream {

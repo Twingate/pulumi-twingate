@@ -52,8 +52,56 @@ namespace Twingate.Twingate
     ///         SshCaId = ssh.Id,
     ///     });
     /// 
+    ///     var devops = new Twingate.TwingateGroup("devops", new()
+    ///     {
+    ///         Name = "DevOps",
+    ///     });
+    /// 
+    ///     var ci = new Twingate.TwingateServiceAccount("ci", new()
+    ///     {
+    ///         Name = "CI",
+    ///     });
+    /// 
+    ///     var testPolicy = Twingate.GetTwingateSecurityPolicy.Invoke(new()
+    ///     {
+    ///         Name = "Default Policy",
+    ///     });
+    /// 
     ///     var sshServer = new Twingate.TwingateSSHResource("ssh_server", new()
     ///     {
+    ///         AccessGroups = new[]
+    ///         {
+    ///             new Twingate.Inputs.TwingateSSHResourceAccessGroupArgs
+    ///             {
+    ///                 AccessPolicies = new[]
+    ///                 {
+    ///                     new Twingate.Inputs.TwingateSSHResourceAccessGroupAccessPolicyArgs
+    ///                     {
+    ///                         Mode = "AUTO_LOCK",
+    ///                         ApprovalMode = "AUTOMATIC",
+    ///                         Duration = "30d",
+    ///                     },
+    ///                 },
+    ///                 GroupId = devops.Id,
+    ///                 SecurityPolicyId = testPolicy.Apply(getTwingateSecurityPolicyResult =&gt; getTwingateSecurityPolicyResult.Id),
+    ///             },
+    ///         },
+    ///         AccessPolicies = new[]
+    ///         {
+    ///             new Twingate.Inputs.TwingateSSHResourceAccessPolicyArgs
+    ///             {
+    ///                 Mode = "AUTO_LOCK",
+    ///                 ApprovalMode = "MANUAL",
+    ///                 Duration = "12d",
+    ///             },
+    ///         },
+    ///         AccessServices = new[]
+    ///         {
+    ///             new Twingate.Inputs.TwingateSSHResourceAccessServiceArgs
+    ///             {
+    ///                 ServiceAccountId = ci.Id,
+    ///             },
+    ///         },
     ///         Name = "SSH Server",
     ///         GatewayId = main.Id,
     ///         Alias = "test.int",
@@ -66,6 +114,15 @@ namespace Twingate.Twingate
     ///         Upstream = new Twingate.Inputs.TwingateSSHResourceUpstreamArgs
     ///         {
     ///             Port = 22,
+    ///         },
+    ///         IsVisible = true,
+    ///         IsAuthoritative = true,
+    ///         SecurityPolicyId = testPolicy.Apply(getTwingateSecurityPolicyResult =&gt; getTwingateSecurityPolicyResult.Id),
+    ///         Tags = 
+    ///         {
+    ///             { "environment", "dev" },
+    ///             { "owner", "devops" },
+    ///             { "project", "api" },
     ///         },
     ///     });
     /// 
@@ -86,6 +143,12 @@ namespace Twingate.Twingate
         /// </summary>
         [Output("accessPolicies")]
         public Output<ImmutableArray<Outputs.TwingateSSHResourceAccessPolicy>> AccessPolicies { get; private set; } = null!;
+
+        /// <summary>
+        /// Restrict access to certain service account
+        /// </summary>
+        [Output("accessServices")]
+        public Output<ImmutableArray<Outputs.TwingateSSHResourceAccessService>> AccessServices { get; private set; } = null!;
 
         /// <summary>
         /// The address of the SSH Resource (IP or FQDN).
@@ -110,6 +173,12 @@ namespace Twingate.Twingate
         /// </summary>
         [Output("gatewayId")]
         public Output<string> GatewayId { get; private set; } = null!;
+
+        /// <summary>
+        /// Determines whether assignments in the access block will override any existing assignments. Default is `True`. If set to `False`, assignments made outside of Terraform will be ignored.
+        /// </summary>
+        [Output("isAuthoritative")]
+        public Output<bool> IsAuthoritative { get; private set; } = null!;
 
         /// <summary>
         /// Controls whether this Resource will be visible in the main Resource list in the Twingate Client. Default is `True`.
@@ -224,6 +293,18 @@ namespace Twingate.Twingate
             set => _accessPolicies = value;
         }
 
+        [Input("accessServices")]
+        private InputList<Inputs.TwingateSSHResourceAccessServiceArgs>? _accessServices;
+
+        /// <summary>
+        /// Restrict access to certain service account
+        /// </summary>
+        public InputList<Inputs.TwingateSSHResourceAccessServiceArgs> AccessServices
+        {
+            get => _accessServices ?? (_accessServices = new InputList<Inputs.TwingateSSHResourceAccessServiceArgs>());
+            set => _accessServices = value;
+        }
+
         /// <summary>
         /// The address of the SSH Resource (IP or FQDN).
         /// </summary>
@@ -247,6 +328,12 @@ namespace Twingate.Twingate
         /// </summary>
         [Input("gatewayId", required: true)]
         public Input<string> GatewayId { get; set; } = null!;
+
+        /// <summary>
+        /// Determines whether assignments in the access block will override any existing assignments. Default is `True`. If set to `False`, assignments made outside of Terraform will be ignored.
+        /// </summary>
+        [Input("isAuthoritative")]
+        public Input<bool>? IsAuthoritative { get; set; }
 
         /// <summary>
         /// Controls whether this Resource will be visible in the main Resource list in the Twingate Client. Default is `True`.
@@ -322,6 +409,18 @@ namespace Twingate.Twingate
             set => _accessPolicies = value;
         }
 
+        [Input("accessServices")]
+        private InputList<Inputs.TwingateSSHResourceAccessServiceGetArgs>? _accessServices;
+
+        /// <summary>
+        /// Restrict access to certain service account
+        /// </summary>
+        public InputList<Inputs.TwingateSSHResourceAccessServiceGetArgs> AccessServices
+        {
+            get => _accessServices ?? (_accessServices = new InputList<Inputs.TwingateSSHResourceAccessServiceGetArgs>());
+            set => _accessServices = value;
+        }
+
         /// <summary>
         /// The address of the SSH Resource (IP or FQDN).
         /// </summary>
@@ -345,6 +444,12 @@ namespace Twingate.Twingate
         /// </summary>
         [Input("gatewayId")]
         public Input<string>? GatewayId { get; set; }
+
+        /// <summary>
+        /// Determines whether assignments in the access block will override any existing assignments. Default is `True`. If set to `False`, assignments made outside of Terraform will be ignored.
+        /// </summary>
+        [Input("isAuthoritative")]
+        public Input<bool>? IsAuthoritative { get; set; }
 
         /// <summary>
         /// Controls whether this Resource will be visible in the main Resource list in the Twingate Client. Default is `True`.

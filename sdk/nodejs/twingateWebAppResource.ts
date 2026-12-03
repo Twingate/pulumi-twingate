@@ -28,7 +28,29 @@ import * as utilities from "./utilities";
  *     address: "10.0.0.1:8443",
  *     x509CaId: tls.id,
  * });
+ * const devops = new twingate.TwingateGroup("devops", {name: "DevOps"});
+ * const ci = new twingate.TwingateServiceAccount("ci", {name: "CI"});
+ * const testPolicy = twingate.getTwingateSecurityPolicy({
+ *     name: "Default Policy",
+ * });
  * const internalApp = new twingate.TwingateWebAppResource("internal_app", {
+ *     accessGroups: [{
+ *         accessPolicies: [{
+ *             mode: "AUTO_LOCK",
+ *             approvalMode: "AUTOMATIC",
+ *             duration: "30d",
+ *         }],
+ *         groupId: devops.id,
+ *         securityPolicyId: testPolicy.then(testPolicy => testPolicy.id),
+ *     }],
+ *     accessPolicies: [{
+ *         mode: "AUTO_LOCK",
+ *         approvalMode: "MANUAL",
+ *         duration: "12d",
+ *     }],
+ *     accessServices: [{
+ *         serviceAccountId: ci.id,
+ *     }],
  *     name: "Internal App",
  *     gatewayId: main.id,
  *     remoteNetworkId: prod.id,
@@ -44,6 +66,14 @@ import * as utilities from "./utilities";
  *     },
  *     requestHeaderRewrites: {
  *         "X-Twingate-User": "{{username}}",
+ *     },
+ *     isVisible: true,
+ *     isAuthoritative: true,
+ *     securityPolicyId: testPolicy.then(testPolicy => testPolicy.id),
+ *     tags: {
+ *         environment: "dev",
+ *         owner: "devops",
+ *         project: "api",
  *     },
  * });
  * ```
@@ -85,6 +115,10 @@ export class TwingateWebAppResource extends pulumi.CustomResource {
      */
     declare public readonly accessPolicies: pulumi.Output<outputs.TwingateWebAppResourceAccessPolicy[] | undefined>;
     /**
+     * Restrict access to certain service account
+     */
+    declare public readonly accessServices: pulumi.Output<outputs.TwingateWebAppResourceAccessService[] | undefined>;
+    /**
      * The address of the Web App Resource (IP or FQDN).
      */
     declare public readonly address: pulumi.Output<string>;
@@ -100,6 +134,10 @@ export class TwingateWebAppResource extends pulumi.CustomResource {
      * The ID of the Gateway used to access this Web App Resource.
      */
     declare public readonly gatewayId: pulumi.Output<string>;
+    /**
+     * Determines whether assignments in the access block will override any existing assignments. Default is `true`. If set to `false`, assignments made outside of Terraform will be ignored.
+     */
+    declare public readonly isAuthoritative: pulumi.Output<boolean>;
     /**
      * Controls whether this Resource will be visible in the main Resource list in the Twingate Client. Default is `true`.
      */
@@ -148,10 +186,12 @@ export class TwingateWebAppResource extends pulumi.CustomResource {
             const state = argsOrState as TwingateWebAppResourceState | undefined;
             resourceInputs["accessGroups"] = state?.accessGroups;
             resourceInputs["accessPolicies"] = state?.accessPolicies;
+            resourceInputs["accessServices"] = state?.accessServices;
             resourceInputs["address"] = state?.address;
             resourceInputs["alias"] = state?.alias;
             resourceInputs["downstream"] = state?.downstream;
             resourceInputs["gatewayId"] = state?.gatewayId;
+            resourceInputs["isAuthoritative"] = state?.isAuthoritative;
             resourceInputs["isVisible"] = state?.isVisible;
             resourceInputs["name"] = state?.name;
             resourceInputs["remoteNetworkId"] = state?.remoteNetworkId;
@@ -179,10 +219,12 @@ export class TwingateWebAppResource extends pulumi.CustomResource {
             }
             resourceInputs["accessGroups"] = args?.accessGroups;
             resourceInputs["accessPolicies"] = args?.accessPolicies;
+            resourceInputs["accessServices"] = args?.accessServices;
             resourceInputs["address"] = args?.address;
             resourceInputs["alias"] = args?.alias;
             resourceInputs["downstream"] = args?.downstream;
             resourceInputs["gatewayId"] = args?.gatewayId;
+            resourceInputs["isAuthoritative"] = args?.isAuthoritative;
             resourceInputs["isVisible"] = args?.isVisible;
             resourceInputs["name"] = args?.name;
             resourceInputs["remoteNetworkId"] = args?.remoteNetworkId;
@@ -210,6 +252,10 @@ export interface TwingateWebAppResourceState {
      */
     accessPolicies?: pulumi.Input<pulumi.Input<inputs.TwingateWebAppResourceAccessPolicy>[] | undefined>;
     /**
+     * Restrict access to certain service account
+     */
+    accessServices?: pulumi.Input<pulumi.Input<inputs.TwingateWebAppResourceAccessService>[] | undefined>;
+    /**
      * The address of the Web App Resource (IP or FQDN).
      */
     address?: pulumi.Input<string | undefined>;
@@ -225,6 +271,10 @@ export interface TwingateWebAppResourceState {
      * The ID of the Gateway used to access this Web App Resource.
      */
     gatewayId?: pulumi.Input<string | undefined>;
+    /**
+     * Determines whether assignments in the access block will override any existing assignments. Default is `true`. If set to `false`, assignments made outside of Terraform will be ignored.
+     */
+    isAuthoritative?: pulumi.Input<boolean | undefined>;
     /**
      * Controls whether this Resource will be visible in the main Resource list in the Twingate Client. Default is `true`.
      */
@@ -272,6 +322,10 @@ export interface TwingateWebAppResourceArgs {
      */
     accessPolicies?: pulumi.Input<pulumi.Input<inputs.TwingateWebAppResourceAccessPolicy>[] | undefined>;
     /**
+     * Restrict access to certain service account
+     */
+    accessServices?: pulumi.Input<pulumi.Input<inputs.TwingateWebAppResourceAccessService>[] | undefined>;
+    /**
      * The address of the Web App Resource (IP or FQDN).
      */
     address: pulumi.Input<string>;
@@ -287,6 +341,10 @@ export interface TwingateWebAppResourceArgs {
      * The ID of the Gateway used to access this Web App Resource.
      */
     gatewayId: pulumi.Input<string>;
+    /**
+     * Determines whether assignments in the access block will override any existing assignments. Default is `true`. If set to `false`, assignments made outside of Terraform will be ignored.
+     */
+    isAuthoritative?: pulumi.Input<boolean | undefined>;
     /**
      * Controls whether this Resource will be visible in the main Resource list in the Twingate Client. Default is `true`.
      */

@@ -26,8 +26,10 @@ class TwingateSSHResourceArgs:
                  remote_network_id: pulumi.Input[_builtins.str],
                  access_groups: pulumi.Input[Optional[Sequence[pulumi.Input['TwingateSSHResourceAccessGroupArgs']]]] = None,
                  access_policies: pulumi.Input[Optional[Sequence[pulumi.Input['TwingateSSHResourceAccessPolicyArgs']]]] = None,
+                 access_services: pulumi.Input[Optional[Sequence[pulumi.Input['TwingateSSHResourceAccessServiceArgs']]]] = None,
                  alias: pulumi.Input[Optional[_builtins.str]] = None,
                  downstream: pulumi.Input[Optional['TwingateSSHResourceDownstreamArgs']] = None,
+                 is_authoritative: pulumi.Input[Optional[_builtins.bool]] = None,
                  is_visible: pulumi.Input[Optional[_builtins.bool]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  security_policy_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -41,8 +43,10 @@ class TwingateSSHResourceArgs:
         :param pulumi.Input[_builtins.str] remote_network_id: The ID of the Remote Network the SSH Resource belongs to.
         :param pulumi.Input[Sequence[pulumi.Input['TwingateSSHResourceAccessGroupArgs']]] access_groups: Restrict access to certain group
         :param pulumi.Input[Sequence[pulumi.Input['TwingateSSHResourceAccessPolicyArgs']]] access_policies: Restrict access according to JIT access policy
+        :param pulumi.Input[Sequence[pulumi.Input['TwingateSSHResourceAccessServiceArgs']]] access_services: Restrict access to certain service account
         :param pulumi.Input[_builtins.str] alias: Set a DNS alias address for the Resource. Must be a DNS-valid name string.
         :param pulumi.Input['TwingateSSHResourceDownstreamArgs'] downstream: The downstream configuration. The connection between the SSH client and the Gateway.
+        :param pulumi.Input[_builtins.bool] is_authoritative: Determines whether assignments in the access block will override any existing assignments. Default is `true`. If set to `false`, assignments made outside of Terraform will be ignored.
         :param pulumi.Input[_builtins.bool] is_visible: Controls whether this Resource will be visible in the main Resource list in the Twingate Client. Default is `true`.
         :param pulumi.Input[_builtins.str] name: The name of the SSH Resource.
         :param pulumi.Input[_builtins.str] security_policy_id: The ID of a `get_twingate_security_policy` to set as this Resource's Security Policy. Default is 'Null' which points to `Default Policy` on Admin console.
@@ -56,10 +60,14 @@ class TwingateSSHResourceArgs:
             pulumi.set(__self__, "access_groups", access_groups)
         if access_policies is not None:
             pulumi.set(__self__, "access_policies", access_policies)
+        if access_services is not None:
+            pulumi.set(__self__, "access_services", access_services)
         if alias is not None:
             pulumi.set(__self__, "alias", alias)
         if downstream is not None:
             pulumi.set(__self__, "downstream", downstream)
+        if is_authoritative is not None:
+            pulumi.set(__self__, "is_authoritative", is_authoritative)
         if is_visible is not None:
             pulumi.set(__self__, "is_visible", is_visible)
         if name is not None:
@@ -132,6 +140,18 @@ class TwingateSSHResourceArgs:
         pulumi.set(self, "access_policies", value)
 
     @_builtins.property
+    @pulumi.getter(name="accessServices")
+    def access_services(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['TwingateSSHResourceAccessServiceArgs']]]]:
+        """
+        Restrict access to certain service account
+        """
+        return pulumi.get(self, "access_services")
+
+    @access_services.setter
+    def access_services(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['TwingateSSHResourceAccessServiceArgs']]]]):
+        pulumi.set(self, "access_services", value)
+
+    @_builtins.property
     @pulumi.getter
     def alias(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -154,6 +174,18 @@ class TwingateSSHResourceArgs:
     @downstream.setter
     def downstream(self, value: pulumi.Input[Optional['TwingateSSHResourceDownstreamArgs']]):
         pulumi.set(self, "downstream", value)
+
+    @_builtins.property
+    @pulumi.getter(name="isAuthoritative")
+    def is_authoritative(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Determines whether assignments in the access block will override any existing assignments. Default is `true`. If set to `false`, assignments made outside of Terraform will be ignored.
+        """
+        return pulumi.get(self, "is_authoritative")
+
+    @is_authoritative.setter
+    def is_authoritative(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "is_authoritative", value)
 
     @_builtins.property
     @pulumi.getter(name="isVisible")
@@ -221,10 +253,12 @@ class _TwingateSSHResourceState:
     def __init__(__self__, *,
                  access_groups: pulumi.Input[Optional[Sequence[pulumi.Input['TwingateSSHResourceAccessGroupArgs']]]] = None,
                  access_policies: pulumi.Input[Optional[Sequence[pulumi.Input['TwingateSSHResourceAccessPolicyArgs']]]] = None,
+                 access_services: pulumi.Input[Optional[Sequence[pulumi.Input['TwingateSSHResourceAccessServiceArgs']]]] = None,
                  address: pulumi.Input[Optional[_builtins.str]] = None,
                  alias: pulumi.Input[Optional[_builtins.str]] = None,
                  downstream: pulumi.Input[Optional['TwingateSSHResourceDownstreamArgs']] = None,
                  gateway_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 is_authoritative: pulumi.Input[Optional[_builtins.bool]] = None,
                  is_visible: pulumi.Input[Optional[_builtins.bool]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  remote_network_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -237,10 +271,12 @@ class _TwingateSSHResourceState:
 
         :param pulumi.Input[Sequence[pulumi.Input['TwingateSSHResourceAccessGroupArgs']]] access_groups: Restrict access to certain group
         :param pulumi.Input[Sequence[pulumi.Input['TwingateSSHResourceAccessPolicyArgs']]] access_policies: Restrict access according to JIT access policy
+        :param pulumi.Input[Sequence[pulumi.Input['TwingateSSHResourceAccessServiceArgs']]] access_services: Restrict access to certain service account
         :param pulumi.Input[_builtins.str] address: The address of the SSH Resource (IP or FQDN).
         :param pulumi.Input[_builtins.str] alias: Set a DNS alias address for the Resource. Must be a DNS-valid name string.
         :param pulumi.Input['TwingateSSHResourceDownstreamArgs'] downstream: The downstream configuration. The connection between the SSH client and the Gateway.
         :param pulumi.Input[_builtins.str] gateway_id: The ID of the Gateway used to access this SSH Resource.
+        :param pulumi.Input[_builtins.bool] is_authoritative: Determines whether assignments in the access block will override any existing assignments. Default is `true`. If set to `false`, assignments made outside of Terraform will be ignored.
         :param pulumi.Input[_builtins.bool] is_visible: Controls whether this Resource will be visible in the main Resource list in the Twingate Client. Default is `true`.
         :param pulumi.Input[_builtins.str] name: The name of the SSH Resource.
         :param pulumi.Input[_builtins.str] remote_network_id: The ID of the Remote Network the SSH Resource belongs to.
@@ -253,6 +289,8 @@ class _TwingateSSHResourceState:
             pulumi.set(__self__, "access_groups", access_groups)
         if access_policies is not None:
             pulumi.set(__self__, "access_policies", access_policies)
+        if access_services is not None:
+            pulumi.set(__self__, "access_services", access_services)
         if address is not None:
             pulumi.set(__self__, "address", address)
         if alias is not None:
@@ -261,6 +299,8 @@ class _TwingateSSHResourceState:
             pulumi.set(__self__, "downstream", downstream)
         if gateway_id is not None:
             pulumi.set(__self__, "gateway_id", gateway_id)
+        if is_authoritative is not None:
+            pulumi.set(__self__, "is_authoritative", is_authoritative)
         if is_visible is not None:
             pulumi.set(__self__, "is_visible", is_visible)
         if name is not None:
@@ -299,6 +339,18 @@ class _TwingateSSHResourceState:
     @access_policies.setter
     def access_policies(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['TwingateSSHResourceAccessPolicyArgs']]]]):
         pulumi.set(self, "access_policies", value)
+
+    @_builtins.property
+    @pulumi.getter(name="accessServices")
+    def access_services(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['TwingateSSHResourceAccessServiceArgs']]]]:
+        """
+        Restrict access to certain service account
+        """
+        return pulumi.get(self, "access_services")
+
+    @access_services.setter
+    def access_services(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['TwingateSSHResourceAccessServiceArgs']]]]):
+        pulumi.set(self, "access_services", value)
 
     @_builtins.property
     @pulumi.getter
@@ -347,6 +399,18 @@ class _TwingateSSHResourceState:
     @gateway_id.setter
     def gateway_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "gateway_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="isAuthoritative")
+    def is_authoritative(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Determines whether assignments in the access block will override any existing assignments. Default is `true`. If set to `false`, assignments made outside of Terraform will be ignored.
+        """
+        return pulumi.get(self, "is_authoritative")
+
+    @is_authoritative.setter
+    def is_authoritative(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "is_authoritative", value)
 
     @_builtins.property
     @pulumi.getter(name="isVisible")
@@ -441,10 +505,12 @@ class TwingateSSHResource(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  access_groups: pulumi.Input[Optional[Sequence[pulumi.Input[Union['TwingateSSHResourceAccessGroupArgs', 'TwingateSSHResourceAccessGroupArgsDict', 'outputs.TwingateSSHResourceAccessGroup']]]]] = None,
                  access_policies: pulumi.Input[Optional[Sequence[pulumi.Input[Union['TwingateSSHResourceAccessPolicyArgs', 'TwingateSSHResourceAccessPolicyArgsDict', 'outputs.TwingateSSHResourceAccessPolicy']]]]] = None,
+                 access_services: pulumi.Input[Optional[Sequence[pulumi.Input[Union['TwingateSSHResourceAccessServiceArgs', 'TwingateSSHResourceAccessServiceArgsDict', 'outputs.TwingateSSHResourceAccessService']]]]] = None,
                  address: pulumi.Input[Optional[_builtins.str]] = None,
                  alias: pulumi.Input[Optional[_builtins.str]] = None,
                  downstream: pulumi.Input[Optional[Union['TwingateSSHResourceDownstreamArgs', 'TwingateSSHResourceDownstreamArgsDict', 'outputs.TwingateSSHResourceDownstream']]] = None,
                  gateway_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 is_authoritative: pulumi.Input[Optional[_builtins.bool]] = None,
                  is_visible: pulumi.Input[Optional[_builtins.bool]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  remote_network_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -474,7 +540,27 @@ class TwingateSSHResource(pulumi.CustomResource):
             address="10.0.0.1:8443",
             x509_ca_id=tls.id,
             ssh_ca_id=ssh.id)
+        devops = twingate.TwingateGroup("devops", name="DevOps")
+        ci = twingate.TwingateServiceAccount("ci", name="CI")
+        test_policy = twingate.get_twingate_security_policy(name="Default Policy")
         ssh_server = twingate.TwingateSSHResource("ssh_server",
+            access_groups=[{
+                "access_policies": [{
+                    "mode": "AUTO_LOCK",
+                    "approval_mode": "AUTOMATIC",
+                    "duration": "30d",
+                }],
+                "group_id": devops.id,
+                "security_policy_id": test_policy.id,
+            }],
+            access_policies=[{
+                "mode": "AUTO_LOCK",
+                "approval_mode": "MANUAL",
+                "duration": "12d",
+            }],
+            access_services=[{
+                "service_account_id": ci.id,
+            }],
             name="SSH Server",
             gateway_id=main.id,
             alias="test.int",
@@ -485,6 +571,14 @@ class TwingateSSHResource(pulumi.CustomResource):
             },
             upstream={
                 "port": 22,
+            },
+            is_visible=True,
+            is_authoritative=True,
+            security_policy_id=test_policy.id,
+            tags={
+                "environment": "dev",
+                "owner": "devops",
+                "project": "api",
             })
         ```
 
@@ -493,10 +587,12 @@ class TwingateSSHResource(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Sequence[pulumi.Input[Union['TwingateSSHResourceAccessGroupArgs', 'TwingateSSHResourceAccessGroupArgsDict', 'outputs.TwingateSSHResourceAccessGroup']]]] access_groups: Restrict access to certain group
         :param pulumi.Input[Sequence[pulumi.Input[Union['TwingateSSHResourceAccessPolicyArgs', 'TwingateSSHResourceAccessPolicyArgsDict', 'outputs.TwingateSSHResourceAccessPolicy']]]] access_policies: Restrict access according to JIT access policy
+        :param pulumi.Input[Sequence[pulumi.Input[Union['TwingateSSHResourceAccessServiceArgs', 'TwingateSSHResourceAccessServiceArgsDict', 'outputs.TwingateSSHResourceAccessService']]]] access_services: Restrict access to certain service account
         :param pulumi.Input[_builtins.str] address: The address of the SSH Resource (IP or FQDN).
         :param pulumi.Input[_builtins.str] alias: Set a DNS alias address for the Resource. Must be a DNS-valid name string.
         :param pulumi.Input[Union['TwingateSSHResourceDownstreamArgs', 'TwingateSSHResourceDownstreamArgsDict', 'outputs.TwingateSSHResourceDownstream']] downstream: The downstream configuration. The connection between the SSH client and the Gateway.
         :param pulumi.Input[_builtins.str] gateway_id: The ID of the Gateway used to access this SSH Resource.
+        :param pulumi.Input[_builtins.bool] is_authoritative: Determines whether assignments in the access block will override any existing assignments. Default is `true`. If set to `false`, assignments made outside of Terraform will be ignored.
         :param pulumi.Input[_builtins.bool] is_visible: Controls whether this Resource will be visible in the main Resource list in the Twingate Client. Default is `true`.
         :param pulumi.Input[_builtins.str] name: The name of the SSH Resource.
         :param pulumi.Input[_builtins.str] remote_network_id: The ID of the Remote Network the SSH Resource belongs to.
@@ -532,7 +628,27 @@ class TwingateSSHResource(pulumi.CustomResource):
             address="10.0.0.1:8443",
             x509_ca_id=tls.id,
             ssh_ca_id=ssh.id)
+        devops = twingate.TwingateGroup("devops", name="DevOps")
+        ci = twingate.TwingateServiceAccount("ci", name="CI")
+        test_policy = twingate.get_twingate_security_policy(name="Default Policy")
         ssh_server = twingate.TwingateSSHResource("ssh_server",
+            access_groups=[{
+                "access_policies": [{
+                    "mode": "AUTO_LOCK",
+                    "approval_mode": "AUTOMATIC",
+                    "duration": "30d",
+                }],
+                "group_id": devops.id,
+                "security_policy_id": test_policy.id,
+            }],
+            access_policies=[{
+                "mode": "AUTO_LOCK",
+                "approval_mode": "MANUAL",
+                "duration": "12d",
+            }],
+            access_services=[{
+                "service_account_id": ci.id,
+            }],
             name="SSH Server",
             gateway_id=main.id,
             alias="test.int",
@@ -543,6 +659,14 @@ class TwingateSSHResource(pulumi.CustomResource):
             },
             upstream={
                 "port": 22,
+            },
+            is_visible=True,
+            is_authoritative=True,
+            security_policy_id=test_policy.id,
+            tags={
+                "environment": "dev",
+                "owner": "devops",
+                "project": "api",
             })
         ```
 
@@ -564,10 +688,12 @@ class TwingateSSHResource(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  access_groups: pulumi.Input[Optional[Sequence[pulumi.Input[Union['TwingateSSHResourceAccessGroupArgs', 'TwingateSSHResourceAccessGroupArgsDict', 'outputs.TwingateSSHResourceAccessGroup']]]]] = None,
                  access_policies: pulumi.Input[Optional[Sequence[pulumi.Input[Union['TwingateSSHResourceAccessPolicyArgs', 'TwingateSSHResourceAccessPolicyArgsDict', 'outputs.TwingateSSHResourceAccessPolicy']]]]] = None,
+                 access_services: pulumi.Input[Optional[Sequence[pulumi.Input[Union['TwingateSSHResourceAccessServiceArgs', 'TwingateSSHResourceAccessServiceArgsDict', 'outputs.TwingateSSHResourceAccessService']]]]] = None,
                  address: pulumi.Input[Optional[_builtins.str]] = None,
                  alias: pulumi.Input[Optional[_builtins.str]] = None,
                  downstream: pulumi.Input[Optional[Union['TwingateSSHResourceDownstreamArgs', 'TwingateSSHResourceDownstreamArgsDict', 'outputs.TwingateSSHResourceDownstream']]] = None,
                  gateway_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 is_authoritative: pulumi.Input[Optional[_builtins.bool]] = None,
                  is_visible: pulumi.Input[Optional[_builtins.bool]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  remote_network_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -585,6 +711,7 @@ class TwingateSSHResource(pulumi.CustomResource):
 
             __props__.__dict__["access_groups"] = access_groups
             __props__.__dict__["access_policies"] = access_policies
+            __props__.__dict__["access_services"] = access_services
             if address is None and not opts.urn:
                 raise TypeError("Missing required property 'address'")
             __props__.__dict__["address"] = address
@@ -593,6 +720,7 @@ class TwingateSSHResource(pulumi.CustomResource):
             if gateway_id is None and not opts.urn:
                 raise TypeError("Missing required property 'gateway_id'")
             __props__.__dict__["gateway_id"] = gateway_id
+            __props__.__dict__["is_authoritative"] = is_authoritative
             __props__.__dict__["is_visible"] = is_visible
             __props__.__dict__["name"] = name
             if remote_network_id is None and not opts.urn:
@@ -614,10 +742,12 @@ class TwingateSSHResource(pulumi.CustomResource):
             opts: Optional[pulumi.ResourceOptions] = None,
             access_groups: pulumi.Input[Optional[Sequence[pulumi.Input[Union['TwingateSSHResourceAccessGroupArgs', 'TwingateSSHResourceAccessGroupArgsDict', 'outputs.TwingateSSHResourceAccessGroup']]]]] = None,
             access_policies: pulumi.Input[Optional[Sequence[pulumi.Input[Union['TwingateSSHResourceAccessPolicyArgs', 'TwingateSSHResourceAccessPolicyArgsDict', 'outputs.TwingateSSHResourceAccessPolicy']]]]] = None,
+            access_services: pulumi.Input[Optional[Sequence[pulumi.Input[Union['TwingateSSHResourceAccessServiceArgs', 'TwingateSSHResourceAccessServiceArgsDict', 'outputs.TwingateSSHResourceAccessService']]]]] = None,
             address: pulumi.Input[Optional[_builtins.str]] = None,
             alias: pulumi.Input[Optional[_builtins.str]] = None,
             downstream: pulumi.Input[Optional[Union['TwingateSSHResourceDownstreamArgs', 'TwingateSSHResourceDownstreamArgsDict', 'outputs.TwingateSSHResourceDownstream']]] = None,
             gateway_id: pulumi.Input[Optional[_builtins.str]] = None,
+            is_authoritative: pulumi.Input[Optional[_builtins.bool]] = None,
             is_visible: pulumi.Input[Optional[_builtins.bool]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             remote_network_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -634,10 +764,12 @@ class TwingateSSHResource(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Sequence[pulumi.Input[Union['TwingateSSHResourceAccessGroupArgs', 'TwingateSSHResourceAccessGroupArgsDict', 'outputs.TwingateSSHResourceAccessGroup']]]] access_groups: Restrict access to certain group
         :param pulumi.Input[Sequence[pulumi.Input[Union['TwingateSSHResourceAccessPolicyArgs', 'TwingateSSHResourceAccessPolicyArgsDict', 'outputs.TwingateSSHResourceAccessPolicy']]]] access_policies: Restrict access according to JIT access policy
+        :param pulumi.Input[Sequence[pulumi.Input[Union['TwingateSSHResourceAccessServiceArgs', 'TwingateSSHResourceAccessServiceArgsDict', 'outputs.TwingateSSHResourceAccessService']]]] access_services: Restrict access to certain service account
         :param pulumi.Input[_builtins.str] address: The address of the SSH Resource (IP or FQDN).
         :param pulumi.Input[_builtins.str] alias: Set a DNS alias address for the Resource. Must be a DNS-valid name string.
         :param pulumi.Input[Union['TwingateSSHResourceDownstreamArgs', 'TwingateSSHResourceDownstreamArgsDict', 'outputs.TwingateSSHResourceDownstream']] downstream: The downstream configuration. The connection between the SSH client and the Gateway.
         :param pulumi.Input[_builtins.str] gateway_id: The ID of the Gateway used to access this SSH Resource.
+        :param pulumi.Input[_builtins.bool] is_authoritative: Determines whether assignments in the access block will override any existing assignments. Default is `true`. If set to `false`, assignments made outside of Terraform will be ignored.
         :param pulumi.Input[_builtins.bool] is_visible: Controls whether this Resource will be visible in the main Resource list in the Twingate Client. Default is `true`.
         :param pulumi.Input[_builtins.str] name: The name of the SSH Resource.
         :param pulumi.Input[_builtins.str] remote_network_id: The ID of the Remote Network the SSH Resource belongs to.
@@ -652,10 +784,12 @@ class TwingateSSHResource(pulumi.CustomResource):
 
         __props__.__dict__["access_groups"] = access_groups
         __props__.__dict__["access_policies"] = access_policies
+        __props__.__dict__["access_services"] = access_services
         __props__.__dict__["address"] = address
         __props__.__dict__["alias"] = alias
         __props__.__dict__["downstream"] = downstream
         __props__.__dict__["gateway_id"] = gateway_id
+        __props__.__dict__["is_authoritative"] = is_authoritative
         __props__.__dict__["is_visible"] = is_visible
         __props__.__dict__["name"] = name
         __props__.__dict__["remote_network_id"] = remote_network_id
@@ -680,6 +814,14 @@ class TwingateSSHResource(pulumi.CustomResource):
         Restrict access according to JIT access policy
         """
         return pulumi.get(self, "access_policies")
+
+    @_builtins.property
+    @pulumi.getter(name="accessServices")
+    def access_services(self) -> pulumi.Output[Optional[Sequence['outputs.TwingateSSHResourceAccessService']]]:
+        """
+        Restrict access to certain service account
+        """
+        return pulumi.get(self, "access_services")
 
     @_builtins.property
     @pulumi.getter
@@ -712,6 +854,14 @@ class TwingateSSHResource(pulumi.CustomResource):
         The ID of the Gateway used to access this SSH Resource.
         """
         return pulumi.get(self, "gateway_id")
+
+    @_builtins.property
+    @pulumi.getter(name="isAuthoritative")
+    def is_authoritative(self) -> pulumi.Output[_builtins.bool]:
+        """
+        Determines whether assignments in the access block will override any existing assignments. Default is `true`. If set to `false`, assignments made outside of Terraform will be ignored.
+        """
+        return pulumi.get(self, "is_authoritative")
 
     @_builtins.property
     @pulumi.getter(name="isVisible")

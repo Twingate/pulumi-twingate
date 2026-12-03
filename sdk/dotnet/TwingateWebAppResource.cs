@@ -45,8 +45,56 @@ namespace Twingate.Twingate
     ///         X509CaId = tls.Id,
     ///     });
     /// 
+    ///     var devops = new Twingate.TwingateGroup("devops", new()
+    ///     {
+    ///         Name = "DevOps",
+    ///     });
+    /// 
+    ///     var ci = new Twingate.TwingateServiceAccount("ci", new()
+    ///     {
+    ///         Name = "CI",
+    ///     });
+    /// 
+    ///     var testPolicy = Twingate.GetTwingateSecurityPolicy.Invoke(new()
+    ///     {
+    ///         Name = "Default Policy",
+    ///     });
+    /// 
     ///     var internalApp = new Twingate.TwingateWebAppResource("internal_app", new()
     ///     {
+    ///         AccessGroups = new[]
+    ///         {
+    ///             new Twingate.Inputs.TwingateWebAppResourceAccessGroupArgs
+    ///             {
+    ///                 AccessPolicies = new[]
+    ///                 {
+    ///                     new Twingate.Inputs.TwingateWebAppResourceAccessGroupAccessPolicyArgs
+    ///                     {
+    ///                         Mode = "AUTO_LOCK",
+    ///                         ApprovalMode = "AUTOMATIC",
+    ///                         Duration = "30d",
+    ///                     },
+    ///                 },
+    ///                 GroupId = devops.Id,
+    ///                 SecurityPolicyId = testPolicy.Apply(getTwingateSecurityPolicyResult =&gt; getTwingateSecurityPolicyResult.Id),
+    ///             },
+    ///         },
+    ///         AccessPolicies = new[]
+    ///         {
+    ///             new Twingate.Inputs.TwingateWebAppResourceAccessPolicyArgs
+    ///             {
+    ///                 Mode = "AUTO_LOCK",
+    ///                 ApprovalMode = "MANUAL",
+    ///                 Duration = "12d",
+    ///             },
+    ///         },
+    ///         AccessServices = new[]
+    ///         {
+    ///             new Twingate.Inputs.TwingateWebAppResourceAccessServiceArgs
+    ///             {
+    ///                 ServiceAccountId = ci.Id,
+    ///             },
+    ///         },
     ///         Name = "Internal App",
     ///         GatewayId = main.Id,
     ///         RemoteNetworkId = prod.Id,
@@ -65,6 +113,15 @@ namespace Twingate.Twingate
     ///         RequestHeaderRewrites = 
     ///         {
     ///             { "X-Twingate-User", "{{username}}" },
+    ///         },
+    ///         IsVisible = true,
+    ///         IsAuthoritative = true,
+    ///         SecurityPolicyId = testPolicy.Apply(getTwingateSecurityPolicyResult =&gt; getTwingateSecurityPolicyResult.Id),
+    ///         Tags = 
+    ///         {
+    ///             { "environment", "dev" },
+    ///             { "owner", "devops" },
+    ///             { "project", "api" },
     ///         },
     ///     });
     /// 
@@ -85,6 +142,12 @@ namespace Twingate.Twingate
         /// </summary>
         [Output("accessPolicies")]
         public Output<ImmutableArray<Outputs.TwingateWebAppResourceAccessPolicy>> AccessPolicies { get; private set; } = null!;
+
+        /// <summary>
+        /// Restrict access to certain service account
+        /// </summary>
+        [Output("accessServices")]
+        public Output<ImmutableArray<Outputs.TwingateWebAppResourceAccessService>> AccessServices { get; private set; } = null!;
 
         /// <summary>
         /// The address of the Web App Resource (IP or FQDN).
@@ -109,6 +172,12 @@ namespace Twingate.Twingate
         /// </summary>
         [Output("gatewayId")]
         public Output<string> GatewayId { get; private set; } = null!;
+
+        /// <summary>
+        /// Determines whether assignments in the access block will override any existing assignments. Default is `True`. If set to `False`, assignments made outside of Terraform will be ignored.
+        /// </summary>
+        [Output("isAuthoritative")]
+        public Output<bool> IsAuthoritative { get; private set; } = null!;
 
         /// <summary>
         /// Controls whether this Resource will be visible in the main Resource list in the Twingate Client. Default is `True`.
@@ -229,6 +298,18 @@ namespace Twingate.Twingate
             set => _accessPolicies = value;
         }
 
+        [Input("accessServices")]
+        private InputList<Inputs.TwingateWebAppResourceAccessServiceArgs>? _accessServices;
+
+        /// <summary>
+        /// Restrict access to certain service account
+        /// </summary>
+        public InputList<Inputs.TwingateWebAppResourceAccessServiceArgs> AccessServices
+        {
+            get => _accessServices ?? (_accessServices = new InputList<Inputs.TwingateWebAppResourceAccessServiceArgs>());
+            set => _accessServices = value;
+        }
+
         /// <summary>
         /// The address of the Web App Resource (IP or FQDN).
         /// </summary>
@@ -252,6 +333,12 @@ namespace Twingate.Twingate
         /// </summary>
         [Input("gatewayId", required: true)]
         public Input<string> GatewayId { get; set; } = null!;
+
+        /// <summary>
+        /// Determines whether assignments in the access block will override any existing assignments. Default is `True`. If set to `False`, assignments made outside of Terraform will be ignored.
+        /// </summary>
+        [Input("isAuthoritative")]
+        public Input<bool>? IsAuthoritative { get; set; }
 
         /// <summary>
         /// Controls whether this Resource will be visible in the main Resource list in the Twingate Client. Default is `True`.
@@ -339,6 +426,18 @@ namespace Twingate.Twingate
             set => _accessPolicies = value;
         }
 
+        [Input("accessServices")]
+        private InputList<Inputs.TwingateWebAppResourceAccessServiceGetArgs>? _accessServices;
+
+        /// <summary>
+        /// Restrict access to certain service account
+        /// </summary>
+        public InputList<Inputs.TwingateWebAppResourceAccessServiceGetArgs> AccessServices
+        {
+            get => _accessServices ?? (_accessServices = new InputList<Inputs.TwingateWebAppResourceAccessServiceGetArgs>());
+            set => _accessServices = value;
+        }
+
         /// <summary>
         /// The address of the Web App Resource (IP or FQDN).
         /// </summary>
@@ -362,6 +461,12 @@ namespace Twingate.Twingate
         /// </summary>
         [Input("gatewayId")]
         public Input<string>? GatewayId { get; set; }
+
+        /// <summary>
+        /// Determines whether assignments in the access block will override any existing assignments. Default is `True`. If set to `False`, assignments made outside of Terraform will be ignored.
+        /// </summary>
+        [Input("isAuthoritative")]
+        public Input<bool>? IsAuthoritative { get; set; }
 
         /// <summary>
         /// Controls whether this Resource will be visible in the main Resource list in the Twingate Client. Default is `True`.
