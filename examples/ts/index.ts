@@ -211,6 +211,13 @@ new tg.TwingateSSHResource("ssh_resource_js", {
             groupId: tgGroup.id,
         },
     ],
+    // Service accounts can be granted access to PAM resources as of provider
+    // v5.3.0, alongside groups rather than instead of them.
+    accessServices: [
+        {
+            serviceAccountId: serviceAccount.id,
+        },
+    ],
     // Downstream/upstream ports (provider v5.1.0). Both default to 22 when
     // omitted; removing a block resets that side back to 22.
     downstream: { port: 2222 },
@@ -234,9 +241,44 @@ const webAppResource = new tg.TwingateWebAppResource("web_app_resource_js", {
             groupId: tgGroup.id,
         },
     ],
+    accessServices: [
+        {
+            serviceAccountId: serviceAccount.id,
+        },
+        {
+            serviceAccountId: serviceAccount2.id,
+        },
+    ],
+    // isAuthoritative (provider v5.3.0) decides what happens to access granted
+    // outside Pulumi. Left at its default of true, anything granted in the
+    // Admin console is revoked on the next update. Set it to false to manage
+    // only the access listed here and leave the rest alone.
+    isAuthoritative: true,
+});
+
+// Kubernetes Resource reachable through the Gateway, granting access to a
+// service account only — no groups at all.
+//
+// inCluster: true means the Gateway uses its own in-cluster credentials, which
+// requires the in-cluster API address. Set it to false instead and the
+// bearerTokenFile and caFile properties become required.
+const k8sResource = new tg.TwingateKubernetesResource("k8s_resource_js", {
+    name: "Cluster API JS",
+    address: "kubernetes.default.svc.cluster.local",
+    remoteNetworkId: remoteNetwork.id,
+    gatewayId: gateway.id,
+    inCluster: true,
+    accessServices: [
+        {
+            serviceAccountId: serviceAccount.id,
+        },
+    ],
+    // Access granted elsewhere is left in place.
+    isAuthoritative: false,
 });
 
 export const gatewayId = gateway.id;
+export const k8sResourceId = k8sResource.id;
 export const webAppResourceId = webAppResource.id;
 
 // ---------------------------------------------------------------------------

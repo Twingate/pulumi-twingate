@@ -309,6 +309,15 @@ await Deployment.RunAsync(() =>
                 GroupId = tgGroup.Id,
             },
         },
+        // Service accounts can be granted access to PAM resources as of
+        // provider v5.3.0, alongside groups rather than instead of them.
+        AccessServices = new[]
+        {
+            new TwingateSSHResourceAccessServiceArgs
+            {
+                ServiceAccountId = serviceAccount.Id,
+            },
+        },
         // Downstream/upstream ports (provider v5.1.0). Both default to 22 when
         // omitted; removing a block resets that side back to 22.
         Downstream = new TwingateSSHResourceDownstreamArgs
@@ -343,6 +352,46 @@ await Deployment.RunAsync(() =>
                 GroupId = tgGroup.Id,
             },
         },
+        AccessServices = new[]
+        {
+            new TwingateWebAppResourceAccessServiceArgs
+            {
+                ServiceAccountId = serviceAccount.Id,
+            },
+            new TwingateWebAppResourceAccessServiceArgs
+            {
+                ServiceAccountId = serviceAccount2.Id,
+            },
+        },
+        // IsAuthoritative (provider v5.3.0) decides what happens to access
+        // granted outside Pulumi. Left at its default of true, anything granted
+        // in the Admin console is revoked on the next update. Set it to false to
+        // manage only the access listed here and leave the rest alone.
+        IsAuthoritative = true,
+    });
+
+    // Kubernetes Resource reachable through the Gateway, granting access to a
+    // service account only - no groups at all.
+    //
+    // InCluster true means the Gateway uses its own in-cluster credentials,
+    // which requires the in-cluster API address. Set it to false instead and the
+    // BearerTokenFile and CaFile arguments become required.
+    var k8sResource = new TwingateKubernetesResource("k8s_resource_cs", new TwingateKubernetesResourceArgs
+    {
+        Name = "Cluster API CS",
+        Address = "kubernetes.default.svc.cluster.local",
+        RemoteNetworkId = remoteNetwork.Id,
+        GatewayId = gateway.Id,
+        InCluster = true,
+        AccessServices = new[]
+        {
+            new TwingateKubernetesResourceAccessServiceArgs
+            {
+                ServiceAccountId = serviceAccount.Id,
+            },
+        },
+        // Access granted elsewhere is left in place.
+        IsAuthoritative = false,
     });
 
     // -----------------------------------------------------------------------
@@ -392,6 +441,7 @@ await Deployment.RunAsync(() =>
     {
         ["gateway_id"] = gateway.Id,
         ["web_app_resource_id"] = webAppResource.Id,
+        ["k8s_resource_id"] = k8sResource.Id,
         ["connector_access_token"] = Output.CreateSecret(connectorTokens.AccessToken),
         ["connector_refresh_token"] = Output.CreateSecret(connectorTokens.RefreshToken),
     };

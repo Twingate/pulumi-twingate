@@ -278,6 +278,13 @@ func main() {
 					GroupId: group.ID(),
 				},
 			},
+			// Service accounts can be granted access to PAM resources as of
+			// provider v5.3.0, alongside groups rather than instead of them.
+			AccessServices: &twingate.TwingateSSHResourceAccessServiceArray{
+				&twingate.TwingateSSHResourceAccessServiceArgs{
+					ServiceAccountId: serviceAccount.ID(),
+				},
+			},
 			// Downstream/upstream ports (provider v5.1.0). Both default to 22 when
 			// omitted; removing a block resets that side back to 22.
 			Downstream: &twingate.TwingateSSHResourceDownstreamArgs{
@@ -308,6 +315,44 @@ func main() {
 					GroupId: group.ID(),
 				},
 			},
+			AccessServices: &twingate.TwingateWebAppResourceAccessServiceArray{
+				&twingate.TwingateWebAppResourceAccessServiceArgs{
+					ServiceAccountId: serviceAccount.ID(),
+				},
+				&twingate.TwingateWebAppResourceAccessServiceArgs{
+					ServiceAccountId: serviceAccount2.ID(),
+				},
+			},
+			// IsAuthoritative (provider v5.3.0) decides what happens to access
+			// granted outside Pulumi. Left at its default of true, anything
+			// granted in the Admin console is revoked on the next update. Set it
+			// to false to manage only the access listed here and leave the rest
+			// alone.
+			IsAuthoritative: pulumi.BoolPtr(true),
+		})
+		if err != nil {
+			return err
+		}
+
+		// Kubernetes Resource reachable through the Gateway, granting access to
+		// a service account only - no groups at all.
+		//
+		// InCluster true means the Gateway uses its own in-cluster credentials,
+		// which requires the in-cluster API address. Set it to false instead and
+		// the BearerTokenFile and CaFile arguments become required.
+		k8sResource, err := twingate.NewTwingateKubernetesResource(ctx, "k8s_resource_go", &twingate.TwingateKubernetesResourceArgs{
+			Name:            pulumi.StringPtr("Cluster API Go"),
+			Address:         pulumi.String("kubernetes.default.svc.cluster.local"),
+			RemoteNetworkId: gateway.RemoteNetworkId,
+			GatewayId:       gateway.ID(),
+			InCluster:       pulumi.BoolPtr(true),
+			AccessServices: &twingate.TwingateKubernetesResourceAccessServiceArray{
+				&twingate.TwingateKubernetesResourceAccessServiceArgs{
+					ServiceAccountId: serviceAccount.ID(),
+				},
+			},
+			// Access granted elsewhere is left in place.
+			IsAuthoritative: pulumi.BoolPtr(false),
 		})
 		if err != nil {
 			return err
@@ -315,16 +360,17 @@ func main() {
 
 		ctx.Export("gateway_id", gateway.ID())
 		ctx.Export("web_app_resource_id", webAppResource.ID())
+		ctx.Export("k8s_resource_id", k8sResource.ID())
 
 		// ---------------------------------------------------------------------
 		// Twingate User
 		// ---------------------------------------------------------------------
 		_, err = twingate.NewTwingateUser(ctx, "example_user_go", &twingate.TwingateUserArgs{
-			Email:      pulumi.String("example.user.go@example.com"),
-			FirstName:  pulumi.StringPtr("Example"),
-			LastName:   pulumi.StringPtr("User"),
-			Role:       pulumi.StringPtr("MEMBER"),
-			IsActive:   pulumi.BoolPtr(true),
+			Email:     pulumi.String("example.user.go@example.com"),
+			FirstName: pulumi.StringPtr("Example"),
+			LastName:  pulumi.StringPtr("User"),
+			Role:      pulumi.StringPtr("MEMBER"),
+			IsActive:  pulumi.BoolPtr(true),
 		})
 		if err != nil {
 			return err
