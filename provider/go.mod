@@ -5,8 +5,8 @@ go 1.26.10
 require (
 	github.com/Twingate/terraform-provider-twingate/v5 v5.3.0
 	github.com/pulumi/pulumi-terraform-bridge/v3 v3.144.0
-	github.com/pulumi/pulumi/pkg/v3 v3.278.0
-	github.com/pulumi/pulumi/sdk/v3 v3.278.0
+	github.com/pulumi/pulumi/pkg/v3 v3.279.0
+	github.com/pulumi/pulumi/sdk/v3 v3.279.0
 )
 
 require (
