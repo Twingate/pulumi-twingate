@@ -119,6 +119,7 @@ func Provider() bridgev3.ProviderInfo {
 			"twingate_kubernetes_resource":   {Tok: bridgev3.MakeResource(mainPkg, mainMod, "TwingateKubernetesResource")},
 			"twingate_remote_network":        {Tok: bridgev3.MakeResource(mainPkg, mainMod, "TwingateRemoteNetwork")},
 			"twingate_resource":              {Tok: bridgev3.MakeResource(mainPkg, mainMod, "TwingateResource")},
+			"twingate_resource_access":       {Tok: bridgev3.MakeResource(mainPkg, mainMod, "TwingateResourceAccess")},
 			"twingate_service_account":       {Tok: bridgev3.MakeResource(mainPkg, mainMod, "TwingateServiceAccount")},
 			"twingate_service_account_key":   {Tok: bridgev3.MakeResource(mainPkg, mainMod, "TwingateServiceAccountKey")},
 			"twingate_user":                  {Tok: bridgev3.MakeResource(mainPkg, mainMod, "TwingateUser")},
