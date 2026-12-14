@@ -2412,6 +2412,121 @@ func (o TwingateKubernetesResourceAccessServiceArrayOutput) Index(i pulumi.IntIn
 	}).(TwingateKubernetesResourceAccessServiceOutput)
 }
 
+type TwingateResourceAccessAccessPolicy struct {
+	// This will set the approval model for the policy. The valid values are `AUTOMATIC` and `MANUAL`.
+	ApprovalMode *string `pulumi:"approvalMode"`
+	// This will set the access duration for the policy. Duration must be between 1 hour and 365 days. Examples of valid values include `1h` and `2d`.
+	Duration *string `pulumi:"duration"`
+	// This will set the accessPolicy mode for the policy. The valid values are `MANUAL`, `AUTO_LOCK` and `ACCESS_REQUEST`.
+	Mode *string `pulumi:"mode"`
+}
+
+// TwingateResourceAccessAccessPolicyInput is an input type that accepts TwingateResourceAccessAccessPolicyArgs and TwingateResourceAccessAccessPolicyOutput values.
+// You can construct a concrete instance of `TwingateResourceAccessAccessPolicyInput` via:
+//
+//	TwingateResourceAccessAccessPolicyArgs{...}
+type TwingateResourceAccessAccessPolicyInput interface {
+	pulumi.Input
+
+	ToTwingateResourceAccessAccessPolicyOutput() TwingateResourceAccessAccessPolicyOutput
+	ToTwingateResourceAccessAccessPolicyOutputWithContext(context.Context) TwingateResourceAccessAccessPolicyOutput
+}
+
+type TwingateResourceAccessAccessPolicyArgs struct {
+	// This will set the approval model for the policy. The valid values are `AUTOMATIC` and `MANUAL`.
+	ApprovalMode pulumi.StringPtrInput `pulumi:"approvalMode"`
+	// This will set the access duration for the policy. Duration must be between 1 hour and 365 days. Examples of valid values include `1h` and `2d`.
+	Duration pulumi.StringPtrInput `pulumi:"duration"`
+	// This will set the accessPolicy mode for the policy. The valid values are `MANUAL`, `AUTO_LOCK` and `ACCESS_REQUEST`.
+	Mode pulumi.StringPtrInput `pulumi:"mode"`
+}
+
+func (TwingateResourceAccessAccessPolicyArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*TwingateResourceAccessAccessPolicy)(nil)).Elem()
+}
+
+func (i TwingateResourceAccessAccessPolicyArgs) ToTwingateResourceAccessAccessPolicyOutput() TwingateResourceAccessAccessPolicyOutput {
+	return i.ToTwingateResourceAccessAccessPolicyOutputWithContext(context.Background())
+}
+
+func (i TwingateResourceAccessAccessPolicyArgs) ToTwingateResourceAccessAccessPolicyOutputWithContext(ctx context.Context) TwingateResourceAccessAccessPolicyOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TwingateResourceAccessAccessPolicyOutput)
+}
+
+// TwingateResourceAccessAccessPolicyArrayInput is an input type that accepts TwingateResourceAccessAccessPolicyArray and TwingateResourceAccessAccessPolicyArrayOutput values.
+// You can construct a concrete instance of `TwingateResourceAccessAccessPolicyArrayInput` via:
+//
+//	TwingateResourceAccessAccessPolicyArray{ TwingateResourceAccessAccessPolicyArgs{...} }
+type TwingateResourceAccessAccessPolicyArrayInput interface {
+	pulumi.Input
+
+	ToTwingateResourceAccessAccessPolicyArrayOutput() TwingateResourceAccessAccessPolicyArrayOutput
+	ToTwingateResourceAccessAccessPolicyArrayOutputWithContext(context.Context) TwingateResourceAccessAccessPolicyArrayOutput
+}
+
+type TwingateResourceAccessAccessPolicyArray []TwingateResourceAccessAccessPolicyInput
+
+func (TwingateResourceAccessAccessPolicyArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]TwingateResourceAccessAccessPolicy)(nil)).Elem()
+}
+
+func (i TwingateResourceAccessAccessPolicyArray) ToTwingateResourceAccessAccessPolicyArrayOutput() TwingateResourceAccessAccessPolicyArrayOutput {
+	return i.ToTwingateResourceAccessAccessPolicyArrayOutputWithContext(context.Background())
+}
+
+func (i TwingateResourceAccessAccessPolicyArray) ToTwingateResourceAccessAccessPolicyArrayOutputWithContext(ctx context.Context) TwingateResourceAccessAccessPolicyArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TwingateResourceAccessAccessPolicyArrayOutput)
+}
+
+type TwingateResourceAccessAccessPolicyOutput struct{ *pulumi.OutputState }
+
+func (TwingateResourceAccessAccessPolicyOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TwingateResourceAccessAccessPolicy)(nil)).Elem()
+}
+
+func (o TwingateResourceAccessAccessPolicyOutput) ToTwingateResourceAccessAccessPolicyOutput() TwingateResourceAccessAccessPolicyOutput {
+	return o
+}
+
+func (o TwingateResourceAccessAccessPolicyOutput) ToTwingateResourceAccessAccessPolicyOutputWithContext(ctx context.Context) TwingateResourceAccessAccessPolicyOutput {
+	return o
+}
+
+// This will set the approval model for the policy. The valid values are `AUTOMATIC` and `MANUAL`.
+func (o TwingateResourceAccessAccessPolicyOutput) ApprovalMode() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TwingateResourceAccessAccessPolicy) *string { return v.ApprovalMode }).(pulumi.StringPtrOutput)
+}
+
+// This will set the access duration for the policy. Duration must be between 1 hour and 365 days. Examples of valid values include `1h` and `2d`.
+func (o TwingateResourceAccessAccessPolicyOutput) Duration() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TwingateResourceAccessAccessPolicy) *string { return v.Duration }).(pulumi.StringPtrOutput)
+}
+
+// This will set the accessPolicy mode for the policy. The valid values are `MANUAL`, `AUTO_LOCK` and `ACCESS_REQUEST`.
+func (o TwingateResourceAccessAccessPolicyOutput) Mode() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TwingateResourceAccessAccessPolicy) *string { return v.Mode }).(pulumi.StringPtrOutput)
+}
+
+type TwingateResourceAccessAccessPolicyArrayOutput struct{ *pulumi.OutputState }
+
+func (TwingateResourceAccessAccessPolicyArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]TwingateResourceAccessAccessPolicy)(nil)).Elem()
+}
+
+func (o TwingateResourceAccessAccessPolicyArrayOutput) ToTwingateResourceAccessAccessPolicyArrayOutput() TwingateResourceAccessAccessPolicyArrayOutput {
+	return o
+}
+
+func (o TwingateResourceAccessAccessPolicyArrayOutput) ToTwingateResourceAccessAccessPolicyArrayOutputWithContext(ctx context.Context) TwingateResourceAccessAccessPolicyArrayOutput {
+	return o
+}
+
+func (o TwingateResourceAccessAccessPolicyArrayOutput) Index(i pulumi.IntInput) TwingateResourceAccessAccessPolicyOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) TwingateResourceAccessAccessPolicy {
+		return vs[0].([]TwingateResourceAccessAccessPolicy)[vs[1].(int)]
+	}).(TwingateResourceAccessAccessPolicyOutput)
+}
+
 type TwingateResourceAccessGroup struct {
 	// Restrict access according to JIT access policy
 	AccessPolicies []TwingateResourceAccessGroupAccessPolicy `pulumi:"accessPolicies"`
@@ -7468,6 +7583,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*TwingateKubernetesResourceAccessPolicyArrayInput)(nil)).Elem(), TwingateKubernetesResourceAccessPolicyArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TwingateKubernetesResourceAccessServiceInput)(nil)).Elem(), TwingateKubernetesResourceAccessServiceArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TwingateKubernetesResourceAccessServiceArrayInput)(nil)).Elem(), TwingateKubernetesResourceAccessServiceArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TwingateResourceAccessAccessPolicyInput)(nil)).Elem(), TwingateResourceAccessAccessPolicyArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TwingateResourceAccessAccessPolicyArrayInput)(nil)).Elem(), TwingateResourceAccessAccessPolicyArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TwingateResourceAccessGroupInput)(nil)).Elem(), TwingateResourceAccessGroupArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TwingateResourceAccessGroupArrayInput)(nil)).Elem(), TwingateResourceAccessGroupArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TwingateResourceAccessGroupAccessPolicyInput)(nil)).Elem(), TwingateResourceAccessGroupAccessPolicyArgs{})
@@ -7565,6 +7682,8 @@ func init() {
 	pulumi.RegisterOutputType(TwingateKubernetesResourceAccessPolicyArrayOutput{})
 	pulumi.RegisterOutputType(TwingateKubernetesResourceAccessServiceOutput{})
 	pulumi.RegisterOutputType(TwingateKubernetesResourceAccessServiceArrayOutput{})
+	pulumi.RegisterOutputType(TwingateResourceAccessAccessPolicyOutput{})
+	pulumi.RegisterOutputType(TwingateResourceAccessAccessPolicyArrayOutput{})
 	pulumi.RegisterOutputType(TwingateResourceAccessGroupOutput{})
 	pulumi.RegisterOutputType(TwingateResourceAccessGroupArrayOutput{})
 	pulumi.RegisterOutputType(TwingateResourceAccessGroupAccessPolicyOutput{})

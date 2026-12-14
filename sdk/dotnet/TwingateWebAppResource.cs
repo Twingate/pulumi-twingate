@@ -150,7 +150,7 @@ namespace Twingate.Twingate
         public Output<ImmutableArray<Outputs.TwingateWebAppResourceAccessService>> AccessServices { get; private set; } = null!;
 
         /// <summary>
-        /// The address of the Web App Resource (IP or FQDN).
+        /// The address of the Web App Resource (IP, FQDN, or wildcard FQDN like `*.example.com`).
         /// </summary>
         [Output("address")]
         public Output<string> Address { get; private set; } = null!;
@@ -311,7 +311,7 @@ namespace Twingate.Twingate
         }
 
         /// <summary>
-        /// The address of the Web App Resource (IP or FQDN).
+        /// The address of the Web App Resource (IP, FQDN, or wildcard FQDN like `*.example.com`).
         /// </summary>
         [Input("address", required: true)]
         public Input<string> Address { get; set; } = null!;
@@ -439,7 +439,7 @@ namespace Twingate.Twingate
         }
 
         /// <summary>
-        /// The address of the Web App Resource (IP or FQDN).
+        /// The address of the Web App Resource (IP, FQDN, or wildcard FQDN like `*.example.com`).
         /// </summary>
         [Input("address")]
         public Input<string>? Address { get; set; }

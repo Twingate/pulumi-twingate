@@ -119,7 +119,7 @@ export class TwingateWebAppResource extends pulumi.CustomResource {
      */
     declare public readonly accessServices: pulumi.Output<outputs.TwingateWebAppResourceAccessService[] | undefined>;
     /**
-     * The address of the Web App Resource (IP or FQDN).
+     * The address of the Web App Resource (IP, FQDN, or wildcard FQDN like `*.example.com`).
      */
     declare public readonly address: pulumi.Output<string>;
     /**
@@ -256,7 +256,7 @@ export interface TwingateWebAppResourceState {
      */
     accessServices?: pulumi.Input<pulumi.Input<inputs.TwingateWebAppResourceAccessService>[] | undefined>;
     /**
-     * The address of the Web App Resource (IP or FQDN).
+     * The address of the Web App Resource (IP, FQDN, or wildcard FQDN like `*.example.com`).
      */
     address?: pulumi.Input<string | undefined>;
     /**
@@ -326,7 +326,7 @@ export interface TwingateWebAppResourceArgs {
      */
     accessServices?: pulumi.Input<pulumi.Input<inputs.TwingateWebAppResourceAccessService>[] | undefined>;
     /**
-     * The address of the Web App Resource (IP or FQDN).
+     * The address of the Web App Resource (IP, FQDN, or wildcard FQDN like `*.example.com`).
      */
     address: pulumi.Input<string>;
     /**

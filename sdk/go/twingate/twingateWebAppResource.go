@@ -142,7 +142,7 @@ type TwingateWebAppResource struct {
 	AccessPolicies TwingateWebAppResourceAccessPolicyArrayOutput `pulumi:"accessPolicies"`
 	// Restrict access to certain service account
 	AccessServices TwingateWebAppResourceAccessServiceArrayOutput `pulumi:"accessServices"`
-	// The address of the Web App Resource (IP or FQDN).
+	// The address of the Web App Resource (IP, FQDN, or wildcard FQDN like `*.example.com`).
 	Address pulumi.StringOutput `pulumi:"address"`
 	// Set a DNS alias address for the Resource. Must be a DNS-valid name string.
 	Alias pulumi.StringPtrOutput `pulumi:"alias"`
@@ -221,7 +221,7 @@ type twingateWebAppResourceState struct {
 	AccessPolicies []TwingateWebAppResourceAccessPolicy `pulumi:"accessPolicies"`
 	// Restrict access to certain service account
 	AccessServices []TwingateWebAppResourceAccessService `pulumi:"accessServices"`
-	// The address of the Web App Resource (IP or FQDN).
+	// The address of the Web App Resource (IP, FQDN, or wildcard FQDN like `*.example.com`).
 	Address *string `pulumi:"address"`
 	// Set a DNS alias address for the Resource. Must be a DNS-valid name string.
 	Alias *string `pulumi:"alias"`
@@ -256,7 +256,7 @@ type TwingateWebAppResourceState struct {
 	AccessPolicies TwingateWebAppResourceAccessPolicyArrayInput
 	// Restrict access to certain service account
 	AccessServices TwingateWebAppResourceAccessServiceArrayInput
-	// The address of the Web App Resource (IP or FQDN).
+	// The address of the Web App Resource (IP, FQDN, or wildcard FQDN like `*.example.com`).
 	Address pulumi.StringPtrInput
 	// Set a DNS alias address for the Resource. Must be a DNS-valid name string.
 	Alias pulumi.StringPtrInput
@@ -295,7 +295,7 @@ type twingateWebAppResourceArgs struct {
 	AccessPolicies []TwingateWebAppResourceAccessPolicy `pulumi:"accessPolicies"`
 	// Restrict access to certain service account
 	AccessServices []TwingateWebAppResourceAccessService `pulumi:"accessServices"`
-	// The address of the Web App Resource (IP or FQDN).
+	// The address of the Web App Resource (IP, FQDN, or wildcard FQDN like `*.example.com`).
 	Address string `pulumi:"address"`
 	// Set a DNS alias address for the Resource. Must be a DNS-valid name string.
 	Alias *string `pulumi:"alias"`
@@ -329,7 +329,7 @@ type TwingateWebAppResourceArgs struct {
 	AccessPolicies TwingateWebAppResourceAccessPolicyArrayInput
 	// Restrict access to certain service account
 	AccessServices TwingateWebAppResourceAccessServiceArrayInput
-	// The address of the Web App Resource (IP or FQDN).
+	// The address of the Web App Resource (IP, FQDN, or wildcard FQDN like `*.example.com`).
 	Address pulumi.StringInput
 	// Set a DNS alias address for the Resource. Must be a DNS-valid name string.
 	Alias pulumi.StringPtrInput
@@ -459,7 +459,7 @@ func (o TwingateWebAppResourceOutput) AccessServices() TwingateWebAppResourceAcc
 	}).(TwingateWebAppResourceAccessServiceArrayOutput)
 }
 
-// The address of the Web App Resource (IP or FQDN).
+// The address of the Web App Resource (IP, FQDN, or wildcard FQDN like `*.example.com`).
 func (o TwingateWebAppResourceOutput) Address() pulumi.StringOutput {
 	return o.ApplyT(func(v *TwingateWebAppResource) pulumi.StringOutput { return v.Address }).(pulumi.StringOutput)
 }

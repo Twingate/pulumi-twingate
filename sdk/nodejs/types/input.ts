@@ -548,6 +548,21 @@ export interface TwingateKubernetesResourceAccessService {
     serviceAccountId?: pulumi.Input<string | undefined>;
 }
 
+export interface TwingateResourceAccessAccessPolicy {
+    /**
+     * This will set the approval model for the policy. The valid values are `AUTOMATIC` and `MANUAL`.
+     */
+    approvalMode?: pulumi.Input<string | undefined>;
+    /**
+     * This will set the access duration for the policy. Duration must be between 1 hour and 365 days. Examples of valid values include `1h` and `2d`.
+     */
+    duration?: pulumi.Input<string | undefined>;
+    /**
+     * This will set the accessPolicy mode for the policy. The valid values are `MANUAL`, `AUTO_LOCK` and `ACCESS_REQUEST`.
+     */
+    mode?: pulumi.Input<string | undefined>;
+}
+
 export interface TwingateResourceAccessGroup {
     /**
      * Restrict access according to JIT access policy

@@ -138,6 +138,11 @@ export type TwingateResource = import("./twingateResource").TwingateResource;
 export const TwingateResource: typeof import("./twingateResource").TwingateResource = null as any;
 utilities.lazyLoad(exports, ["TwingateResource"], () => require("./twingateResource"));
 
+export { TwingateResourceAccessArgs, TwingateResourceAccessState } from "./twingateResourceAccess";
+export type TwingateResourceAccess = import("./twingateResourceAccess").TwingateResourceAccess;
+export const TwingateResourceAccess: typeof import("./twingateResourceAccess").TwingateResourceAccess = null as any;
+utilities.lazyLoad(exports, ["TwingateResourceAccess"], () => require("./twingateResourceAccess"));
+
 export { TwingateSSHCertificateAuthorityArgs, TwingateSSHCertificateAuthorityState } from "./twingateSSHCertificateAuthority";
 export type TwingateSSHCertificateAuthority = import("./twingateSSHCertificateAuthority").TwingateSSHCertificateAuthority;
 export const TwingateSSHCertificateAuthority: typeof import("./twingateSSHCertificateAuthority").TwingateSSHCertificateAuthority = null as any;
@@ -203,6 +208,8 @@ const _module = {
                 return new TwingateRemoteNetwork(name, <any>undefined, { urn })
             case "twingate:index/twingateResource:TwingateResource":
                 return new TwingateResource(name, <any>undefined, { urn })
+            case "twingate:index/twingateResourceAccess:TwingateResourceAccess":
+                return new TwingateResourceAccess(name, <any>undefined, { urn })
             case "twingate:index/twingateSSHCertificateAuthority:TwingateSSHCertificateAuthority":
                 return new TwingateSSHCertificateAuthority(name, <any>undefined, { urn })
             case "twingate:index/twingateSSHResource:TwingateSSHResource":
@@ -230,6 +237,7 @@ pulumi.runtime.registerResourceModule("twingate", "index/twingateGroup", _module
 pulumi.runtime.registerResourceModule("twingate", "index/twingateKubernetesResource", _module)
 pulumi.runtime.registerResourceModule("twingate", "index/twingateRemoteNetwork", _module)
 pulumi.runtime.registerResourceModule("twingate", "index/twingateResource", _module)
+pulumi.runtime.registerResourceModule("twingate", "index/twingateResourceAccess", _module)
 pulumi.runtime.registerResourceModule("twingate", "index/twingateSSHCertificateAuthority", _module)
 pulumi.runtime.registerResourceModule("twingate", "index/twingateSSHResource", _module)
 pulumi.runtime.registerResourceModule("twingate", "index/twingateServiceAccount", _module)

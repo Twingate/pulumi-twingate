@@ -41,6 +41,8 @@ __all__ = [
     'TwingateKubernetesResourceAccessPolicyArgsDict',
     'TwingateKubernetesResourceAccessServiceArgs',
     'TwingateKubernetesResourceAccessServiceArgsDict',
+    'TwingateResourceAccessAccessPolicyArgs',
+    'TwingateResourceAccessAccessPolicyArgsDict',
     'TwingateResourceAccessGroupArgs',
     'TwingateResourceAccessGroupArgsDict',
     'TwingateResourceAccessGroupAccessPolicyArgs',
@@ -1352,6 +1354,75 @@ class TwingateKubernetesResourceAccessServiceArgs:
     @service_account_id.setter
     def service_account_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "service_account_id", value)
+
+
+class TwingateResourceAccessAccessPolicyArgsDict(TypedDict):
+    approval_mode: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    This will set the approval model for the policy. The valid values are `AUTOMATIC` and `MANUAL`.
+    """
+    duration: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    This will set the access duration for the policy. Duration must be between 1 hour and 365 days. Examples of valid values include `1h` and `2d`.
+    """
+    mode: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    This will set the access_policy mode for the policy. The valid values are `MANUAL`, `AUTO_LOCK` and `ACCESS_REQUEST`.
+    """
+
+@pulumi.input_type
+class TwingateResourceAccessAccessPolicyArgs:
+    def __init__(__self__, *,
+                 approval_mode: pulumi.Input[Optional[_builtins.str]] = None,
+                 duration: pulumi.Input[Optional[_builtins.str]] = None,
+                 mode: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] approval_mode: This will set the approval model for the policy. The valid values are `AUTOMATIC` and `MANUAL`.
+        :param pulumi.Input[_builtins.str] duration: This will set the access duration for the policy. Duration must be between 1 hour and 365 days. Examples of valid values include `1h` and `2d`.
+        :param pulumi.Input[_builtins.str] mode: This will set the access_policy mode for the policy. The valid values are `MANUAL`, `AUTO_LOCK` and `ACCESS_REQUEST`.
+        """
+        if approval_mode is not None:
+            pulumi.set(__self__, "approval_mode", approval_mode)
+        if duration is not None:
+            pulumi.set(__self__, "duration", duration)
+        if mode is not None:
+            pulumi.set(__self__, "mode", mode)
+
+    @_builtins.property
+    @pulumi.getter(name="approvalMode")
+    def approval_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        This will set the approval model for the policy. The valid values are `AUTOMATIC` and `MANUAL`.
+        """
+        return pulumi.get(self, "approval_mode")
+
+    @approval_mode.setter
+    def approval_mode(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "approval_mode", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def duration(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        This will set the access duration for the policy. Duration must be between 1 hour and 365 days. Examples of valid values include `1h` and `2d`.
+        """
+        return pulumi.get(self, "duration")
+
+    @duration.setter
+    def duration(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "duration", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def mode(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        This will set the access_policy mode for the policy. The valid values are `MANUAL`, `AUTO_LOCK` and `ACCESS_REQUEST`.
+        """
+        return pulumi.get(self, "mode")
+
+    @mode.setter
+    def mode(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "mode", value)
 
 
 class TwingateResourceAccessGroupArgsDict(TypedDict):
