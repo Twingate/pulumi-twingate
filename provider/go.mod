@@ -4,7 +4,7 @@ go 1.26.10
 
 require (
 	github.com/Twingate/terraform-provider-twingate/v5 v5.3.0
-	github.com/pulumi/pulumi-terraform-bridge/v3 v3.144.0
+	github.com/pulumi/pulumi-terraform-bridge/v3 v3.145.0
 	github.com/pulumi/pulumi/pkg/v3 v3.280.0
 	github.com/pulumi/pulumi/sdk/v3 v3.280.0
 )
@@ -171,11 +171,11 @@ require (
 	github.com/posener/complete v1.2.3 // indirect
 	github.com/pulumi/appdash v0.0.0-20231130102222-75f619a67231 // indirect
 	github.com/pulumi/inflector v0.2.1 // indirect
-	github.com/pulumi/pulumi-cloud-sdk/go v1.20261201.0 // indirect
-	github.com/pulumi/pulumi-dotnet/pulumi-language-dotnet/v3 v3.121.0 // indirect
-	github.com/pulumi/pulumi-hcl v0.20.4 // indirect
-	github.com/pulumi/pulumi-java v1.40.4 // indirect
-	github.com/pulumi/pulumi-yaml v1.39.2 // indirect
+	github.com/pulumi/pulumi-cloud-sdk/go v1.20261207.1208 // indirect
+	github.com/pulumi/pulumi-dotnet/pulumi-language-dotnet/v3 v3.121.1 // indirect
+	github.com/pulumi/pulumi-hcl v0.20.6 // indirect
+	github.com/pulumi/pulumi-java v1.40.6 // indirect
+	github.com/pulumi/pulumi-yaml v1.40.0 // indirect
 	github.com/rivo/uniseg v0.4.7 // indirect
 	github.com/rogpeppe/go-internal v1.14.1 // indirect
 	github.com/russross/blackfriday/v2 v2.1.0 // indirect
@@ -225,10 +225,10 @@ require (
 	go.opentelemetry.io/proto/otlp v1.11.1 // indirect
 	go.uber.org/atomic v1.12.0 // indirect
 	go.uber.org/multierr v1.11.0 // indirect
-	golang.org/x/crypto v0.59.0 // indirect
+	golang.org/x/crypto v0.60.0 // indirect
 	golang.org/x/exp v0.0.0-20261014143641-f0251eb4aa3e // indirect
 	golang.org/x/mod v0.43.0 // indirect
-	golang.org/x/net v0.63.0 // indirect
+	golang.org/x/net v0.64.0 // indirect
 	golang.org/x/oauth2 v0.36.0 // indirect
 	golang.org/x/sync v0.25.0 // indirect
 	golang.org/x/sys v0.50.0 // indirect
