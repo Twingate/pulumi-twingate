@@ -1,3 +1,10 @@
 name: twingate-example-go
 runtime: go
 description: Go example for twingate
+# Use the provider built by `make provider` in the repo root. The Go SDK does not
+# record its own version, so without this Pulumi downloads the provider release
+# matching the sdk/v5 version in go.mod, which can predate the local SDK.
+plugins:
+  providers:
+    - name: twingate
+      path: ../../bin
