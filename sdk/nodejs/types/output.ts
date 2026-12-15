@@ -473,11 +473,11 @@ export interface TwingateKubernetesResourceAccessGroupAccessPolicy {
     /**
      * This will set the approval model for the policy. The valid values are `AUTOMATIC` and `MANUAL`.
      */
-    approvalMode: string;
+    approvalMode?: string;
     /**
      * This will set the access duration for the policy. Duration must be between 1 hour and 365 days. Examples of valid values include `1h` and `2d`.
      */
-    duration: string;
+    duration?: string;
     /**
      * This will set the accessPolicy mode for the policy. The valid values are `MANUAL`, `AUTO_LOCK` and `ACCESS_REQUEST`.
      */
@@ -488,11 +488,11 @@ export interface TwingateKubernetesResourceAccessPolicy {
     /**
      * This will set the approval model for the policy. The valid values are `AUTOMATIC` and `MANUAL`.
      */
-    approvalMode: string;
+    approvalMode?: string;
     /**
      * This will set the access duration for the policy. Duration must be between 1 hour and 365 days. Examples of valid values include `1h` and `2d`.
      */
-    duration: string;
+    duration?: string;
     /**
      * This will set the accessPolicy mode for the policy. The valid values are `MANUAL`, `AUTO_LOCK` and `ACCESS_REQUEST`.
      */
@@ -510,11 +510,11 @@ export interface TwingateResourceAccessAccessPolicy {
     /**
      * This will set the approval model for the policy. The valid values are `AUTOMATIC` and `MANUAL`.
      */
-    approvalMode: string;
+    approvalMode?: string;
     /**
      * This will set the access duration for the policy. Duration must be between 1 hour and 365 days. Examples of valid values include `1h` and `2d`.
      */
-    duration: string;
+    duration?: string;
     /**
      * This will set the accessPolicy mode for the policy. The valid values are `MANUAL`, `AUTO_LOCK` and `ACCESS_REQUEST`.
      */
@@ -540,11 +540,11 @@ export interface TwingateResourceAccessGroupAccessPolicy {
     /**
      * This will set the approval model for the policy. The valid values are `AUTOMATIC` and `MANUAL`.
      */
-    approvalMode: string;
+    approvalMode?: string;
     /**
      * This will set the access duration for the policy. Duration must be between 1 hour and 365 days. Examples of valid values include `1h` and `2d`.
      */
-    duration: string;
+    duration?: string;
     /**
      * This will set the accessPolicy mode for the policy. The valid values are `MANUAL`, `AUTO_LOCK` and `ACCESS_REQUEST`.
      */
@@ -555,11 +555,11 @@ export interface TwingateResourceAccessPolicy {
     /**
      * This will set the approval model for the policy. The valid values are `AUTOMATIC` and `MANUAL`.
      */
-    approvalMode: string;
+    approvalMode?: string;
     /**
      * This will set the access duration for the policy. Duration must be between 1 hour and 365 days. Examples of valid values include `1h` and `2d`.
      */
-    duration: string;
+    duration?: string;
     /**
      * This will set the accessPolicy mode for the policy. The valid values are `MANUAL`, `AUTO_LOCK` and `ACCESS_REQUEST`.
      */
@@ -623,11 +623,11 @@ export interface TwingateSSHResourceAccessGroupAccessPolicy {
     /**
      * This will set the approval model for the policy. The valid values are `AUTOMATIC` and `MANUAL`.
      */
-    approvalMode: string;
+    approvalMode?: string;
     /**
      * This will set the access duration for the policy. Duration must be between 1 hour and 365 days. Examples of valid values include `1h` and `2d`.
      */
-    duration: string;
+    duration?: string;
     /**
      * This will set the accessPolicy mode for the policy. The valid values are `MANUAL`, `AUTO_LOCK` and `ACCESS_REQUEST`.
      */
@@ -638,11 +638,11 @@ export interface TwingateSSHResourceAccessPolicy {
     /**
      * This will set the approval model for the policy. The valid values are `AUTOMATIC` and `MANUAL`.
      */
-    approvalMode: string;
+    approvalMode?: string;
     /**
      * This will set the access duration for the policy. Duration must be between 1 hour and 365 days. Examples of valid values include `1h` and `2d`.
      */
-    duration: string;
+    duration?: string;
     /**
      * This will set the accessPolicy mode for the policy. The valid values are `MANUAL`, `AUTO_LOCK` and `ACCESS_REQUEST`.
      */
@@ -689,11 +689,11 @@ export interface TwingateWebAppResourceAccessGroupAccessPolicy {
     /**
      * This will set the approval model for the policy. The valid values are `AUTOMATIC` and `MANUAL`.
      */
-    approvalMode: string;
+    approvalMode?: string;
     /**
      * This will set the access duration for the policy. Duration must be between 1 hour and 365 days. Examples of valid values include `1h` and `2d`.
      */
-    duration: string;
+    duration?: string;
     /**
      * This will set the accessPolicy mode for the policy. The valid values are `MANUAL`, `AUTO_LOCK` and `ACCESS_REQUEST`.
      */
@@ -704,11 +704,11 @@ export interface TwingateWebAppResourceAccessPolicy {
     /**
      * This will set the approval model for the policy. The valid values are `AUTOMATIC` and `MANUAL`.
      */
-    approvalMode: string;
+    approvalMode?: string;
     /**
      * This will set the access duration for the policy. Duration must be between 1 hour and 365 days. Examples of valid values include `1h` and `2d`.
      */
-    duration: string;
+    duration?: string;
     /**
      * This will set the accessPolicy mode for the policy. The valid values are `MANUAL`, `AUTO_LOCK` and `ACCESS_REQUEST`.
      */
