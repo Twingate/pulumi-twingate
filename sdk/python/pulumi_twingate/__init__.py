@@ -33,6 +33,7 @@ from .twingate_group import *
 from .twingate_kubernetes_resource import *
 from .twingate_remote_network import *
 from .twingate_resource import *
+from .twingate_resource_access import *
 from .twingate_service_account import *
 from .twingate_service_account_key import *
 from .twingate_ssh_certificate_authority import *
@@ -115,6 +116,14 @@ _utilities.register(
   "fqn": "pulumi_twingate",
   "classes": {
    "twingate:index/twingateResource:TwingateResource": "TwingateResource"
+  }
+ },
+ {
+  "pkg": "twingate",
+  "mod": "index/twingateResourceAccess",
+  "fqn": "pulumi_twingate",
+  "classes": {
+   "twingate:index/twingateResourceAccess:TwingateResourceAccess": "TwingateResourceAccess"
   }
  },
  {

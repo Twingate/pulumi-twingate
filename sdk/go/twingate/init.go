@@ -37,6 +37,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &TwingateRemoteNetwork{}
 	case "twingate:index/twingateResource:TwingateResource":
 		r = &TwingateResource{}
+	case "twingate:index/twingateResourceAccess:TwingateResourceAccess":
+		r = &TwingateResourceAccess{}
 	case "twingate:index/twingateSSHCertificateAuthority:TwingateSSHCertificateAuthority":
 		r = &TwingateSSHCertificateAuthority{}
 	case "twingate:index/twingateSSHResource:TwingateSSHResource":
@@ -120,6 +122,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"twingate",
 		"index/twingateResource",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"twingate",
+		"index/twingateResourceAccess",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(

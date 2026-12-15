@@ -604,6 +604,32 @@
                 }
             }
         },
+        "twingate:index/TwingateResourceAccessAccessPolicy:TwingateResourceAccessAccessPolicy": {
+            "properties": {
+                "approvalMode": {
+                    "type": "string",
+                    "description": "This will set the approval model for the policy. The valid values are `AUTOMATIC` and `MANUAL`.\n"
+                },
+                "duration": {
+                    "type": "string",
+                    "description": "This will set the access duration for the policy. Duration must be between 1 hour and 365 days. Examples of valid values include \u003cspan pulumi-lang-nodejs=\"`1h`\" pulumi-lang-dotnet=\"`1h`\" pulumi-lang-go=\"`1h`\" pulumi-lang-python=\"`1h`\" pulumi-lang-yaml=\"`1h`\" pulumi-lang-java=\"`1h`\" pulumi-lang-hcl=\"`1h`\"\u003e`1h`\u003c/span\u003e and \u003cspan pulumi-lang-nodejs=\"`2d`\" pulumi-lang-dotnet=\"`2d`\" pulumi-lang-go=\"`2d`\" pulumi-lang-python=\"`2d`\" pulumi-lang-yaml=\"`2d`\" pulumi-lang-java=\"`2d`\" pulumi-lang-hcl=\"`2d`\"\u003e`2d`\u003c/span\u003e.\n"
+                },
+                "mode": {
+                    "type": "string",
+                    "description": "This will set the\u003cspan pulumi-lang-nodejs=\" accessPolicy \" pulumi-lang-dotnet=\" AccessPolicy \" pulumi-lang-go=\" accessPolicy \" pulumi-lang-python=\" access_policy \" pulumi-lang-yaml=\" accessPolicy \" pulumi-lang-java=\" accessPolicy \" pulumi-lang-hcl=\" access_policy \"\u003e accessPolicy \u003c/span\u003emode for the policy. The valid values are `MANUAL`, `AUTO_LOCK` and `ACCESS_REQUEST`.\n"
+                }
+            },
+            "type": "object",
+            "language": {
+                "nodejs": {
+                    "requiredOutputs": [
+                        "approvalMode",
+                        "duration",
+                        "mode"
+                    ]
+                }
+            }
+        },
         "twingate:index/TwingateResourceAccessGroup:TwingateResourceAccessGroup": {
             "properties": {
                 "accessPolicies": {
@@ -2748,6 +2774,85 @@
                 "type": "object"
             }
         },
+        "twingate:index/twingateResourceAccess:TwingateResourceAccess": {
+            "description": "Grants a Group access to a Twingate Resource: a \u003cspan pulumi-lang-nodejs=\"`twingate.TwingateResource`\" pulumi-lang-dotnet=\"`twingate.TwingateResource`\" pulumi-lang-go=\"`TwingateResource`\" pulumi-lang-python=\"`TwingateResource`\" pulumi-lang-yaml=\"`twingate.TwingateResource`\" pulumi-lang-java=\"`twingate.TwingateResource`\" pulumi-lang-hcl=\"`twingate_resource`\"\u003e`twingate.TwingateResource`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`twingate.TwingateKubernetesResource`\" pulumi-lang-dotnet=\"`twingate.TwingateKubernetesResource`\" pulumi-lang-go=\"`TwingateKubernetesResource`\" pulumi-lang-python=\"`TwingateKubernetesResource`\" pulumi-lang-yaml=\"`twingate.TwingateKubernetesResource`\" pulumi-lang-java=\"`twingate.TwingateKubernetesResource`\" pulumi-lang-hcl=\"`twingate_kubernetes_resource`\"\u003e`twingate.TwingateKubernetesResource`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`twingate.TwingateSSHResource`\" pulumi-lang-dotnet=\"`twingate.TwingateSSHResource`\" pulumi-lang-go=\"`TwingateSSHResource`\" pulumi-lang-python=\"`TwingateSSHResource`\" pulumi-lang-yaml=\"`twingate.TwingateSSHResource`\" pulumi-lang-java=\"`twingate.TwingateSSHResource`\" pulumi-lang-hcl=\"`twingate_ssh_resource`\"\u003e`twingate.TwingateSSHResource`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`twingate.TwingateWebAppResource`\" pulumi-lang-dotnet=\"`twingate.TwingateWebAppResource`\" pulumi-lang-go=\"`TwingateWebAppResource`\" pulumi-lang-python=\"`TwingateWebAppResource`\" pulumi-lang-yaml=\"`twingate.TwingateWebAppResource`\" pulumi-lang-java=\"`twingate.TwingateWebAppResource`\" pulumi-lang-hcl=\"`twingate_web_app_resource`\"\u003e`twingate.TwingateWebAppResource`\u003c/span\u003e. The Resource should set \u003cspan pulumi-lang-nodejs=\"`isAuthoritative \" pulumi-lang-dotnet=\"`IsAuthoritative \" pulumi-lang-go=\"`isAuthoritative \" pulumi-lang-python=\"`is_authoritative \" pulumi-lang-yaml=\"`isAuthoritative \" pulumi-lang-java=\"`isAuthoritative \" pulumi-lang-hcl=\"`is_authoritative \"\u003e`isAuthoritative \u003c/span\u003e= false` and must not also declare the same Group in its own \u003cspan pulumi-lang-nodejs=\"`accessGroup`\" pulumi-lang-dotnet=\"`AccessGroup`\" pulumi-lang-go=\"`accessGroup`\" pulumi-lang-python=\"`access_group`\" pulumi-lang-yaml=\"`accessGroup`\" pulumi-lang-java=\"`accessGroup`\" pulumi-lang-hcl=\"`access_group`\"\u003e`accessGroup`\u003c/span\u003e block.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as twingate from \"@twingate/pulumi-twingate\";\n\nconst awsNetwork = new twingate.TwingateRemoteNetwork(\"aws_network\", {name: \"aws_remote_network\"});\nconst aws = new twingate.TwingateGroup(\"aws\", {name: \"aws_group\"});\nconst testPolicy = twingate.getTwingateSecurityPolicy({\n    name: \"Test Policy\",\n});\nconst resource = new twingate.TwingateResource(\"resource\", {\n    name: \"network\",\n    address: \"internal.int\",\n    remoteNetworkId: awsNetwork.id,\n    isAuthoritative: false,\n});\nconst awsTwingateResourceAccess = new twingate.TwingateResourceAccess(\"aws\", {\n    accessPolicies: [{\n        mode: \"AUTO_LOCK\",\n        approvalMode: \"AUTOMATIC\",\n        duration: \"30d\",\n    }],\n    resourceId: resource.id,\n    groupId: aws.id,\n    securityPolicyId: testPolicy.then(testPolicy =\u003e testPolicy.id),\n});\n```\n```python\nimport pulumi\nimport pulumi_twingate as twingate\n\naws_network = twingate.TwingateRemoteNetwork(\"aws_network\", name=\"aws_remote_network\")\naws = twingate.TwingateGroup(\"aws\", name=\"aws_group\")\ntest_policy = twingate.get_twingate_security_policy(name=\"Test Policy\")\nresource = twingate.TwingateResource(\"resource\",\n    name=\"network\",\n    address=\"internal.int\",\n    remote_network_id=aws_network.id,\n    is_authoritative=False)\naws_twingate_resource_access = twingate.TwingateResourceAccess(\"aws\",\n    access_policies=[{\n        \"mode\": \"AUTO_LOCK\",\n        \"approval_mode\": \"AUTOMATIC\",\n        \"duration\": \"30d\",\n    }],\n    resource_id=resource.id,\n    group_id=aws.id,\n    security_policy_id=test_policy.id)\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Twingate = Twingate.Twingate;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var awsNetwork = new Twingate.TwingateRemoteNetwork(\"aws_network\", new()\n    {\n        Name = \"aws_remote_network\",\n    });\n\n    var aws = new Twingate.TwingateGroup(\"aws\", new()\n    {\n        Name = \"aws_group\",\n    });\n\n    var testPolicy = Twingate.GetTwingateSecurityPolicy.Invoke(new()\n    {\n        Name = \"Test Policy\",\n    });\n\n    var resource = new Twingate.TwingateResource(\"resource\", new()\n    {\n        Name = \"network\",\n        Address = \"internal.int\",\n        RemoteNetworkId = awsNetwork.Id,\n        IsAuthoritative = false,\n    });\n\n    var awsTwingateResourceAccess = new Twingate.TwingateResourceAccess(\"aws\", new()\n    {\n        AccessPolicies = new[]\n        {\n            new Twingate.Inputs.TwingateResourceAccessAccessPolicyArgs\n            {\n                Mode = \"AUTO_LOCK\",\n                ApprovalMode = \"AUTOMATIC\",\n                Duration = \"30d\",\n            },\n        },\n        ResourceId = resource.Id,\n        GroupId = aws.Id,\n        SecurityPolicyId = testPolicy.Apply(getTwingateSecurityPolicyResult =\u003e getTwingateSecurityPolicyResult.Id),\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/Twingate/pulumi-twingate/sdk/v5/go/twingate\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\tawsNetwork, err := twingate.NewTwingateRemoteNetwork(ctx, \"aws_network\", \u0026twingate.TwingateRemoteNetworkArgs{\n\t\t\tName: pulumi.String(\"aws_remote_network\"),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\taws, err := twingate.NewTwingateGroup(ctx, \"aws\", \u0026twingate.TwingateGroupArgs{\n\t\t\tName: pulumi.String(\"aws_group\"),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\ttestPolicy, err := twingate.GetTwingateSecurityPolicy(ctx, \u0026twingate.GetTwingateSecurityPolicyArgs{\n\t\t\tName: pulumi.StringRef(\"Test Policy\"),\n\t\t}, nil)\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\tresource, err := twingate.NewTwingateResource(ctx, \"resource\", \u0026twingate.TwingateResourceArgs{\n\t\t\tName:            pulumi.String(\"network\"),\n\t\t\tAddress:         pulumi.String(\"internal.int\"),\n\t\t\tRemoteNetworkId: awsNetwork.ID(),\n\t\t\tIsAuthoritative: pulumi.Bool(false),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\t_, err = twingate.NewTwingateResourceAccess(ctx, \"aws\", \u0026twingate.TwingateResourceAccessArgs{\n\t\t\tAccessPolicies: twingate.TwingateResourceAccessAccessPolicyArray{\n\t\t\t\t\u0026twingate.TwingateResourceAccessAccessPolicyArgs{\n\t\t\t\t\tMode:         pulumi.String(\"AUTO_LOCK\"),\n\t\t\t\t\tApprovalMode: pulumi.String(\"AUTOMATIC\"),\n\t\t\t\t\tDuration:     pulumi.String(\"30d\"),\n\t\t\t\t},\n\t\t\t},\n\t\t\tResourceId:       resource.ID(),\n\t\t\tGroupId:          aws.ID(),\n\t\t\tSecurityPolicyId: pulumi.String(testPolicy.Id),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    twingate = {\n      source = \"pulumi/twingate\"\n    }\n  }\n}\n\ndata \"twingate_twingate_security_policy\" \"testPolicy\" {\n  name = \"Test Policy\"\n}\n\nresource \"twingate_twingate_remote_network\" \"aws_network\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  name = \"aws_remote_network\"\n}\nresource \"twingate_twingate_group\" \"aws\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  name = \"aws_group\"\n}\nresource \"twingate_twingate_resource\" \"resource\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  name              = \"network\"\n  address           = \"internal.int\"\n  remote_network_id = twingate_twingate_remote_network.aws_network.id\n  is_authoritative  = false\n}\nresource \"twingate_twingate_resource_access\" \"aws\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  access_policies {\n    mode          = \"AUTO_LOCK\"\n    approval_mode = \"AUTOMATIC\"\n    duration      = \"30d\"\n  }\n  resource_id        = twingate_twingate_resource.resource.id\n  group_id           = twingate_twingate_group.aws.id\n  security_policy_id = data.twingate_twingate_security_policy.testPolicy.id\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.twingate.TwingateRemoteNetwork;\nimport com.pulumi.twingate.TwingateRemoteNetworkArgs;\nimport com.pulumi.twingate.TwingateGroup;\nimport com.pulumi.twingate.TwingateGroupArgs;\nimport com.pulumi.twingate.TwingateFunctions;\nimport com.pulumi.twingate.inputs.GetTwingateSecurityPolicyArgs;\nimport com.pulumi.twingate.TwingateResource;\nimport com.pulumi.twingate.TwingateResourceArgs;\nimport com.pulumi.twingate.TwingateResourceAccess;\nimport com.pulumi.twingate.TwingateResourceAccessArgs;\nimport com.pulumi.twingate.inputs.TwingateResourceAccessAccessPolicyArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var awsNetwork = new TwingateRemoteNetwork(\"awsNetwork\", TwingateRemoteNetworkArgs.builder()\n            .name(\"aws_remote_network\")\n            .build());\n\n        var aws = new TwingateGroup(\"aws\", TwingateGroupArgs.builder()\n            .name(\"aws_group\")\n            .build());\n\n        final var testPolicy = TwingateFunctions.getTwingateSecurityPolicy(GetTwingateSecurityPolicyArgs.builder()\n            .name(\"Test Policy\")\n            .build());\n\n        var resource = new TwingateResource(\"resource\", TwingateResourceArgs.builder()\n            .name(\"network\")\n            .address(\"internal.int\")\n            .remoteNetworkId(awsNetwork.id())\n            .isAuthoritative(false)\n            .build());\n\n        var awsTwingateResourceAccess = new TwingateResourceAccess(\"awsTwingateResourceAccess\", TwingateResourceAccessArgs.builder()\n            .accessPolicies(TwingateResourceAccessAccessPolicyArgs.builder()\n                .mode(\"AUTO_LOCK\")\n                .approvalMode(\"AUTOMATIC\")\n                .duration(\"30d\")\n                .build())\n            .resourceId(resource.id())\n            .groupId(aws.id())\n            .securityPolicyId(testPolicy.id())\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  awsNetwork:\n    type: twingate:TwingateRemoteNetwork\n    name: aws_network\n    properties:\n      name: aws_remote_network\n  aws:\n    type: twingate:TwingateGroup\n    properties:\n      name: aws_group\n  resource:\n    type: twingate:TwingateResource\n    properties:\n      name: network\n      address: internal.int\n      remoteNetworkId: ${awsNetwork.id}\n      isAuthoritative: false\n  awsTwingateResourceAccess:\n    type: twingate:TwingateResourceAccess\n    name: aws\n    properties:\n      accessPolicies:\n        - mode: AUTO_LOCK\n          approvalMode: AUTOMATIC\n          duration: 30d\n      resourceId: ${resource.id}\n      groupId: ${aws.id}\n      securityPolicyId: ${testPolicy.id}\nvariables:\n  testPolicy:\n    fn::invoke:\n      function: twingate:getTwingateSecurityPolicy\n      arguments:\n        name: Test Policy\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n## Import\n\nThe `pulumi import` command can be used, for example:\n\n```sh\n$ pulumi import twingate:index/twingateResourceAccess:TwingateResourceAccess aws \"UmVzb3VyY2U6MzQwNDQ3:R3JvdXA6MzQ4OTE=\"\n```\n\n",
+            "properties": {
+                "accessPolicies": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/twingate:index/TwingateResourceAccessAccessPolicy:TwingateResourceAccessAccessPolicy"
+                    },
+                    "description": "Restrict access according to JIT access policy\n"
+                },
+                "groupId": {
+                    "type": "string",
+                    "description": "The ID of the Group that will have access to the Resource. Changing it replaces the access.\n"
+                },
+                "resourceId": {
+                    "type": "string",
+                    "description": "The ID of the Resource to grant access to. Changing it replaces the access.\n"
+                },
+                "securityPolicyId": {
+                    "type": "string",
+                    "description": "The ID of a \u003cspan pulumi-lang-nodejs=\"`twingate.getTwingateSecurityPolicy`\" pulumi-lang-dotnet=\"`twingate.getTwingateSecurityPolicy`\" pulumi-lang-go=\"`getTwingateSecurityPolicy`\" pulumi-lang-python=\"`get_twingate_security_policy`\" pulumi-lang-yaml=\"`twingate.getTwingateSecurityPolicy`\" pulumi-lang-java=\"`twingate.getTwingateSecurityPolicy`\" pulumi-lang-hcl=\"`data.twingate_security_policy`\"\u003e`twingate.getTwingateSecurityPolicy`\u003c/span\u003e to apply to this access. Defaults to 'Null', which points to the `Default Policy` in the Admin console.\n"
+                }
+            },
+            "required": [
+                "groupId",
+                "resourceId",
+                "securityPolicyId"
+            ],
+            "inputProperties": {
+                "accessPolicies": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/twingate:index/TwingateResourceAccessAccessPolicy:TwingateResourceAccessAccessPolicy"
+                    },
+                    "description": "Restrict access according to JIT access policy\n"
+                },
+                "groupId": {
+                    "type": "string",
+                    "description": "The ID of the Group that will have access to the Resource. Changing it replaces the access.\n"
+                },
+                "resourceId": {
+                    "type": "string",
+                    "description": "The ID of the Resource to grant access to. Changing it replaces the access.\n"
+                },
+                "securityPolicyId": {
+                    "type": "string",
+                    "description": "The ID of a \u003cspan pulumi-lang-nodejs=\"`twingate.getTwingateSecurityPolicy`\" pulumi-lang-dotnet=\"`twingate.getTwingateSecurityPolicy`\" pulumi-lang-go=\"`getTwingateSecurityPolicy`\" pulumi-lang-python=\"`get_twingate_security_policy`\" pulumi-lang-yaml=\"`twingate.getTwingateSecurityPolicy`\" pulumi-lang-java=\"`twingate.getTwingateSecurityPolicy`\" pulumi-lang-hcl=\"`data.twingate_security_policy`\"\u003e`twingate.getTwingateSecurityPolicy`\u003c/span\u003e to apply to this access. Defaults to 'Null', which points to the `Default Policy` in the Admin console.\n"
+                }
+            },
+            "requiredInputs": [
+                "groupId",
+                "resourceId"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering TwingateResourceAccess resources.\n",
+                "properties": {
+                    "accessPolicies": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/types/twingate:index/TwingateResourceAccessAccessPolicy:TwingateResourceAccessAccessPolicy"
+                        },
+                        "description": "Restrict access according to JIT access policy\n"
+                    },
+                    "groupId": {
+                        "type": "string",
+                        "description": "The ID of the Group that will have access to the Resource. Changing it replaces the access.\n"
+                    },
+                    "resourceId": {
+                        "type": "string",
+                        "description": "The ID of the Resource to grant access to. Changing it replaces the access.\n"
+                    },
+                    "securityPolicyId": {
+                        "type": "string",
+                        "description": "The ID of a \u003cspan pulumi-lang-nodejs=\"`twingate.getTwingateSecurityPolicy`\" pulumi-lang-dotnet=\"`twingate.getTwingateSecurityPolicy`\" pulumi-lang-go=\"`getTwingateSecurityPolicy`\" pulumi-lang-python=\"`get_twingate_security_policy`\" pulumi-lang-yaml=\"`twingate.getTwingateSecurityPolicy`\" pulumi-lang-java=\"`twingate.getTwingateSecurityPolicy`\" pulumi-lang-hcl=\"`data.twingate_security_policy`\"\u003e`twingate.getTwingateSecurityPolicy`\u003c/span\u003e to apply to this access. Defaults to 'Null', which points to the `Default Policy` in the Admin console.\n"
+                    }
+                },
+                "type": "object"
+            }
+        },
         "twingate:index/twingateSSHCertificateAuthority:TwingateSSHCertificateAuthority": {
             "description": "SSH Certificate Authorities allow Twingate to sign SSH certificates for authenticating users to resources.\n\n",
             "properties": {
@@ -3289,7 +3394,7 @@
                 },
                 "address": {
                     "type": "string",
-                    "description": "The address of the Web App Resource (IP or FQDN).\n"
+                    "description": "The address of the Web App Resource (IP, FQDN, or wildcard FQDN like `*.example.com`).\n"
                 },
                 "alias": {
                     "type": "string",
@@ -3386,7 +3491,7 @@
                 },
                 "address": {
                     "type": "string",
-                    "description": "The address of the Web App Resource (IP or FQDN).\n"
+                    "description": "The address of the Web App Resource (IP, FQDN, or wildcard FQDN like `*.example.com`).\n"
                 },
                 "alias": {
                     "type": "string",
@@ -3472,7 +3577,7 @@
                     },
                     "address": {
                         "type": "string",
-                        "description": "The address of the Web App Resource (IP or FQDN).\n"
+                        "description": "The address of the Web App Resource (IP, FQDN, or wildcard FQDN like `*.example.com`).\n"
                     },
                     "alias": {
                         "type": "string",

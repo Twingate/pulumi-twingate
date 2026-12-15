@@ -25,6 +25,7 @@ __all__ = [
     'TwingateKubernetesResourceAccessGroupAccessPolicy',
     'TwingateKubernetesResourceAccessPolicy',
     'TwingateKubernetesResourceAccessService',
+    'TwingateResourceAccessAccessPolicy',
     'TwingateResourceAccessGroup',
     'TwingateResourceAccessGroupAccessPolicy',
     'TwingateResourceAccessPolicy',
@@ -738,6 +739,66 @@ class TwingateKubernetesResourceAccessService(dict):
         The ID of the service account that should have access to this Resource.
         """
         return pulumi.get(self, "service_account_id")
+
+
+@pulumi.output_type
+class TwingateResourceAccessAccessPolicy(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "approvalMode":
+            suggest = "approval_mode"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in TwingateResourceAccessAccessPolicy. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        TwingateResourceAccessAccessPolicy.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        TwingateResourceAccessAccessPolicy.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 approval_mode: Optional[_builtins.str] = None,
+                 duration: Optional[_builtins.str] = None,
+                 mode: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str approval_mode: This will set the approval model for the policy. The valid values are `AUTOMATIC` and `MANUAL`.
+        :param _builtins.str duration: This will set the access duration for the policy. Duration must be between 1 hour and 365 days. Examples of valid values include `1h` and `2d`.
+        :param _builtins.str mode: This will set the access_policy mode for the policy. The valid values are `MANUAL`, `AUTO_LOCK` and `ACCESS_REQUEST`.
+        """
+        if approval_mode is not None:
+            pulumi.set(__self__, "approval_mode", approval_mode)
+        if duration is not None:
+            pulumi.set(__self__, "duration", duration)
+        if mode is not None:
+            pulumi.set(__self__, "mode", mode)
+
+    @_builtins.property
+    @pulumi.getter(name="approvalMode")
+    def approval_mode(self) -> Optional[_builtins.str]:
+        """
+        This will set the approval model for the policy. The valid values are `AUTOMATIC` and `MANUAL`.
+        """
+        return pulumi.get(self, "approval_mode")
+
+    @_builtins.property
+    @pulumi.getter
+    def duration(self) -> Optional[_builtins.str]:
+        """
+        This will set the access duration for the policy. Duration must be between 1 hour and 365 days. Examples of valid values include `1h` and `2d`.
+        """
+        return pulumi.get(self, "duration")
+
+    @_builtins.property
+    @pulumi.getter
+    def mode(self) -> Optional[_builtins.str]:
+        """
+        This will set the access_policy mode for the policy. The valid values are `MANUAL`, `AUTO_LOCK` and `ACCESS_REQUEST`.
+        """
+        return pulumi.get(self, "mode")
 
 
 @pulumi.output_type

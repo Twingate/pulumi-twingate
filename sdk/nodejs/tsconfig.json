@@ -49,6 +49,7 @@
         "twingateKubernetesResource.ts",
         "twingateRemoteNetwork.ts",
         "twingateResource.ts",
+        "twingateResourceAccess.ts",
         "twingateSSHCertificateAuthority.ts",
         "twingateSSHResource.ts",
         "twingateServiceAccount.ts",

@@ -39,7 +39,7 @@ class TwingateWebAppResourceArgs:
         """
         The set of arguments for constructing a TwingateWebAppResource resource.
 
-        :param pulumi.Input[_builtins.str] address: The address of the Web App Resource (IP or FQDN).
+        :param pulumi.Input[_builtins.str] address: The address of the Web App Resource (IP, FQDN, or wildcard FQDN like `*.example.com`).
         :param pulumi.Input['TwingateWebAppResourceDownstreamArgs'] downstream: The downstream configuration. The connection between the protocol client and the Gateway.
         :param pulumi.Input[_builtins.str] gateway_id: The ID of the Gateway used to access this Web App Resource.
         :param pulumi.Input[_builtins.str] remote_network_id: The ID of the Remote Network the Web App Resource belongs to.
@@ -85,7 +85,7 @@ class TwingateWebAppResourceArgs:
     @pulumi.getter
     def address(self) -> pulumi.Input[_builtins.str]:
         """
-        The address of the Web App Resource (IP or FQDN).
+        The address of the Web App Resource (IP, FQDN, or wildcard FQDN like `*.example.com`).
         """
         return pulumi.get(self, "address")
 
@@ -287,7 +287,7 @@ class _TwingateWebAppResourceState:
         :param pulumi.Input[Sequence[pulumi.Input['TwingateWebAppResourceAccessGroupArgs']]] access_groups: Restrict access to certain group
         :param pulumi.Input[Sequence[pulumi.Input['TwingateWebAppResourceAccessPolicyArgs']]] access_policies: Restrict access according to JIT access policy
         :param pulumi.Input[Sequence[pulumi.Input['TwingateWebAppResourceAccessServiceArgs']]] access_services: Restrict access to certain service account
-        :param pulumi.Input[_builtins.str] address: The address of the Web App Resource (IP or FQDN).
+        :param pulumi.Input[_builtins.str] address: The address of the Web App Resource (IP, FQDN, or wildcard FQDN like `*.example.com`).
         :param pulumi.Input[_builtins.str] alias: Set a DNS alias address for the Resource. Must be a DNS-valid name string.
         :param pulumi.Input['TwingateWebAppResourceDownstreamArgs'] downstream: The downstream configuration. The connection between the protocol client and the Gateway.
         :param pulumi.Input[_builtins.str] gateway_id: The ID of the Gateway used to access this Web App Resource.
@@ -374,7 +374,7 @@ class _TwingateWebAppResourceState:
     @pulumi.getter
     def address(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The address of the Web App Resource (IP or FQDN).
+        The address of the Web App Resource (IP, FQDN, or wildcard FQDN like `*.example.com`).
         """
         return pulumi.get(self, "address")
 
@@ -620,7 +620,7 @@ class TwingateWebAppResource(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[Union['TwingateWebAppResourceAccessGroupArgs', 'TwingateWebAppResourceAccessGroupArgsDict', 'outputs.TwingateWebAppResourceAccessGroup']]]] access_groups: Restrict access to certain group
         :param pulumi.Input[Sequence[pulumi.Input[Union['TwingateWebAppResourceAccessPolicyArgs', 'TwingateWebAppResourceAccessPolicyArgsDict', 'outputs.TwingateWebAppResourceAccessPolicy']]]] access_policies: Restrict access according to JIT access policy
         :param pulumi.Input[Sequence[pulumi.Input[Union['TwingateWebAppResourceAccessServiceArgs', 'TwingateWebAppResourceAccessServiceArgsDict', 'outputs.TwingateWebAppResourceAccessService']]]] access_services: Restrict access to certain service account
-        :param pulumi.Input[_builtins.str] address: The address of the Web App Resource (IP or FQDN).
+        :param pulumi.Input[_builtins.str] address: The address of the Web App Resource (IP, FQDN, or wildcard FQDN like `*.example.com`).
         :param pulumi.Input[_builtins.str] alias: Set a DNS alias address for the Resource. Must be a DNS-valid name string.
         :param pulumi.Input[Union['TwingateWebAppResourceDownstreamArgs', 'TwingateWebAppResourceDownstreamArgsDict', 'outputs.TwingateWebAppResourceDownstream']] downstream: The downstream configuration. The connection between the protocol client and the Gateway.
         :param pulumi.Input[_builtins.str] gateway_id: The ID of the Gateway used to access this Web App Resource.
@@ -806,7 +806,7 @@ class TwingateWebAppResource(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[Union['TwingateWebAppResourceAccessGroupArgs', 'TwingateWebAppResourceAccessGroupArgsDict', 'outputs.TwingateWebAppResourceAccessGroup']]]] access_groups: Restrict access to certain group
         :param pulumi.Input[Sequence[pulumi.Input[Union['TwingateWebAppResourceAccessPolicyArgs', 'TwingateWebAppResourceAccessPolicyArgsDict', 'outputs.TwingateWebAppResourceAccessPolicy']]]] access_policies: Restrict access according to JIT access policy
         :param pulumi.Input[Sequence[pulumi.Input[Union['TwingateWebAppResourceAccessServiceArgs', 'TwingateWebAppResourceAccessServiceArgsDict', 'outputs.TwingateWebAppResourceAccessService']]]] access_services: Restrict access to certain service account
-        :param pulumi.Input[_builtins.str] address: The address of the Web App Resource (IP or FQDN).
+        :param pulumi.Input[_builtins.str] address: The address of the Web App Resource (IP, FQDN, or wildcard FQDN like `*.example.com`).
         :param pulumi.Input[_builtins.str] alias: Set a DNS alias address for the Resource. Must be a DNS-valid name string.
         :param pulumi.Input[Union['TwingateWebAppResourceDownstreamArgs', 'TwingateWebAppResourceDownstreamArgsDict', 'outputs.TwingateWebAppResourceDownstream']] downstream: The downstream configuration. The connection between the protocol client and the Gateway.
         :param pulumi.Input[_builtins.str] gateway_id: The ID of the Gateway used to access this Web App Resource.
@@ -870,7 +870,7 @@ class TwingateWebAppResource(pulumi.CustomResource):
     @pulumi.getter
     def address(self) -> pulumi.Output[_builtins.str]:
         """
-        The address of the Web App Resource (IP or FQDN).
+        The address of the Web App Resource (IP, FQDN, or wildcard FQDN like `*.example.com`).
         """
         return pulumi.get(self, "address")
 
