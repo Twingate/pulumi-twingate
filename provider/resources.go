@@ -43,6 +43,8 @@ const (
 	mainMod = "index" // the twingate module
 	// providerName is the display/publisher/org identity used across the bridge config.
 	providerName = "Twingate"
+	// accessPolicyField is the upstream name of the access_policy block on Resources.
+	accessPolicyField = "access_policy"
 )
 
 // preConfigureCallback is called before the providerConfigure function of the underlying provider.
@@ -127,7 +129,7 @@ func Provider() bridgev3.ProviderInfo {
 			},
 			"twingate_resource_access": {
 				Tok:    bridgev3.MakeResource(mainPkg, mainMod, "TwingateResourceAccess"),
-				Fields: map[string]*bridgev3.SchemaInfo{"access_policy": accessPolicyInfo()},
+				Fields: map[string]*bridgev3.SchemaInfo{accessPolicyField: accessPolicyInfo()},
 			},
 			"twingate_service_account":     {Tok: bridgev3.MakeResource(mainPkg, mainMod, "TwingateServiceAccount")},
 			"twingate_service_account_key": {Tok: bridgev3.MakeResource(mainPkg, mainMod, "TwingateServiceAccountKey")},
@@ -320,10 +322,10 @@ func accessPolicyInfo() *bridgev3.SchemaInfo {
 // access_policy block nested in each access_group.
 func accessFields() map[string]*bridgev3.SchemaInfo {
 	return map[string]*bridgev3.SchemaInfo{
-		"access_policy": accessPolicyInfo(),
+		accessPolicyField: accessPolicyInfo(),
 		"access_group": {
 			Elem: &bridgev3.SchemaInfo{
-				Fields: map[string]*bridgev3.SchemaInfo{"access_policy": accessPolicyInfo()},
+				Fields: map[string]*bridgev3.SchemaInfo{accessPolicyField: accessPolicyInfo()},
 			},
 		},
 	}
