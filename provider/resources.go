@@ -116,21 +116,32 @@ func Provider() bridgev3.ProviderInfo {
 			"twingate_dns_filtering_profile": {Tok: bridgev3.MakeResource(mainPkg, mainMod, "TwingateDNSFilteringProfile")},
 			"twingate_gateway":               {Tok: bridgev3.MakeResource(mainPkg, mainMod, "TwingateGateway")},
 			"twingate_group":                 {Tok: bridgev3.MakeResource(mainPkg, mainMod, "TwingateGroup")},
-			"twingate_kubernetes_resource":   {Tok: bridgev3.MakeResource(mainPkg, mainMod, "TwingateKubernetesResource")},
-			"twingate_remote_network":        {Tok: bridgev3.MakeResource(mainPkg, mainMod, "TwingateRemoteNetwork")},
-			"twingate_resource":              {Tok: bridgev3.MakeResource(mainPkg, mainMod, "TwingateResource")},
-			"twingate_resource_access":       {Tok: bridgev3.MakeResource(mainPkg, mainMod, "TwingateResourceAccess")},
-			"twingate_service_account":       {Tok: bridgev3.MakeResource(mainPkg, mainMod, "TwingateServiceAccount")},
-			"twingate_service_account_key":   {Tok: bridgev3.MakeResource(mainPkg, mainMod, "TwingateServiceAccountKey")},
-			"twingate_user":                  {Tok: bridgev3.MakeResource(mainPkg, mainMod, "TwingateUser")},
+			"twingate_kubernetes_resource": {
+				Tok:    bridgev3.MakeResource(mainPkg, mainMod, "TwingateKubernetesResource"),
+				Fields: accessFields(),
+			},
+			"twingate_remote_network": {Tok: bridgev3.MakeResource(mainPkg, mainMod, "TwingateRemoteNetwork")},
+			"twingate_resource": {
+				Tok:    bridgev3.MakeResource(mainPkg, mainMod, "TwingateResource"),
+				Fields: accessFields(),
+			},
+			"twingate_resource_access": {
+				Tok:    bridgev3.MakeResource(mainPkg, mainMod, "TwingateResourceAccess"),
+				Fields: map[string]*bridgev3.SchemaInfo{"access_policy": accessPolicyInfo()},
+			},
+			"twingate_service_account":     {Tok: bridgev3.MakeResource(mainPkg, mainMod, "TwingateServiceAccount")},
+			"twingate_service_account_key": {Tok: bridgev3.MakeResource(mainPkg, mainMod, "TwingateServiceAccountKey")},
+			"twingate_user":                {Tok: bridgev3.MakeResource(mainPkg, mainMod, "TwingateUser")},
 			"twingate_ssh_certificate_authority": {
 				Tok: bridgev3.MakeResource(mainPkg, mainMod, "TwingateSSHCertificateAuthority"),
 			},
 			"twingate_ssh_resource": {
-				Tok: bridgev3.MakeResource(mainPkg, mainMod, "TwingateSSHResource"),
+				Tok:    bridgev3.MakeResource(mainPkg, mainMod, "TwingateSSHResource"),
+				Fields: accessFields(),
 			},
 			"twingate_web_app_resource": {
-				Tok: bridgev3.MakeResource(mainPkg, mainMod, "TwingateWebAppResource"),
+				Tok:    bridgev3.MakeResource(mainPkg, mainMod, "TwingateWebAppResource"),
+				Fields: accessFields(),
 			},
 			"twingate_x509_certificate_authority": {
 				Tok: bridgev3.MakeResource(mainPkg, mainMod, "TwingateX509CertificateAuthority"),
@@ -288,5 +299,32 @@ func restoreUnderscoresInDescriptions(spec *pschema.PackageSpec) {
 		typ.Description = restoreUnderscores(typ.Description)
 		fixProperties(typ.Properties)
 		spec.Types[name] = typ
+	}
+}
+
+// accessPolicyInfo marks approval_mode and duration in an access_policy block as optional
+// outputs. Upstream declares them Optional+Computed, which the bridge would otherwise treat
+// as always set, but Twingate leaves them null for a MANUAL policy that does not set them.
+func accessPolicyInfo() *bridgev3.SchemaInfo {
+	return &bridgev3.SchemaInfo{
+		Elem: &bridgev3.SchemaInfo{
+			Fields: map[string]*bridgev3.SchemaInfo{
+				"approval_mode": {MarkAsOptional: bridgev3.True()},
+				"duration":      {MarkAsOptional: bridgev3.True()},
+			},
+		},
+	}
+}
+
+// accessFields applies accessPolicyInfo to a Resource's own access_policy block and to the
+// access_policy block nested in each access_group.
+func accessFields() map[string]*bridgev3.SchemaInfo {
+	return map[string]*bridgev3.SchemaInfo{
+		"access_policy": accessPolicyInfo(),
+		"access_group": {
+			Elem: &bridgev3.SchemaInfo{
+				Fields: map[string]*bridgev3.SchemaInfo{"access_policy": accessPolicyInfo()},
+			},
+		},
 	}
 }
