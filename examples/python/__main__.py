@@ -297,7 +297,6 @@ example_user = tg.TwingateUser(
     last_name="User",
     role="MEMBER",
     is_active=True,
-    send_invite=False,
 )
 
 # ---------------------------------------------------------------------------
