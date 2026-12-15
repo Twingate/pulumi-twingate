@@ -225,9 +225,11 @@ new tg.TwingateSSHResource("ssh_resource_js", {
 });
 
 // Web App Resource reachable through the Gateway (added in provider v5).
+// Wildcard FQDNs like *.wiki.internal.example.com are accepted as of provider
+// v5.3.1.
 const webAppResource = new tg.TwingateWebAppResource("web_app_resource_js", {
     name: "Internal Wiki JS",
-    address: "wiki.internal.example.com",
+    address: "*.wiki.internal.example.com",
     remoteNetworkId: remoteNetwork.id,
     gatewayId: gateway.id,
     upstream: {
@@ -317,3 +319,26 @@ new tg.TwingateResource("policy_resource_js", {
         },
     ],
 });
+
+// ---------------------------------------------------------------------------
+// Standalone access grant (provider v5.3.1)
+// ---------------------------------------------------------------------------
+// TwingateResourceAccess grants one Group access to a Resource from outside
+// the Resource's own definition, so access can be managed in a separate place
+// (another stack or module) from the Resource itself. The Resource must set
+// isAuthoritative: false, or its next update revokes this grant, and must not
+// list the same Group in its own accessGroups. The Kubernetes Resource above
+// meets both.
+const k8sResourceAccess = new tg.TwingateResourceAccess("k8s_resource_access_js", {
+    resourceId: k8sResource.id,
+    groupId: tgGroup2.id,
+    securityPolicyId: defaultPolicy.apply(p => p.id ?? ""),
+    accessPolicies: [
+        {
+            mode: "AUTO_LOCK",
+            approvalMode: "AUTOMATIC",
+            duration: "30d",
+        },
+    ],
+});
+export const k8sResourceAccessId = k8sResourceAccess.id;

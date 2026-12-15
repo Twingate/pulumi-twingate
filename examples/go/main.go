@@ -299,9 +299,11 @@ func main() {
 		}
 
 		// Web App Resource reachable through the Gateway (added in provider v5).
+		// Wildcard FQDNs like *.wiki.internal.example.com are accepted as of
+		// provider v5.3.1.
 		webAppResource, err := twingate.NewTwingateWebAppResource(ctx, "web_app_resource_go", &twingate.TwingateWebAppResourceArgs{
 			Name:            pulumi.StringPtr("Internal Wiki Go"),
-			Address:         pulumi.String("wiki.internal.example.com"),
+			Address:         pulumi.String("*.wiki.internal.example.com"),
 			RemoteNetworkId: gateway.RemoteNetworkId,
 			GatewayId:       gateway.ID(),
 			Upstream: &twingate.TwingateWebAppResourceUpstreamArgs{
@@ -408,6 +410,32 @@ func main() {
 		if err != nil {
 			return err
 		}
+
+		// ---------------------------------------------------------------------
+		// Standalone access grant (provider v5.3.1)
+		// ---------------------------------------------------------------------
+		// TwingateResourceAccess grants one Group access to a Resource from
+		// outside the Resource's own definition, so access can be managed in a
+		// separate place (another stack or module) from the Resource itself.
+		// The Resource must set IsAuthoritative to false, or its next update
+		// revokes this grant, and must not list the same Group in its own
+		// AccessGroups. The Kubernetes Resource above meets both.
+		k8sResourceAccess, err := twingate.NewTwingateResourceAccess(ctx, "k8s_resource_access_go", &twingate.TwingateResourceAccessArgs{
+			ResourceId:       k8sResource.ID(),
+			GroupId:          group2.ID(),
+			SecurityPolicyId: defaultPolicy.Id(),
+			AccessPolicies: twingate.TwingateResourceAccessAccessPolicyArray{
+				&twingate.TwingateResourceAccessAccessPolicyArgs{
+					Mode:         pulumi.String("AUTO_LOCK"),
+					ApprovalMode: pulumi.String("AUTOMATIC"),
+					Duration:     pulumi.String("30d"),
+				},
+			},
+		})
+		if err != nil {
+			return err
+		}
+		ctx.Export("k8s_resource_access_id", k8sResourceAccess.ID())
 
 		// ---------------------------------------------------------------------
 		// Data-source examples (mirroring TS/Python/.NET)
