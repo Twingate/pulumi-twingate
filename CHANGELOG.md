@@ -17,6 +17,15 @@ CHANGELOG
 * Identifiers in generated descriptions no longer lose their underscores to
   Markdown emphasis: `VERIFY_FULL`, `VERIFY_CA`, `GOOGLE_CLOUD`, `ON_PREMISE`
   and `twingate_service_account_key` were rendered with `*` in place of `_`.
+* Node.js: `approvalMode` and `duration` on access policy outputs are now typed
+  `string | undefined` instead of `string`, on `TwingateResource`,
+  `TwingateKubernetesResource`, `TwingateSSHResource`, `TwingateWebAppResource`
+  and `TwingateResourceAccess` (both `accessPolicies` and
+  `accessGroups[].accessPolicies`). Twingate leaves them unset for a `MANUAL`
+  policy that does not set them, so the old types allowed code that fails at
+  runtime. TypeScript code that reads them as plain strings needs a null check
+  to compile under `strict`. The Go, Python and .NET SDKs already typed them as
+  optional and are unchanged.
 
 ### terraform-provider-twingate v5.0.0 (breaking)
 
