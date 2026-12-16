@@ -227,10 +227,12 @@ tg.TwingateSSHResource(
 )
 
 # Web App Resource reachable through the Gateway (added in provider v5).
+# Wildcard FQDNs like *.wiki.internal.example.com are accepted as of provider
+# v5.3.1.
 web_app_resource = tg.TwingateWebAppResource(
     "web_app_resource_py",
     name="Internal Wiki PY",
-    address="wiki.internal.example.com",
+    address="*.wiki.internal.example.com",
     remote_network_id=remote_network.id,
     gateway_id=gateway.id,
     upstream={
@@ -295,7 +297,6 @@ example_user = tg.TwingateUser(
     last_name="User",
     role="MEMBER",
     is_active=True,
-    send_invite=False,
 )
 
 # ---------------------------------------------------------------------------
@@ -325,3 +326,27 @@ policy_resource = tg.TwingateResource(
         }
     ],
 )
+
+# ---------------------------------------------------------------------------
+# Standalone access grant (provider v5.3.1)
+# ---------------------------------------------------------------------------
+# TwingateResourceAccess grants one Group access to a Resource from outside the
+# Resource's own definition, so access can be managed in a separate place
+# (another stack or module) from the Resource itself. The Resource must set
+# is_authoritative=False, or its next update revokes this grant, and must not
+# list the same Group in its own access_groups. The Kubernetes Resource above
+# meets both.
+k8s_resource_access = tg.TwingateResourceAccess(
+    "k8s_resource_access_py",
+    resource_id=k8s_resource.id,
+    group_id=tg_group2.id,
+    security_policy_id=default_policy.id,
+    access_policies=[
+        {
+            "mode": "AUTO_LOCK",
+            "approval_mode": "AUTOMATIC",
+            "duration": "30d",
+        }
+    ],
+)
+pulumi.export("k8s_resource_access_id", k8s_resource_access.id)

@@ -331,10 +331,12 @@ await Deployment.RunAsync(() =>
     });
 
     // Web App Resource reachable through the Gateway (added in provider v5).
+    // Wildcard FQDNs like *.wiki.internal.example.com are accepted as of
+    // provider v5.3.1.
     var webAppResource = new TwingateWebAppResource("web_app_resource_cs", new TwingateWebAppResourceArgs
     {
         Name = "Internal Wiki CS",
-        Address = "wiki.internal.example.com",
+        Address = "*.wiki.internal.example.com",
         RemoteNetworkId = remoteNetwork.Id,
         GatewayId = gateway.Id,
         Upstream = new TwingateWebAppResourceUpstreamArgs
@@ -437,11 +439,37 @@ await Deployment.RunAsync(() =>
         },
     });
 
+    // -----------------------------------------------------------------------
+    // Standalone access grant (provider v5.3.1)
+    // -----------------------------------------------------------------------
+    // TwingateResourceAccess grants one Group access to a Resource from
+    // outside the Resource's own definition, so access can be managed in a
+    // separate place (another stack or module) from the Resource itself. The
+    // Resource must set IsAuthoritative = false, or its next update revokes
+    // this grant, and must not list the same Group in its own AccessGroups.
+    // The Kubernetes Resource above meets both.
+    var k8sResourceAccess = new TwingateResourceAccess("k8s_resource_access_cs", new TwingateResourceAccessArgs
+    {
+        ResourceId = k8sResource.Id,
+        GroupId = tgGroup2.Id,
+        SecurityPolicyId = defaultPolicy.Apply(p => p.Id),
+        AccessPolicies = new[]
+        {
+            new TwingateResourceAccessAccessPolicyArgs
+            {
+                Mode = "AUTO_LOCK",
+                ApprovalMode = "AUTOMATIC",
+                Duration = "30d",
+            },
+        },
+    });
+
     return new Dictionary<string, object?>
     {
         ["gateway_id"] = gateway.Id,
         ["web_app_resource_id"] = webAppResource.Id,
         ["k8s_resource_id"] = k8sResource.Id,
+        ["k8s_resource_access_id"] = k8sResourceAccess.Id,
         ["connector_access_token"] = Output.CreateSecret(connectorTokens.AccessToken),
         ["connector_refresh_token"] = Output.CreateSecret(connectorTokens.RefreshToken),
     };
