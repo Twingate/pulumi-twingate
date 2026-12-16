@@ -555,8 +555,6 @@
             "language": {
                 "nodejs": {
                     "requiredOutputs": [
-                        "approvalMode",
-                        "duration",
                         "mode"
                     ]
                 }
@@ -581,8 +579,6 @@
             "language": {
                 "nodejs": {
                     "requiredOutputs": [
-                        "approvalMode",
-                        "duration",
                         "mode"
                     ]
                 }
@@ -623,8 +619,6 @@
             "language": {
                 "nodejs": {
                     "requiredOutputs": [
-                        "approvalMode",
-                        "duration",
                         "mode"
                     ]
                 }
@@ -677,8 +671,6 @@
             "language": {
                 "nodejs": {
                     "requiredOutputs": [
-                        "approvalMode",
-                        "duration",
                         "mode"
                     ]
                 }
@@ -703,8 +695,6 @@
             "language": {
                 "nodejs": {
                     "requiredOutputs": [
-                        "approvalMode",
-                        "duration",
                         "mode"
                     ]
                 }
@@ -845,8 +835,6 @@
             "language": {
                 "nodejs": {
                     "requiredOutputs": [
-                        "approvalMode",
-                        "duration",
                         "mode"
                     ]
                 }
@@ -871,8 +859,6 @@
             "language": {
                 "nodejs": {
                     "requiredOutputs": [
-                        "approvalMode",
-                        "duration",
                         "mode"
                     ]
                 }
@@ -973,8 +959,6 @@
             "language": {
                 "nodejs": {
                     "requiredOutputs": [
-                        "approvalMode",
-                        "duration",
                         "mode"
                     ]
                 }
@@ -999,8 +983,6 @@
             "language": {
                 "nodejs": {
                     "requiredOutputs": [
-                        "approvalMode",
-                        "duration",
                         "mode"
                     ]
                 }
