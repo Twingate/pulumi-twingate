@@ -5,8 +5,8 @@ go 1.26.10
 require (
 	github.com/Twingate/terraform-provider-twingate/v5 v5.3.1
 	github.com/pulumi/pulumi-terraform-bridge/v3 v3.145.0
-	github.com/pulumi/pulumi/pkg/v3 v3.280.0
-	github.com/pulumi/pulumi/sdk/v3 v3.280.0
+	github.com/pulumi/pulumi/pkg/v3 v3.281.0
+	github.com/pulumi/pulumi/sdk/v3 v3.281.0
 )
 
 require (
@@ -171,7 +171,7 @@ require (
 	github.com/posener/complete v1.2.3 // indirect
 	github.com/pulumi/appdash v0.0.0-20231130102222-75f619a67231 // indirect
 	github.com/pulumi/inflector v0.2.1 // indirect
-	github.com/pulumi/pulumi-cloud-sdk/go v1.20261207.1208 // indirect
+	github.com/pulumi/pulumi-cloud-sdk/go v1.20261210.0 // indirect
 	github.com/pulumi/pulumi-dotnet/pulumi-language-dotnet/v3 v3.121.1 // indirect
 	github.com/pulumi/pulumi-hcl v0.20.6 // indirect
 	github.com/pulumi/pulumi-java v1.40.6 // indirect
